@@ -6,6 +6,15 @@ import { localeMiddleware } from '@/locale/middleware';
 export default {
   async fetch(request: Request) {
     const url = new URL(request.url);
+    // Send the www subdomain to the apex domain, preserving path and query.
+    if (url.hostname === 'www.squishygame.org') {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: 'https://squishygame.org' + url.pathname + url.search,
+        },
+      });
+    }
     // Remember the last language when returning to the bare homepage, including
     // checkout callbacks. A locale in the URL always takes precedence.
     if (

@@ -52,6 +52,11 @@
       // certificate on deploy.
       "pattern": "squishygame.org",
       "custom_domain": true
+    },
+    {
+      // Serves the www subdomain; server.ts redirects it to the apex domain.
+      "pattern": "www.squishygame.org",
+      "custom_domain": true
     }
   ],
   /**
