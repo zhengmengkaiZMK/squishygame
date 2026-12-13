@@ -7,7 +7,8 @@ import { serverEnv } from '@/env/server';
 import { base, cents, rareCents, doors, gifts, priceOf } from './catalog';
 
 const name = z.string().trim().min(1).max(32);
-const slot = z.number().int().min(1).max(doors);
+// The calendar's stored length determines which of these slots are available.
+const slot = z.number().int().min(1).max(24);
 const access = { id: z.uuid(), key: z.uuid().optional() };
 const day = 86400000;
 const input = z.discriminatedUnion('action', [
@@ -141,9 +142,9 @@ export async function handleAdvent(request: Request) {
       key = crypto.randomUUID();
     await db
       .prepare(
-        'INSERT INTO advent (id,owner_hash,name,starts,share_code) VALUES (?,?,?,?,hex(randomblob(6)))'
+        'INSERT INTO advent (id,owner_hash,name,starts,share_code,door_count) VALUES (?,?,?,?,hex(randomblob(6)),?)'
       )
-      .bind(id, await digest(key), p.name, p.starts)
+      .bind(id, await digest(key), p.name, p.starts, doors)
       .run();
     return reply({ id, key });
   }
@@ -153,6 +154,7 @@ export async function handleAdvent(request: Request) {
     .first<{
       owner_hash: string;
       share_code: string;
+      door_count: number;
       name: string;
       starts: number;
     }>();
@@ -168,12 +170,15 @@ export async function handleAdvent(request: Request) {
       name: calendar.name,
       code: owner ? calendar.share_code : undefined,
       starts: calendar.starts,
+      doors: calendar.door_count,
       owner,
       gifts: gifts.results,
       mode: demo ? 'demo' : stripe ? 'stripe' : 'off',
       today: Math.floor((Date.now() - calendar.starts) / day) + 1,
     });
   }
+  if (p.door > calendar.door_count)
+    return fail('Check your details and try again.');
   if (p.action === 'open') {
     if (!owner) return fail('Only the calendar owner can open gifts.', 403);
     if (Date.now() < calendar.starts + (p.door - 1) * day)

@@ -442,6 +442,7 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 - Advent guests can select a rare digital gift for USD 9.90. The server determines the amount from the toy. A signed matching Stripe checkout is required to deliver a paid order. A localhost demo is clearly labeled. The owner can unwrap and play the actual rare model.
 
 ## Advent sharing
+- A new calendar has 12 daily doors starting on the chosen date. Owner, guest, code entry, progress and Story pic use the same count. Door 12 accepts a gift and unlocks after 11 days. Doors 13–24 reject both purchase and opening on a new calendar. Older calendars retain all 24 doors and previously sent gifts.
 - An owner can copy a guest link, open Messages or the system share sheet, download a vertical Story PNG, and compose on WhatsApp, X, Facebook or Threads. The guest invitation never includes the owner key, notes or gift contents. When system sharing is unavailable, users can copy the invitation.
 - Every calendar, including existing ones, has a stable code. Friends can type a grouped code at /code or open the social invitation directly. Both routes open the matching calendar as a guest and allow sending a gift. Invalid codes can be corrected. The lookup returns only the public ID. Existing links and private recovery still work.
 

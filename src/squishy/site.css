@@ -701,6 +701,10 @@ dialog h2 {
   gap: 9px;
   margin: 18px auto 24px;
 }
+.doors[data-days="12"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 410px;
+}
 .doors button {
   background: #d9f5ff;
   aspect-ratio: 1;

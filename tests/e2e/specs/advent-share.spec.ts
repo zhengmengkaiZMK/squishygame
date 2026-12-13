@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 
 test('a private owner session shares a public calendar, story and reusable code', async ({
@@ -21,6 +22,8 @@ test('a private owner session shares a public calendar, story and reusable code'
     });
   });
   await page.goto('/#advent=' + id + '&owner=' + key);
+  await expect(page.locator('[data-door]')).toHaveCount(12);
+  await expect(page.getByLabel('Doors filled')).toHaveAttribute('max', '12');
   const code = await page.getByTestId('calendar-code').innerText();
   const raw = code.replaceAll(' ', '');
   expect(raw).toMatch(/^[A-F0-9]{12}$/);
@@ -86,6 +89,7 @@ test('a private owner session shares a public calendar, story and reusable code'
   });
   try {
     await guest.goto(url);
+    await expect(guest.locator('[data-door]')).toHaveCount(12);
     await expect(
       guest.getByRole('heading', { name: 'Jamie’s Advent' })
     ).toBeVisible();
@@ -108,4 +112,59 @@ test('a private owner session shares a public calendar, story and reusable code'
   }
   await page.getByLabel('Refresh calendar').click();
   await expect(page.getByRole('button', { name: 'Door 1 gift' })).toBeEnabled();
+});
+
+test('the last gift unlocks on day 12 and legacy calendars keep day 24', async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  const post = (data: object) =>
+    request.post('/api/advent', { data, headers: { Origin: baseURL! } });
+  const { id, key } = await (
+    await post({
+      action: 'create',
+      name: 'Robin',
+      starts: Date.now(),
+    })
+  ).json();
+  expect(id).toMatch(/^[a-f0-9-]{36}$/);
+  const send = (door: number) =>
+    post({
+      id,
+      action: 'send',
+      door,
+      toy: 'frog',
+      name: 'Jamie',
+      note: 'Surprise!',
+    });
+  const open = (door: number) => post({ id, key, action: 'open', door });
+  expect((await send(12)).ok()).toBeTruthy();
+  expect((await open(12)).status()).toBe(403);
+  for (const door of [13, 24]) {
+    expect((await send(door)).status()).toBe(400);
+    expect((await open(door)).status()).toBe(400);
+  }
+  // Advance only the fixture calendar in the isolated local test database.
+  const setDay = (days: number) =>
+    execFileSync('pnpm', [
+      'exec',
+      'wrangler',
+      'd1',
+      'execute',
+      'squishy',
+      '--local',
+      '--persist-to',
+      './.wrangler/e2e-state',
+      '--command',
+      `UPDATE advent SET starts=${Date.now() - (days - 1) * 86400000}, door_count=${days} WHERE id='${id}'`,
+    ]);
+  setDay(12);
+  expect(await (await open(12)).json()).toMatchObject({ note: 'Surprise!' });
+  setDay(24);
+  expect((await send(24)).ok()).toBeTruthy();
+  await page.goto('/#advent=' + id + '&owner=' + key);
+  await expect(page.locator('[data-door]')).toHaveCount(24);
+  await page.locator('[data-door="24"][data-filled=true]').click();
+  await expect(page.getByTestId('play-gift')).toBeVisible();
 });

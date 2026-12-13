@@ -1,6 +1,5 @@
 import { tr, pageUrl } from '@/squishy/language';
 import { formatCode } from './calendar-code';
-import { doors } from './catalog';
 
 async function toy(id: string) {
   const img = new Image();
@@ -14,7 +13,8 @@ export async function makeStory(
   name: string,
   code: string,
   host: string,
-  filled: number[]
+  filled: number[],
+  doors: number
 ) {
   const [bao, star, pony] = await Promise.all([
     toy('royal'),
@@ -95,28 +95,31 @@ export async function makeStory(
   sticker(pony, 824, 607, 287, 0.17);
   sticker(bao, 540, 606, 353, 0);
   const colors = ['#cef2ff', '#e8ddff', '#ffedb4', '#ffe2ed'];
+  const columns = doors === 12 ? 4 : 6;
+  const width = (852 + 18) / columns - 18;
+  const height = (520 + 20) / (doors / columns) - 20;
   for (let i = 0; i < doors; i++) {
-    const col = i % 6,
-      row = Math.floor(i / 6),
-      x = 114 + col * 145,
-      y = 803 + row * 135;
+    const col = i % columns,
+      row = Math.floor(i / columns),
+      x = 114 + col * (width + 18),
+      y = 803 + row * (height + 20);
     const taken = filled.includes(i + 1);
-    card(x, y + 7, 127, 115, 29, taken ? '#f896b4' : '#9bc5dd4f');
+    card(x, y + 7, width, height, 29, taken ? '#f896b4' : '#9bc5dd4f');
     card(
       x,
       y,
-      127,
-      115,
+      width,
+      height,
       29,
       taken ? '#ffb9d7' : colors[(col + row) % colors.length]
     );
-    ctx.font = '700 51px Fredoka';
+    ctx.font = '700 ' + Math.round(height * 0.44) + 'px Fredoka';
     ctx.fillStyle = blue;
-    ctx.fillText(String(i + 1), x + 64, y + 75);
+    ctx.fillText(String(i + 1), x + width / 2, y + height * 0.65);
     if (taken) {
       ctx.font = '30px sans-serif';
       ctx.fillStyle = '#b61760';
-      ctx.fillText('♥', x + 104, y + 35);
+      ctx.fillText('♥', x + width - 23, y + 35);
     }
   }
   label(

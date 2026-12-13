@@ -131,7 +131,7 @@
   border-top-width: 6cqw;
   border-radius: 5cqw;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1cqw;
   background: white;
   rotate: -8deg;
@@ -140,10 +140,10 @@
 }
 .mini-calendar i {
   font:
-    600 4.3cqw Fredoka,
+    600 5.4cqw Fredoka,
     sans-serif;
-  width: 8cqw;
-  height: 8cqw;
+  width: 12cqw;
+  height: 12cqw;
   display: grid;
   place-items: center;
   border-radius: 1.5cqw;

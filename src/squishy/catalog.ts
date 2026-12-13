@@ -135,7 +135,7 @@ export function usd(amount: number) {
   return '$' + (amount / 100).toFixed(2);
 }
 
-export const doors = 24;
+export const doors = 12;
 export const cents = 199;
 export const base = (
   import.meta.env.VITE_BASE_URL || 'http://localhost:3001'

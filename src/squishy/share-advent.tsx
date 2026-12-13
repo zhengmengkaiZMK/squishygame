@@ -17,8 +17,14 @@ import { useEffect, useState } from 'react';
 import { formatCode } from './calendar-code';
 import { invitations } from './share-links';
 
-type Props = { id: string; code: string; name: string; filled: number[] };
-export function ShareAdvent({ id, code, name, filled }: Props) {
+type Props = {
+  id: string;
+  code: string;
+  name: string;
+  filled: number[];
+  doors: number;
+};
+export function ShareAdvent({ id, code, name, filled, doors }: Props) {
   const apple =
     /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -74,7 +80,7 @@ export function ShareAdvent({ id, code, name, filled }: Props) {
     setLoading(true);
     try {
       const { makeStory } = await import('./story-pic');
-      const file = await makeStory(name, code, location.host, filled);
+      const file = await makeStory(name, code, location.host, filled, doors);
       setPic({ file, url: URL.createObjectURL(file) });
     } catch {
       tell(tr('Could not make your Story pic. Please try again.'));

@@ -26,6 +26,7 @@ type Board = {
   owner: boolean;
   code?: string;
   starts: number;
+  doors: number;
   today: number;
   gifts: { door: number; paid: number; opened: number }[];
   mode: 'demo' | 'stripe' | 'off';
@@ -200,7 +201,8 @@ export default function Advent({ play }: { play: (toy: Toy) => void }) {
           <h2>{tr('Create an Advent')}</h2>
           <p>
             {tr(
-              'Share 24 doors with friends. They can buy you digital squishies and leave notes. A new door unlocks every day.'
+              'Share a {0}-day calendar with friends. They can buy you digital squishies and leave notes. One door unlocks each day.',
+              doors
             )}
           </p>
           <label>
@@ -403,7 +405,8 @@ export default function Advent({ play }: { play: (toy: Toy) => void }) {
               </div>
             )}
             <div className="dates">
-              {date(board.starts)} – {date(board.starts + 23 * day)}{' '}
+              {date(board.starts)} –{' '}
+              {date(board.starts + (board.doors - 1) * day)}{' '}
               <button
                 type="button"
                 aria-label={tr('Refresh calendar')}
@@ -415,17 +418,17 @@ export default function Advent({ play }: { play: (toy: Toy) => void }) {
             {board.owner && (
               <div className="fill-progress">
                 <progress
-                  max={doors}
+                  max={board.doors}
                   value={filled.length}
                   aria-label={tr('Doors filled')}
                 />
                 <span>
-                  {filled.length} / {doors} {tr('filled')}
+                  {filled.length} / {board.doors} {tr('filled')}
                 </span>
               </div>
             )}
-            <div className="doors">
-              {Array.from({ length: doors }, (_, i) => {
+            <div className="doors" data-days={board.doors}>
+              {Array.from({ length: board.doors }, (_, i) => {
                 const n = i + 1,
                   g = board.gifts.find((t) => t.door === n);
                 return (
@@ -465,6 +468,7 @@ export default function Advent({ play }: { play: (toy: Toy) => void }) {
               id={access.id}
               name={board.name}
               code={board.code}
+              doors={board.doors}
               filled={filled}
             />
           )}

@@ -8,7 +8,7 @@ import {
   IconMessageCircleFilled,
   IconSparkles,
 } from '@tabler/icons-react';
-import { cents, rareCents, usd } from './catalog';
+import { cents, doors, rareCents, usd } from './catalog';
 import { packs } from './draw';
 
 function art(id: string) {
@@ -27,8 +27,8 @@ function art(id: string) {
 function Calendar() {
   return (
     <div className="mini-calendar">
-      {Array.from({ length: 24 }, (_, n) => (
-        <i key={n}>{n === 8 || n === 17 ? <IconGift /> : n + 1}</i>
+      {Array.from({ length: doors }, (_, n) => (
+        <i key={n}>{n === 2 || n === 9 ? <IconGift /> : n + 1}</i>
       ))}
     </div>
   );
@@ -39,7 +39,8 @@ function guide() {
     {
       title: tr('Make your calendar'),
       body: tr(
-        'Open My Advent, enter a nickname and choose the first day. Select Create my calendar to get 24 numbered doors. Save your private owner link for other devices.'
+        'Open My Advent, enter a nickname and choose the first day. Select Create my calendar to get {0} numbered doors. Save your private owner link for other devices.',
+        doors
       ),
       picture: (
         <>
@@ -212,7 +213,8 @@ export function PlayGuide({
         <h2 id="guide-title">{tr('How to play Squishy')}</h2>
         <p>
           {tr(
-            'Pick a toy and hold to squeeze it. Try Slow press to knead one spot at a time, or Two hands to squeeze from both sides. Share a 24-door calendar to get gifts from friends, or open a blind box for a chance at a rare squishy.'
+            'Pick a toy and hold to squeeze it. Try Slow press to knead one spot at a time, or Two hands to squeeze from both sides. Share a {0}-day calendar to get gifts from friends, or open a blind box for a chance at a rare squishy.',
+            doors
           )}
         </p>
       </div>

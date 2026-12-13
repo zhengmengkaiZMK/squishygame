@@ -87,7 +87,11 @@ describe('Advent pricing', () => {
     const id = crypto.randomUUID();
     const first = vi
       .fn()
-      .mockResolvedValueOnce({ name: 'Max', starts: Date.now() })
+      .mockResolvedValueOnce({
+        name: 'Max',
+        starts: Date.now(),
+        door_count: 12,
+      })
       .mockResolvedValueOnce(null);
     prepare.mockReturnValue({ bind });
     bind.mockReturnValue({ first, run });
