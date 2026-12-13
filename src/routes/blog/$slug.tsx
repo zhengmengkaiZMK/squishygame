@@ -36,10 +36,14 @@ export const Route = createFileRoute('/blog/$slug')({
                 '@context': 'https://schema.org',
                 '@type': 'BlogPosting',
                 headline: p.title,
+                description: p.description,
+                image: p.image ? base + p.image : base + '/og/home.png',
                 datePublished: new Date(p.date).toISOString(),
                 url: base + pageUrl('/blog/' + p.slug),
                 inLanguage: p.locale,
                 author: { '@type': 'Organization', name: 'Squishy' },
+                publisher: { '@type': 'Organization', name: 'Squishy' },
+                isPartOf: { '@id': base + '/#site' },
               }).replaceAll('<', '\\u003c'),
             },
           ],
@@ -64,7 +68,7 @@ function Story() {
               })}
             </time>
           </div>
-          <img src={p.image || '/toys/dumpling.webp'} alt="" />
+          <img src={p.image || '/toys/dumpling.webp'} alt={p.title} />
         </div>
         <div
           lang={p.locale}

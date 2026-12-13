@@ -1,4 +1,11 @@
-import { tr, languageLinks, languageTag, pageUrl } from '@/squishy/language';
+import {
+  tr,
+  languageLinks,
+  languageTag,
+  languages,
+  codes,
+  pageUrl,
+} from '@/squishy/language';
 import { base, cents, rareCents, usd } from './catalog';
 import { odds, ranked } from './rarity';
 function answers(special: boolean) {
@@ -94,6 +101,8 @@ export function info(special: boolean) {
       );
   const url = base + pageUrl(path),
     faq = answers(special);
+  const ogLocale = languageTag().replace('-', '_');
+  const ogImage = special ? '/og/dumpling.png' : '/og/home.png';
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -170,7 +179,24 @@ export function info(special: boolean) {
         { property: 'og:description', content: description },
         { property: 'og:url', content: url },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: base + '/toys/dumpling.webp' },
+        { property: 'og:site_name', content: 'Squishy' },
+        { property: 'og:locale', content: ogLocale },
+        ...codes
+          .filter((code) => languages[code].tag !== languageTag())
+          .map((code) => ({
+            property: 'og:locale:alternate',
+            content: languages[code].tag.replace('-', '_'),
+          })),
+        {
+          property: 'og:image',
+          content: base + ogImage,
+        },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: title },
+        { name: 'twitter:description', content: description },
+        { name: 'twitter:image', content: base + ogImage },
       ],
       links: [
         ...languageLinks(path),

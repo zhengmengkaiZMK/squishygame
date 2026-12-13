@@ -5,6 +5,7 @@ import {
   languages,
   codes,
   language,
+  languageTag,
   switchLanguage,
 } from '@/squishy/language';
 import {
@@ -24,9 +25,11 @@ export function pageMeta(
   name: string,
   path?: string,
   description?: string,
-  image = '/toys/dumpling.webp'
+  image = '/og/home.png'
 ) {
   const title = name + ' | Squishy';
+  const ogImage = image.startsWith('/') ? base + image : image;
+  const ogLocale = languageTag().replace('-', '_');
   return {
     meta: [
       { title },
@@ -35,10 +38,21 @@ export function pageMeta(
             { name: 'description', content: description ?? name },
             { property: 'og:title', content: title },
             {
+              property: 'og:description',
+              content: description ?? name,
+            },
+            { property: 'og:type', content: 'website' },
+            { property: 'og:site_name', content: 'Squishy' },
+            { property: 'og:locale', content: ogLocale },
+            {
               property: 'og:image',
-              content: image.startsWith('/') ? base + image : image,
+              content: ogImage,
             },
             { property: 'og:url', content: base + pageUrl(path) },
+            { name: 'twitter:card', content: 'summary_large_image' },
+            { name: 'twitter:title', content: title },
+            { name: 'twitter:description', content: description ?? name },
+            { name: 'twitter:image', content: ogImage },
           ]
         : [{ name: 'robots', content: 'noindex,nofollow' }]),
     ],

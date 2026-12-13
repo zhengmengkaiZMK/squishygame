@@ -12,7 +12,7 @@ export const Route = createFileRoute('/shop')({
       tr(
         'Shop physical dumplings, animals and food squishies from TabaSquishy and Funny Squishy. Compare toys and buy directly from each seller.'
       ),
-      '/shop/golden-bao.webp'
+      '/og/shop.png'
     ),
     scripts: [
       {
