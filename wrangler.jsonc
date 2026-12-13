@@ -24,7 +24,7 @@
   "main": "./src/server.ts",
 
   // Enables Workers Trace Events Logpush for a Worker
-  "logpush": true,
+  "logpush": false,
 
   // Whether Wrangler should keep variables configured in the dashboard on deploy
   "keep_vars": true,
@@ -44,6 +44,8 @@
 
   // Custom domains
   // https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+  "workers_dev": true,
+  "preview_urls": false,
   "routes": [],
   /**
    * Bindings
@@ -58,7 +60,7 @@
     {
       "binding": "DB",
       "database_name": "squishy",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e425a814-9512-4eaa-b99a-735ccee7b1b6",
       "migrations_dir": "./src/db/migrations"
     }
   ]
