@@ -87,13 +87,15 @@ for (const [index, fn] of functions.entries()) {
     expect(mocks.isSubscribed).not.toHaveBeenCalled();
     expect(mocks.unsubscribe).not.toHaveBeenCalled();
   });
-  test(`operation ${index}: unverified requests are rejected`, async () => {
+  test(`operation ${index}: unverified accounts are accepted`, async () => {
+    // Email verification is no longer required, so a legacy account with
+    // emailVerified: false goes through like any other signed-in user.
     mocks.getSession.mockResolvedValue({
       user: { id: 'owner', emailVerified: false },
     });
-    const response = (await call()) as Response;
-    expect(response.status).toBe(403);
-    expect(mocks.getDb).not.toHaveBeenCalled();
+    await call();
+    const provider = index === 0 ? mocks.isSubscribed : mocks.unsubscribe;
+    expect(provider).toHaveBeenCalledExactlyOnceWith('owner@example.test');
   });
   test(`operation ${index}: supplied email cannot select another user`, async () => {
     await call({ data: { email: 'other@example.test' } });

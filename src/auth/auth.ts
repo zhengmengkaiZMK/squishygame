@@ -98,12 +98,6 @@ const getGoogleTokenHandlers = () => {
  * https://www.better-auth.com/docs/reference/options
  * https://www.better-auth.com/docs/adapters/drizzle
  */
-const localSignUp =
-  import.meta.env.DEV &&
-  ['localhost', '127.0.0.1', '[::1]'].includes(
-    new URL(getBaseUrl()).hostname
-  ) &&
-  !process.env.MAIL_FROM;
 export const auth = betterAuth({
   baseURL: getBaseUrl(),
   appName: websiteConfig.metadata?.name,
@@ -132,8 +126,10 @@ export const auth = betterAuth({
   emailAndPassword: {
     // https://discord.com/channels/1300839113142046730/1300839113594769431/1454280549060444393
     enabled: websiteConfig.auth?.enableCredentialLogin ?? false,
-    // https://www.better-auth.com/docs/concepts/email#2-require-email-verification
-    requireEmailVerification: !localSignUp,
+    // Product decision: registration does not require email verification.
+    // New users are marked verified on creation (see databaseHooks below), so
+    // no verification email is sent on sign-up or sign-in.
+    requireEmailVerification: false,
     // https://www.better-auth.com/docs/authentication/email-password#forget-password
     sendResetPassword: async ({ user, url }) => {
       await sendAuthEmail(
@@ -160,8 +156,8 @@ export const auth = betterAuth({
         sendEmail
       );
     },
-    sendOnSignIn: !localSignUp,
-    sendOnSignUp: !localSignUp,
+    sendOnSignIn: false,
+    sendOnSignUp: false,
   },
   socialProviders: {
     // https://www.better-auth.com/docs/authentication/google
@@ -204,7 +200,9 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => ({
-          data: localSignUp ? { ...user, emailVerified: true } : user,
+          // Treat every new account as verified so the emailVerified checks in
+          // the route/API middlewares pass without a verification email.
+          data: { ...user, emailVerified: true },
         }),
         after: async (user) => {
           await onCreateUser(user);
