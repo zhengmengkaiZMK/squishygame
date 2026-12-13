@@ -1,0 +1,184 @@
+import { tr, languageLinks, languageTag, pageUrl } from '@/squishy/language';
+import { base, cents, rareCents, usd } from './catalog';
+import { odds, ranked } from './rarity';
+function answers(special: boolean) {
+  const general = [
+    [
+      tr('What is a squishy?'),
+      tr(
+        'A squishy is a soft toy that changes shape when you squeeze it and slowly returns to its original shape. On Squishy, you can play with eight digital 3D toys in your browser for free.'
+      ),
+    ],
+    [
+      tr('How do I play with a squishy online?'),
+      tr(
+        'In Classic, drag to stretch a toy or hold for about 1.6 seconds to pop it. In Slow press, press with a finger or mouse to leave a dent. Knead different spots until the meter reaches 100% to pop the toy, or let go to watch it slowly rise.'
+      ),
+    ],
+    [
+      tr('Can I play without sound?'),
+      tr(
+        'Yes. Use the speaker button to turn off the soft crackles, pops and bounce sounds. Your browser remembers this choice.'
+      ),
+    ],
+    [
+      tr('How does the rare squishy draw work?'),
+      tr(
+        'Each round shows three matching packages. The packaging determines the possible prizes. The percentages shown include empty boxes. Only the chosen package opens. Each draw has a 1 in 3 chance of a rare virtual toy. Your first draw is free. Sign up or log in on the same browser to save a win. Registering after your free draw does not give you another one.'
+      ),
+    ],
+    [
+      tr('Which squishy is the rarest?'),
+      tr(
+        '{0} is the rarest. Its chance is {1} per pick in {2} rounds. Each pick is independent. A friend can also choose it directly as a {3} Advent gift.',
+        tr(ranked[0].name),
+        odds(ranked[0]),
+        tr(ranked[0].label).toLowerCase(),
+        usd(rareCents)
+      ),
+    ],
+    [
+      tr('How much do extra squishy draws cost?'),
+      tr(
+        'One-time packs cost $9.90 for 5 draws, $19.90 for 12 or $39.90 for 30. Draws can be empty or repeat a toy. Collectibles stay in your account for play only and cannot be exchanged for money or sent as gifts.'
+      ),
+    ],
+    [
+      tr('How do I send a squishy to a friend?'),
+      tr(
+        'Ask your friend for their Advent link. Pick an empty door, choose a toy, add your name and a short note, then complete checkout. A classic digital gift costs {0} and a rare gift costs {1} USD, even if you’ve unlocked it for free play. Your friend can unwrap it on or after its date and play with it again anytime.',
+        usd(cents),
+        usd(rareCents)
+      ),
+    ],
+  ];
+  const dumpling = [
+    [
+      tr('What is a dumpling squishy?'),
+      tr(
+        'A dumpling squishy is a soft toy shaped like a pleated bun. This digital version has a rounded base, a folded top and a smiling face that changes as you press the dough.'
+      ),
+    ],
+    [
+      tr('How do I squish the dumpling?'),
+      tr(
+        'Press near the center to flatten the bun. Hold near a pleat and drag sideways to pull the dough. On a keyboard, focus the dumpling and hold Space.'
+      ),
+    ],
+    [
+      tr('What happens if I pop the dumpling?'),
+      tr(
+        'In Classic, the bun pops after about 1.6 seconds. Release to bring it back. In Slow press, the bun keeps its dents and pops only when you knead enough of the surface to fill the meter. It then comes back on its own.'
+      ),
+    ],
+    [
+      tr('Can I give someone a dumpling squishy?'),
+      tr(
+        'Yes. Open their Advent link, choose an empty door, select Dumpling and add a message before checkout. They unwrap the digital bun in their browser. No physical item is shipped.'
+      ),
+    ],
+  ];
+  return special ? dumpling : general;
+}
+export function info(special: boolean) {
+  const path = special ? '/dumpling-squishy' : '/';
+  const title = special
+    ? tr('Dumpling Squishy – Squeeze a 3D Bao Online | Squishy')
+    : tr('Squishy – Play with Free 3D Squishy Toys Online');
+  const description = special
+    ? tr(
+        'Press, stretch and pop a smiling dumpling squishy. Watch the pleats bounce back and hear soft crackles as you squeeze in your browser.'
+      )
+    : tr(
+        'Play with eight free 3D squishy toys. Hold to squeeze, drag to stretch and let go to hear them bounce back. Create a digital Advent calendar for friends.'
+      );
+  const url = base + pageUrl(path),
+    faq = answers(special);
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': base + '/#site',
+        name: 'Squishy',
+        url: base + '/',
+        inLanguage: languageTag(),
+      },
+      {
+        '@type': 'WebApplication',
+        name: special ? tr('Dumpling Squishy') : 'Squishy',
+        url,
+        description,
+        applicationCategory: 'GameApplication',
+        operatingSystem: 'Web browser',
+        isPartOf: { '@id': base + '/#site' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        featureList: [
+          tr('3D squeeze and stretch'),
+          tr('360-degree rotation and two-handed squeezing on WebGL 2 devices'),
+          tr('Interactive sound effects'),
+          tr('Rare squishy blind boxes'),
+          tr('Digital Advent gifts'),
+        ],
+      },
+      ...(special
+        ? []
+        : [
+            {
+              '@type': 'ItemList',
+              name: tr('Squishy rarity guide'),
+              url: url + '#rarity',
+              itemListElement: ranked.map((t, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                item: {
+                  '@type': 'Thing',
+                  name: tr(t.name),
+                  image: base + '/toys/' + t.id + '.webp',
+                  description:
+                    tr(t.tier) +
+                    ' · ' +
+                    tr(
+                      '{0} per pick in {1} rounds.',
+                      odds(t),
+                      tr(t.label).toLowerCase()
+                    ) +
+                    ' ' +
+                    tr(t.blurb),
+                },
+              })),
+            },
+          ]),
+      {
+        '@type': 'FAQPage',
+        url: url + '#questions',
+        mainEntity: faq.map(([name, text]) => ({
+          '@type': 'Question',
+          name,
+          acceptedAnswer: { '@type': 'Answer', text },
+        })),
+      },
+    ],
+  };
+  return {
+    faq,
+    head: {
+      meta: [
+        { title },
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { property: 'og:url', content: url },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:image', content: base + '/toys/dumpling.webp' },
+      ],
+      links: [
+        ...languageLinks(path),
+        { rel: 'preload', as: 'image', href: '/toys/dumpling.webp' },
+      ],
+      scripts: [
+        { type: 'application/ld+json', children: JSON.stringify(data) },
+      ],
+    },
+  };
+}

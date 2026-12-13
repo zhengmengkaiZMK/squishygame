@@ -1,0 +1,386 @@
+.slow-toy::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  border-radius: 25%;
+  pointer-events: auto;
+}
+.slow-toy:not([data-state="idle"]) ~ .hint {
+  opacity: 0;
+}
+.slow-toy[data-state="idle"] + .pressure-meter {
+  visibility: hidden;
+  opacity: 0;
+}
+.pressure-meter {
+  top: 88%;
+  padding: 4px 4px 4px 14px;
+  gap: 0.5em;
+  font-size: clamp(14px, 1.15vw, 20px);
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.pressure-meter progress {
+  appearance: none;
+  width: 6em;
+  height: 0.8em;
+  border: 0;
+  background: #daf2ff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.pressure-meter progress::-webkit-progress-bar {
+  background: #daf2ff;
+}
+.pressure-meter progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #ff9dba, #ff539a);
+  border-radius: 20px;
+}
+.pressure-meter progress::-moz-progress-bar {
+  background: #ff539a;
+  border-radius: 20px;
+}
+.pressure-meter span {
+  width: 2.4em;
+  text-align: center;
+}
+.pressure-meter button {
+  height: 2.1em;
+  width: 2.1em;
+  color: #2368aa;
+  background: #d7f3ff;
+  border-radius: 50%;
+  font-size: inherit;
+}
+.pressure-meter svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.room .stage {
+  inset: max(86px, 12.8svh) 0 4.4svh;
+}
+.room .toy-name {
+  font-size: clamp(39px, min(5.1vw, 7.6svh), 88px);
+}
+.room .arena {
+  min-height: 0;
+  padding-bottom: 1.3svh;
+}
+.room .squeeze {
+  --size: min(34vw, 39.5svh, 548px);
+}
+.room .arena[data-dual="true"] .squeeze {
+  --size: min(32vw, 36svh, 500px);
+}
+.room .arena[data-dual="true"] .hint {
+  left: 72%;
+  top: 3%;
+}
+.room .arena[data-rotate="true"] .hint {
+  opacity: 1;
+}
+.room .arena[data-rotate="true"] .pressure-meter {
+  visibility: hidden;
+}
+.room .heart {
+  right: 21%;
+  top: 68%;
+  width: min(5vw, 7svh);
+}
+.room .star {
+  left: 20%;
+  top: 34%;
+}
+.hero-actions,
+.play-tools,
+.room .play-modes,
+.pressure-meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-actions {
+  gap: 1.85em;
+  margin-top: 2.2svh;
+  font-size: clamp(18px, min(2.15vw, 2.85svh), 32px);
+  z-index: 2;
+}
+.hero-actions button {
+  position: relative;
+  font-size: inherit;
+  border-radius: 99px;
+  height: 2.42em;
+  min-width: 8.9em;
+  padding: 0 0.94em 0 2.72em;
+  color: white;
+  border: 3px solid white;
+  box-shadow:
+    0 5px #047fc14d,
+    inset 0 -4px var(--rim),
+    inset 0 3px #ffffff57;
+  text-shadow: 0 2px var(--rim);
+  white-space: nowrap;
+  font-weight: 700;
+}
+.hero-actions img {
+  position: absolute;
+  width: 3.3em;
+  left: -0.7em;
+  bottom: -0.45em;
+  rotate: -9deg;
+  filter: drop-shadow(0 4px 2px #6b359040);
+}
+.hero-actions .advent-cta {
+  background: linear-gradient(#ff8aab, #ff437f 64%, #ed3570);
+  --rim: #cb225f;
+}
+.hero-actions .rare-draw {
+  background: linear-gradient(#b779ff, #8346ee 68%, #753cdc);
+  --rim: #6330be;
+}
+.hero-actions .rare-draw img {
+  animation: treasure 4s ease-in-out infinite;
+}
+.play-tools {
+  gap: 0.7em;
+  margin-bottom: 2.6svh;
+  font-size: clamp(15px, min(1.44vw, 2.05svh), 22px);
+  z-index: 2;
+}
+.room .play-modes,
+.tool-pill,
+.pressure-meter {
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  padding: 4px;
+  box-shadow:
+    0 5px #047fc14d,
+    inset 0 -2px #d1f3ff;
+  color: #235389;
+  white-space: nowrap;
+  margin: 0;
+}
+.play-modes button,
+.tool-pill {
+  height: 2.25em;
+  padding: 0 0.84em;
+  border-radius: 100px;
+  color: #235389;
+  font-size: inherit;
+  gap: 0;
+  display: block;
+}
+.tool-pill {
+  height: calc(2.25em + 8px);
+  display: flex;
+  gap: 0.35em;
+}
+.tool-pill svg {
+  width: 1.38em;
+  height: 1.38em;
+}
+.grip-options b {
+  display: none;
+  font-weight: inherit;
+}
+.play-modes button[aria-pressed="true"],
+.tool-pill.done {
+  background: linear-gradient(#fff677, #ffda41);
+  box-shadow: inset 0 -3px #ffb826;
+  color: #613f18;
+}
+.room .grip-options [aria-pressed="true"] {
+  background: linear-gradient(#71dafa, #26b6f6);
+  box-shadow: inset 0 -3px #129fe8;
+  color: #093d6f;
+}
+.pressure-meter {
+  position: absolute;
+  left: 79%;
+  translate: -50% -50%;
+  top: 78%;
+  padding-left: 14px;
+  z-index: 3;
+}
+.room .hint {
+  left: calc(50% + min(18vw, 22svh, 310px));
+  top: 12%;
+}
+@media (max-width: 960px) {
+  .room .arena[data-dual="true"] .hint {
+    left: 73%;
+    top: 1%;
+  }
+  .room .heart {
+    right: 12%;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .room .stage {
+    inset: max(76px, 12svh) 0 5svh;
+  }
+  .room .toy-name {
+    font-size: min(9vw, 6.4svh);
+  }
+  .hero-actions {
+    font-size: min(4.5vw, 2.7svh);
+    gap: 1.45em;
+    margin-top: 2.7svh;
+  }
+  .hero-actions button {
+    height: 2.6em;
+    border-width: 2px;
+  }
+  .room .squeeze {
+    --size: min(62vw, 33svh);
+  }
+  .room .arena[data-dual="true"] .squeeze {
+    --size: min(49vw, 31svh);
+  }
+  .room .arena {
+    padding-bottom: 4svh;
+  }
+  .room .star {
+    left: 6%;
+    top: 32%;
+  }
+  .room .heart {
+    right: 7%;
+    top: 64%;
+    width: 8vw;
+  }
+  .room .arena .hint,
+  .room .arena[data-dual="true"] .hint {
+    left: 50%;
+    translate: -50% 0;
+    top: auto;
+    bottom: 3%;
+    font-size: min(6vw, 3svh);
+  }
+  .pressure-meter {
+    top: auto;
+    bottom: 1%;
+    left: 50%;
+    translate: -50% 0;
+    font-size: 13px;
+  }
+  .play-tools {
+    font-size: clamp(12px, 3.25vw, 16px);
+    gap: 1.5vw;
+    margin-bottom: 3svh;
+  }
+  .play-modes button {
+    height: 2.55em;
+    padding: 0 0.56em;
+  }
+  .room .play-modes {
+    padding: 3px;
+  }
+  .grip-options b {
+    display: inline;
+  }
+  .grip-options span {
+    display: none;
+  }
+  .rotate-toggle {
+    padding: 0 0.51em;
+    height: calc(2.55em + 6px);
+    gap: 2px;
+  }
+  .rotate-toggle svg {
+    width: 1.2em;
+  }
+}
+@media (max-width: 375px) {
+  .play-tools {
+    gap: 1vw;
+    font-size: 11.7px;
+  }
+  .play-modes button {
+    padding: 0 0.42em;
+    height: 32px;
+  }
+  .rotate-toggle svg {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .room .stage {
+    inset: 16% 0 3%;
+  }
+  .room .toy-name {
+    font-size: 7.2svh;
+  }
+  .hero-actions {
+    position: absolute;
+    top: 38%;
+    width: 92%;
+    justify-content: space-between;
+    font-size: min(2.22vw, 3.65svh);
+    padding: 0 0.4em;
+  }
+  .hero-actions button {
+    border-width: 2px;
+  }
+  .room .squeeze,
+  .room .arena[data-dual="true"] .squeeze {
+    --size: min(27vw, 36svh);
+  }
+  .room .arena > .circle {
+    width: min(9svh, 40px);
+    top: 14%;
+  }
+  .room .hint,
+  .room .star,
+  .room .heart {
+    display: none;
+  }
+  .room .arena {
+    padding: 0;
+  }
+  .play-tools {
+    font-size: 12px;
+    margin-bottom: 2.4svh;
+  }
+  .play-modes button {
+    height: 2em;
+  }
+  .tool-pill {
+    height: 32px;
+  }
+  .pressure-meter {
+    top: 85%;
+    left: 84%;
+    font-size: 11px;
+  }
+  .pressure-meter progress {
+    width: 4em;
+  }
+}
+
+.room .arena[data-dual="true"] .squeeze canvas {
+  width: 219.6%;
+  aspect-ratio: 1.2;
+}
+.room .arena[data-rotate="true"] .squeeze:before {
+  content: "";
+  position: absolute;
+  inset: -16% -6%;
+  border-radius: 28%;
+}
+.room .arena[data-dual="true"] .squeeze:before {
+  content: "";
+  position: absolute;
+  inset: -16% -30%;
+  border-radius: 28%;
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .room .arena .hint,
+  .room .arena[data-dual="true"] .hint {
+    bottom: 7%;
+  }
+  .room .arena[data-dual="true"] .squeeze {
+    --size: min(45vw, 29svh);
+  }
+}

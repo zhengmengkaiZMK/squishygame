@@ -1,0 +1,32 @@
+import { tr } from '@/squishy/language';
+import { createFileRoute } from '@tanstack/react-router';
+import { guestRouteMiddleware } from '@/middlewares/guest-middleware';
+import { signInOptions } from '@/api/club';
+import { pageMeta } from '@/squishy/frame';
+import { SignIn } from '@/squishy/sign-in';
+export const Route = createFileRoute('/auth/login')({
+  server: { middleware: [guestRouteMiddleware] },
+  head: () => pageMeta(tr('Login')),
+  loader: () => signInOptions(),
+  validateSearch: (
+    s: Record<string, unknown>
+  ): { next?: string; token?: string; error?: string } => ({
+    next: s.next === 'shop' || s.next === 'draw' ? s.next : undefined,
+    token: typeof s.token === 'string' ? s.token : undefined,
+    error: typeof s.error === 'string' ? s.error : undefined,
+  }),
+  component: AuthPage,
+});
+function AuthPage() {
+  const { next, token, error } = Route.useSearch();
+  return (
+    <SignIn
+      {...Route.useLoaderData()}
+      mode="login"
+      token={token}
+      shop={next === 'shop'}
+      draw={next === 'draw'}
+      error={error}
+    />
+  );
+}

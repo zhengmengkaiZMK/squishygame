@@ -1,0 +1,340 @@
+.play-guide {
+  max-width: 1260px;
+  margin: auto;
+  padding: clamp(48px, 6vw, 88px) 5% 0;
+  box-sizing: content-box;
+  text-align: center;
+}
+.guide-intro {
+  max-width: 790px;
+  margin: auto;
+}
+.guide-intro h2 {
+  font-size: clamp(36px, 4.5vw, 65px);
+  letter-spacing: -0.035em;
+  margin: 0 0 14px;
+}
+.guide-intro p {
+  margin: 0;
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.55;
+}
+.play-guide h3 {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 1em;
+  letter-spacing: -0.025em;
+}
+.walkthrough {
+  margin-top: 46px;
+  padding: clamp(24px, 3.4vw, 52px);
+  background: white;
+  border-radius: 42px;
+  box-shadow: 0 7px #c8eafa;
+  --accent: #db2469;
+  --light: #ffdde9;
+  --pale: #fff4f8;
+}
+.walkthrough.luck {
+  --accent: #7332cc;
+  --light: #dfd4ff;
+  --pale: #f7f3ff;
+}
+.play-guide :is(ol, ul) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 29px);
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.walkthrough li {
+  min-width: 0;
+  text-align: left;
+}
+.play-guide h4 {
+  margin: 17px 0 8px;
+  font-size: clamp(18px, 1.57vw, 22px);
+  line-height: 1.16;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.play-guide h4 span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 1.49em;
+  height: 1.49em;
+  font-size: 0.92em;
+  background: var(--accent);
+  color: white;
+}
+.play-guide li p {
+  font-size: 17px;
+  line-height: 1.49;
+  color: #3b6083;
+  margin: 0;
+  font-weight: 500;
+}
+.walkthrough a {
+  color: var(--accent);
+}
+.walkthrough .primary {
+  margin-top: 32px;
+  background: var(--accent);
+  color: white;
+  box-shadow:
+    0 5px var(--light),
+    inset 0 -4px #48054a32;
+}
+.guide-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.54;
+  border-radius: 24px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 30%, var(--pale), var(--light));
+  overflow: hidden;
+  container-type: inline-size;
+}
+.guide-art:before,
+.guide-art:after {
+  content: "✦";
+  position: absolute;
+  color: white;
+  font-size: 11cqw;
+  left: 6%;
+  top: 9%;
+  z-index: -1;
+}
+.guide-art:after {
+  left: auto;
+  top: auto;
+  right: 10%;
+  bottom: 8%;
+  font-size: 7cqw;
+}
+.guide-art img {
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(0 1.5cqw 1cqw #6a205733);
+}
+.guide-art > svg {
+  position: absolute;
+}
+.mini-calendar {
+  border: 2cqw solid white;
+  border-top-width: 6cqw;
+  border-radius: 5cqw;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1cqw;
+  background: white;
+  rotate: -8deg;
+  box-shadow: 0 1.4cqw #e689ab;
+  translate: -5cqw 0;
+}
+.mini-calendar i {
+  font:
+    600 4.3cqw Fredoka,
+    sans-serif;
+  width: 8cqw;
+  height: 8cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 1.5cqw;
+  background: #ff6291;
+  color: white;
+}
+.mini-calendar i:nth-child(3n) {
+  background: #9662ee;
+}
+.mini-calendar svg {
+  width: 6cqw;
+  height: auto;
+}
+.friends .picture-0 img {
+  width: 35%;
+  position: absolute;
+  right: 4%;
+  bottom: 2%;
+  rotate: 10deg;
+}
+.friends .picture-1 img {
+  width: 42%;
+  translate: -25% 19%;
+  rotate: -8deg;
+}
+.bubble-chat,
+.gift-note {
+  font-size: 6cqw;
+  color: #74427d;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2cqw 5cqw;
+  background: white;
+  box-shadow: 0 1.6cqw #cf85b34a;
+  position: absolute;
+  font-weight: 600;
+  border-radius: 12cqw;
+  top: 14%;
+  rotate: -5deg;
+}
+.bubble-chat svg,
+.gift-note svg {
+  width: 7cqw;
+  height: auto;
+  color: #f74288;
+}
+.picture-1 > svg {
+  color: #9159ee;
+  width: 19cqw;
+  height: auto;
+  right: 17%;
+  bottom: 15%;
+  rotate: 10deg;
+}
+.friends .picture-2 img:first-child {
+  rotate: -8deg;
+  translate: -25% 3%;
+}
+.friends .picture-2 img + img {
+  position: absolute;
+  width: 40%;
+  right: 8%;
+  rotate: 9deg;
+  bottom: 9%;
+}
+.friends .picture-2 svg {
+  color: #fc4389;
+  width: 13cqw;
+  height: auto;
+  right: 24%;
+  top: 15%;
+  rotate: 15deg;
+}
+.gift-note {
+  rotate: -12deg;
+  left: 9%;
+  border-radius: 3cqw;
+  top: 23%;
+  padding: 5cqw 4cqw 13cqw;
+}
+.friends .picture-3 img {
+  translate: 30% 9%;
+  rotate: 8deg;
+}
+.luck .picture-0 img {
+  width: 61%;
+  rotate: -6deg;
+}
+.luck :is(.picture-0, .picture-2) svg {
+  color: white;
+  width: 17cqw;
+  height: auto;
+  right: 12%;
+  top: 8%;
+}
+.luck .picture-1 img {
+  width: 34%;
+}
+.luck .picture-1 img:nth-child(2) {
+  translate: 0 -20%;
+}
+.luck .picture-1 svg {
+  bottom: 9%;
+  right: 32%;
+  color: white;
+  stroke: #552395;
+  stroke-width: 1.4;
+  rotate: -9deg;
+}
+.luck .picture-2 img:first-child {
+  position: absolute;
+  bottom: 0;
+}
+.luck .picture-2 img + img {
+  translate: 0 -22%;
+  width: 45%;
+}
+.luck .picture-3 img {
+  width: 38%;
+  margin: 0 -4%;
+  translate: 0 15%;
+  rotate: -10deg;
+}
+.luck .picture-3 img:nth-child(2) {
+  translate: 0 -27%;
+  z-index: 1;
+  rotate: 0deg;
+}
+.luck .picture-3 img:last-child {
+  rotate: 10deg;
+}
+.perks {
+  margin-top: clamp(60px, 6vw, 95px);
+}
+.perks ul {
+  grid-template-columns: repeat(5, 1fr);
+}
+.perks h4 {
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+.perks img {
+  width: 104px;
+  height: auto;
+  filter: drop-shadow(0 7px 4px #04628821);
+}
+@media (max-width: 1000px) {
+  .play-guide ol {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 22px;
+  }
+  .perks ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 590px) {
+  .walkthrough {
+    border-radius: 28px;
+    padding: 26px 21px;
+  }
+  .play-guide ol {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .guide-art {
+    aspect-ratio: 1.85;
+  }
+  .play-guide li p {
+    font-size: 16px;
+  }
+  .play-guide h4 {
+    font-size: 20px;
+  }
+  .perks ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .perks li {
+    text-align: left;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 25% 1fr;
+    column-gap: 15px;
+  }
+  .perks h4 {
+    justify-content: start;
+    margin: 0 0 6px;
+  }
+  .perks img {
+    grid-row: 1 / 3;
+    width: 100%;
+  }
+}

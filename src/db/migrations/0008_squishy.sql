@@ -1,0 +1,17 @@
+CREATE TABLE advent (
+ id TEXT PRIMARY KEY,
+ owner_hash TEXT NOT NULL,
+ name TEXT NOT NULL,
+ starts INTEGER NOT NULL
+);
+CREATE TABLE gift (
+ calendar TEXT NOT NULL REFERENCES advent(id),
+ door INTEGER NOT NULL CHECK(door BETWEEN 1 AND 24),
+ toy TEXT NOT NULL,
+ sender TEXT NOT NULL,
+ note TEXT NOT NULL,
+ purchase TEXT NOT NULL UNIQUE,
+ paid INTEGER NOT NULL DEFAULT 0,
+ opened INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(calendar,door)
+);
