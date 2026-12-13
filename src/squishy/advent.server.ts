@@ -56,6 +56,41 @@ function fail(error: string, status = 400) {
   return reply({ error }, status);
 }
 
+/**
+ * Releases a door held by an unpaid checkout so the sender can retry.
+ * The abandoned session is expired at Stripe first: an expired session can
+ * never be paid, so the release cannot race a completing payment. Sessions
+ * that are complete (paid, webhook pending) keep holding the door.
+ */
+async function releaseAbandonedCheckout(
+  stripe: Stripe,
+  db: D1Database,
+  calendar: string,
+  door: number,
+  purchase: string
+): Promise<boolean> {
+  const session = await stripe.checkout.sessions
+    .retrieve(purchase)
+    .catch(() => null);
+  if (!session || session.status === 'complete') return false;
+  if (session.status === 'open') {
+    const expired = await stripe.checkout.sessions
+      .expire(session.id)
+      .then(() => true)
+      .catch(() => false);
+    // Expiry can fail when a payment is completing right now; let the
+    // webhook settle that case instead of releasing the door.
+    if (!expired) return false;
+  }
+  const result = await db
+    .prepare(
+      'DELETE FROM gift WHERE calendar=? AND door=? AND purchase=? AND paid=0'
+    )
+    .bind(calendar, door, purchase)
+    .run();
+  return !!result.meta.changes;
+}
+
 async function webhook(request: Request, stripe: Stripe, secret: string) {
   let event: Stripe.Event;
   try {
@@ -192,13 +227,22 @@ export async function handleAdvent(request: Request) {
     return gift ? reply(gift) : fail('This gift is not ready yet.', 409);
   }
   if (!demo && !stripe) return fail('Checkout is unavailable.', 503);
-  if (
-    await db
-      .prepare('SELECT door FROM gift WHERE calendar=? AND door=?')
-      .bind(p.id, p.door)
-      .first()
-  )
-    return fail('That door was taken. Pick another one.', 409);
+  const taken = await db
+    .prepare('SELECT purchase,paid FROM gift WHERE calendar=? AND door=?')
+    .bind(p.id, p.door)
+    .first<{ purchase: string; paid: number }>();
+  if (taken) {
+    // Unpaid reservations (abandoned checkouts) must not block the door.
+    if (
+      stripe &&
+      !taken.paid &&
+      (await releaseAbandonedCheckout(stripe, db, p.id, p.door, taken.purchase))
+    ) {
+      // Released; fall through to the new checkout below.
+    } else {
+      return fail('That door was taken. Pick another one.', 409);
+    }
+  }
   const product = gifts.find((t) => t.id === p.toy);
   if (!product) return fail('Unknown toy.');
   const amount = priceOf(product);
