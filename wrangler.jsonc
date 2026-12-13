@@ -46,7 +46,14 @@
   // https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
   "workers_dev": true,
   "preview_urls": false,
-  "routes": [],
+  "routes": [
+    {
+      // Attaches the domain to this Worker and creates its DNS record and
+      // certificate on deploy.
+      "pattern": "squishygame.org",
+      "custom_domain": true
+    }
+  ],
   /**
    * Bindings
    * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including

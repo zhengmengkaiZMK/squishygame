@@ -70,9 +70,9 @@ D1 迁移 `0013_blog_languages.sql` 为 3 篇初始文章新增 15 篇译文，�
 
 临时站点使用 [squishy.zhengmengkai.workers.dev](https://squishy.zhengmengkai.workers.dev)，生产分支为 `main`。Workers Builds 的构建命令为 `pnpm run build:workers`，部署命令为 `pnpm exec wrangler deploy`。新迁移在对应功能上线前执行。生产密钥只放在 Worker Secrets 中。
 
-正式域名待购买。切换时设置构建变量 `VITE_BASE_URL`，更新 `build:workers` 的临时地址、Wrangler 自定义域名、支付与登录回调，重新构建并核对站点地图和分享链接。切换前提醒用户保存私密日历链接，浏览器 Cookie 不会随域名迁移。
+正式域名为 [squishygame.org](https://squishygame.org)，在 `wrangler.jsonc` 的 `routes` 中作为自定义域名绑定到 Worker `squishy`，部署时自动创建 DNS 记录和证书。`build:workers` 默认把 `VITE_BASE_URL` 设为 `https://squishygame.org`；Workers Builds 的构建变量中不要再把它设为临时地址。临时地址 `squishy.zhengmengkai.workers.dev` 继续可用，用于已登记的支付和登录回调。
 
-1. 生产 Worker `squishy` 通过 `DB` 绑定同名 D1 数据库，切换正式域名时沿用该数据库和现有 `BETTER_AUTH_SECRET`。提交包含新迁移时，先用 `pnpm exec wrangler d1 migrations list squishy --remote` 确认待执行项，检查兼容性后运行 `pnpm db:migrate:remote`。GitHub 推送触发的构建不会自动执行迁移。
-2. 设置正式域名。在构建环境提供 `VITE_BASE_URL=https://你的正式域名`，不要带路径。它决定 canonical、站点地图、JSON-LD 与支付返回地址。
+1. 生产 Worker `squishy` 通过 `DB` 绑定同名 D1 数据库，沿用该数据库和现有 `BETTER_AUTH_SECRET`。浏览器 Cookie 不会随域名迁移，用户需在新域名下重新登录，私密日历链接请提前保存。提交包含新迁移时，先用 `pnpm exec wrangler d1 migrations list squishy --remote` 确认待执行项，检查兼容性后运行 `pnpm db:migrate:remote`。GitHub 推送触发的构建不会自动执行迁移。
+2. 站点地址由 `VITE_BASE_URL=https://squishygame.org` 决定，不要带路径。它决定 canonical、站点地图、JSON-LD 与支付返回地址。
 3. 在 Worker Secrets 中配置 `STRIPE_SECRET_KEY` 和 `STRIPE_WEBHOOK_SECRET`。为 `https://你的正式域名/api/advent?webhook` 订阅 `checkout.session.completed` 和 `checkout.session.expired`。先用 Stripe 测试模式检查成功、取消和过期。普通款数字礼物每份 1.99 美元，稀有款每份 9.90 美元。仅签名和金额校验通过后交付，未支付订单会在收到过期通知后释放对应门。正式构建禁用本地模拟送礼。
 4. 部署前确认域名、价格与支付配置。公开收录范围包含 `/`（squishy）、`/dumpling-squishy`（dumpling squishy）、`/shop`、`/blog` 及已发布文章。账号和管理页面不收录。检查 `/robots.txt`、`/sitemap.xml` 和 Cloudflare 爬虫访问配置，确保边缘规则不会拦截公开页面。两个游玩页服务端渲染可展开问答与同源 JSON-LD。日历使用 URL 片段，API 返回私有不可缓存的数据。

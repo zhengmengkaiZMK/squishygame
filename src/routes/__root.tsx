@@ -19,6 +19,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: 'stylesheet', href: css },
         { rel: 'icon', href: '/toys/dumpling-sm.webp' },
       ],
+      scripts: [
+        {
+          src: 'https://www.pvuv.ai/f.js',
+          defer: true,
+          'data-site': 'UyXSDk5z',
+          'data-api': 'https://in.pvuv.ai',
+        },
+      ],
     }),
     shellComponent: ({ children }) => (
       <html lang={languageTag()}>
