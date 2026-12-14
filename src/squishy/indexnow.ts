@@ -1,23 +1,20 @@
-import { base } from './catalog';
-
-// Bing IndexNow shared key. The matching plain-text key file is served at
-// /<key>.txt so engines can verify host ownership before accepting pings.
-export const INDEXNOW_KEY = '42b62cb382a4446a81ab8023af5acf8c';
+import { INDEXNOW_KEY } from './indexnow-key';
 
 /**
  * Notify IndexNow (Bing, Yandex, Seznam, Naver, Ecosia) that the given
  * absolute URLs changed. Fire-and-forget: submission failures never block
  * or fail the caller, and engines also recrawl via sitemap anyway.
+ *
+ * Uses one GET request per URL. Bing's batch POST endpoint intermittently
+ * returns 400 "services unavailable" while single-URL GET keeps working.
  */
 export function pingIndexNow(urls: string[]) {
-  if (!urls.length) return;
-  void fetch('https://api.indexnow.org/indexnow.json', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: new URL(base).host,
-      key: INDEXNOW_KEY,
-      urlList: urls.slice(0, 10000),
-    }),
-  }).catch(() => {});
+  for (const url of urls.slice(0, 10)) {
+    void fetch(
+      'https://api.indexnow.org/indexnow?url=' +
+        encodeURIComponent(url) +
+        '&key=' +
+        INDEXNOW_KEY
+    ).catch(() => {});
+  }
 }

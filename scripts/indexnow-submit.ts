@@ -4,7 +4,7 @@
  *
  * Usage: tsx scripts/indexnow-submit.ts [https://squishygame.org]
  */
-import { INDEXNOW_KEY } from '../src/squishy/indexnow';
+import { INDEXNOW_KEY } from '../src/squishy/indexnow-key';
 
 const base = process.argv[2] ?? 'https://squishygame.org';
 
@@ -24,13 +24,32 @@ async function main() {
       urlList: urls,
     }),
   });
-  console.log(
-    `submitted ${urls.length} URLs => HTTP ${submit.status} ${submit.statusText}`
-  );
-  if (submit.status !== 200 && submit.status !== 202) {
-    console.log(await submit.text());
-    process.exitCode = 1;
+  if (submit.status === 200 || submit.status === 202) {
+    console.log(
+      `submitted ${urls.length} URLs in one batch => HTTP ${submit.status}`
+    );
+    return;
   }
+
+  // Bing's batch POST endpoint intermittently rejects requests with a
+  // 400 "services unavailable" page while single-URL GET keeps working.
+  console.log(
+    `batch POST => HTTP ${submit.status}, falling back to per-URL GET`
+  );
+  let ok = 0;
+  for (const url of urls) {
+    const r = await fetch(
+      'https://api.indexnow.org/indexnow?url=' +
+        encodeURIComponent(url) +
+        '&key=' +
+        INDEXNOW_KEY
+    );
+    if (r.status === 200 || r.status === 202) ok++;
+    else console.log(`  ${url} => HTTP ${r.status}`);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  }
+  console.log(`submitted ${ok}/${urls.length} URLs via GET`);
+  if (ok < urls.length) process.exitCode = 1;
 }
 
 main().catch((err) => {
