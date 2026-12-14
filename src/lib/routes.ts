@@ -57,6 +57,7 @@ export const Routes = {
   AdminUsers: '/admin/users',
   AdminPosts: '/admin/posts',
   AdminSettings: '/admin/settings',
+  AdminInsights: '/admin/insights',
 } as const;
 
 /** Default login redirect route */

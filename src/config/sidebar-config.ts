@@ -1,6 +1,7 @@
 import { m } from '@/locale/paraglide/messages';
 import {
   IconBell,
+  IconChartBar,
   IconCreditCard,
   IconFileText,
   IconFileUpload,
@@ -41,6 +42,12 @@ export function getSidebarLinks(): MenuItemConfig[] {
           title: '博客管理',
           icon: IconFileText,
           href: Routes.AdminPosts,
+          external: false,
+        },
+        {
+          title: '数据监测',
+          icon: IconChartBar,
+          href: Routes.AdminInsights,
           external: false,
         },
         {

@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import Stripe from 'stripe';
 import { z } from 'zod';
+import { auth } from '@/auth/auth';
 import { settlePack, stripeClient } from './draw-payment.server';
 import { normalizeCode } from './calendar-code';
 import { serverEnv } from '@/env/server';
@@ -175,11 +176,23 @@ export async function handleAdvent(request: Request) {
   if (p.action === 'create') {
     const id = crypto.randomUUID(),
       key = crypto.randomUUID();
+    // Attribute the calendar to the signed-in user when there is one;
+    // anonymous visitors keep a NULL user_id (admin insights counts both).
+    const session = await auth.api
+      .getSession({ headers: request.headers })
+      .catch(() => null);
     await db
       .prepare(
-        'INSERT INTO advent (id,owner_hash,name,starts,share_code,door_count) VALUES (?,?,?,?,hex(randomblob(6)),?)'
+        'INSERT INTO advent (id,owner_hash,name,starts,share_code,door_count,user_id) VALUES (?,?,?,?,hex(randomblob(6)),?,?)'
       )
-      .bind(id, await digest(key), p.name, p.starts, doors)
+      .bind(
+        id,
+        await digest(key),
+        p.name,
+        p.starts,
+        doors,
+        session?.user?.id ?? null
+      )
       .run();
     return reply({ id, key });
   }

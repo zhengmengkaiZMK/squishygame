@@ -1,7 +1,7 @@
 const FIREFOX_EXTENSION_ORIGIN_WILDCARD = 'moz-extension://*';
 
-export const getTrustedOrigins = (value: string): string[] =>
-  value
+export const getTrustedOrigins = (value: string | undefined): string[] =>
+  (value ?? '')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
