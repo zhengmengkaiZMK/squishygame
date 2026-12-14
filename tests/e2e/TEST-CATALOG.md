@@ -464,3 +464,6 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 - Each language serves distinct titles, keywords and visible main headings for the game, dumpling and physical shop. The homepage names all eight free toys as a group and explains how to play online. Public pages include one deferred PVUV script.
 - Both game FAQs link to the localized play and gift articles. The play guide distinguishes Classic timing from Slow press pressure and returns directly to the dumpling. The buying guide separates sourced product details and a photo from our suggested test.
 - Two hands wrap around the toy. Fingers flex progressively with pressure and relax on release in both modes.
+
+## Analytics
+- Production pages include one Microsoft Clarity bootstrap in the server-rendered head across all six languages. It loads the configured project asynchronously alongside PVUV. Local development leaves Clarity off.

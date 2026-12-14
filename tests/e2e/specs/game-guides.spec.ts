@@ -5,7 +5,7 @@ test.use({ javaScriptEnabled: false });
 test('localized FAQs open both guides and play returns to the dumpling', async ({
   page,
 }) => {
-  for (const prefix of ['', '/zh']) {
+  for (const prefix of ['', '/zh', '/pt', '/ja', '/es', '/fr']) {
     const game = prefix + '/dumpling-squishy';
     const openGuide = async (slug: string) => {
       const path = prefix + '/blog/' + slug;
@@ -34,7 +34,7 @@ test('localized FAQs open both guides and play returns to the dumpling', async (
   }
 });
 
-test('the three public routes have separate search topics and one analytics integration', async ({
+test('the three public routes have separate search topics and load PVUV without Clarity in development', async ({
   page,
 }) => {
   const topics = new Set();
@@ -46,6 +46,7 @@ test('the three public routes have separate search topics and one analytics inte
     expect(keyword).toBeTruthy();
     expect(await page.title()).toContain(keyword);
     topics.add(keyword);
+    await expect(page.locator('#clarity-analytics')).toHaveCount(0);
     await expect(
       page.locator(
         'head script[defer][src="https://www.pvuv.ai/f.js"][data-site="UyXSDk5z"][data-api="https://in.pvuv.ai"]'

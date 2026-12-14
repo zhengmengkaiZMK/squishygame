@@ -1,4 +1,36 @@
 import { test, expect } from '@playwright/test';
+
+// Exercise the real bootstrap without reporting local sessions to either service.
+test.beforeEach(async ({ page }) => {
+  await page.route(/^https:\/\/www\.(clarity\.ms|pvuv\.ai)\//, (route) =>
+    route.fulfill({ contentType: 'application/javascript', body: '' })
+  );
+});
+
+test('the production head loads the configured Clarity project once per language', async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().startsWith('https://www.clarity.ms/tag/'))
+      requests.push(request.url());
+  });
+  const tag = 'https://www.clarity.ms/tag/e2eclarity';
+  for (const prefix of ['', '/zh', '/pt', '/ja', '/es', '/fr']) {
+    const response = await page.goto(prefix + '/');
+    const head = (await response!.text()).split('</head>')[0];
+    expect(head.match(/id="clarity-analytics"/g)).toHaveLength(1);
+    await expect(page.getByTestId('toy')).toHaveAttribute('data-yaw', '0');
+    await expect(
+      page.locator('head script[async][src="' + tag + '"]')
+    ).toHaveCount(1);
+    await expect(
+      page.locator('head script[defer][src="https://www.pvuv.ai/f.js"]')
+    ).toHaveCount(1);
+    expect(requests.splice(0)).toEqual([tag]);
+  }
+});
+
 test('the production Worker serves crawler-readable pages and real play controls', async ({
   page,
   request,

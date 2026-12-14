@@ -1,11 +1,10 @@
 import { usePublicSettings } from '@/hooks/use-public-settings';
-import { ClarityAnalytics } from './clarity-analytics';
 import { GoogleAnalytics } from './google-analytics';
 import { PlausibleAnalytics } from './plausible-analytics';
 import { UmamiAnalytics } from './umami-analytics';
 
 /**
- * Renders all script-based analytics (only in production).
+ * Renders optional client-side analytics in production. The root head owns Clarity.
  *
  * Analytics IDs resolve at runtime: admin-managed site settings take
  * precedence over build-time env values, so changing an ID in the admin
@@ -25,7 +24,6 @@ export function Analytics() {
         script={data.VITE_UMAMI_SCRIPT}
       />
       <PlausibleAnalytics script={data.VITE_PLAUSIBLE_SCRIPT} />
-      <ClarityAnalytics projectId={data.VITE_CLARITY_PROJECT_ID} />
     </>
   );
 }

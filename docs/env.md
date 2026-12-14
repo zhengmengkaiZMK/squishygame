@@ -41,7 +41,7 @@ Values are read by Vite from `.env*` during `pnpm dev` / `pnpm build` and inline
 | `VITE_WAFFO_PRODUCT_LIFETIME` | Waffo Product ID (Lifetime) | No | |
 | **Analytics** | | | |
 | `VITE_GOOGLE_ANALYTICS_ID` | Google Analytics | No | |
-| `VITE_CLARITY_PROJECT_ID` | Microsoft Clarity | No | |
+| `VITE_CLARITY_PROJECT_ID` | Microsoft Clarity | No | The root head uses this build-time project ID. If unset, the production build for `https://squishygame.org` uses `zsqejrqkgy`. Set an empty string to disable it. |
 | `VITE_PLAUSIBLE_SCRIPT` | Plausible script URL | No | |
 | `VITE_UMAMI_WEBSITE_ID` | Umami Analytics | No | |
 | `VITE_UMAMI_SCRIPT` | Umami script URL | No | |

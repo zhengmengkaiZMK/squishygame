@@ -7,6 +7,7 @@ const runtimeEnv = [
   `E2E_PERSIST_PATH=${persistPath}`,
   `VITE_BASE_URL=${baseURL}`,
   'VITE_PAYMENT_PROVIDER=stripe',
+  'VITE_CLARITY_PROJECT_ID=e2eclarity',
   'BETTER_AUTH_SECRET=e2e-better-auth-secret',
 ].join(' ');
 

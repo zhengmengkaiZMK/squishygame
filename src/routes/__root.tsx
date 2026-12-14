@@ -6,7 +6,14 @@ import {
   Outlet,
   Scripts,
 } from '@tanstack/react-router';
+import { ClarityAnalytics } from '@/components/analytics/clarity-analytics';
+import { base } from '@/squishy/catalog';
 import css from '@/squishy/site.css?url';
+// Keep local previews out of the live project unless explicitly configured.
+const clarityId =
+  import.meta.env.VITE_CLARITY_PROJECT_ID ??
+  (base === 'https://squishygame.org' ? 'zsqejrqkgy' : undefined);
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
     head: () => ({
@@ -19,19 +26,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: 'stylesheet', href: css },
         { rel: 'icon', href: '/toys/dumpling-sm.webp' },
       ],
-      scripts: [
-        {
-          src: 'https://www.pvuv.ai/f.js',
-          defer: true,
-          'data-site': 'UyXSDk5z',
-          'data-api': 'https://in.pvuv.ai',
-        },
-      ],
     }),
     shellComponent: ({ children }) => (
       <html lang={languageTag()}>
         <head>
           <HeadContent />
+          <script
+            defer
+            src="https://www.pvuv.ai/f.js"
+            data-site="UyXSDk5z"
+            data-api="https://in.pvuv.ai"
+          />
+          <ClarityAnalytics projectId={clarityId} />
         </head>
         <body>
           {children}

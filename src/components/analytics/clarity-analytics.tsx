@@ -1,18 +1,11 @@
-import { ClientScript } from '@/components/shared/client-script';
-import { clientEnv } from '@/env/client';
-
 /**
  * Microsoft Clarity
  * https://clarity.microsoft.com
  */
-export function ClarityAnalytics({
-  projectId: projectIdProp,
-}: {
-  projectId?: string;
-}) {
-  if (!import.meta.env.PROD) return null;
-  const projectId = projectIdProp || clientEnv.VITE_CLARITY_PROJECT_ID;
-  if (!projectId) return null;
+export function ClarityAnalytics({ projectId }: { projectId?: string }) {
+  // Only a public project ID may be interpolated into the inline script.
+  if (!import.meta.env.PROD || !projectId || !/^[a-z0-9]+$/i.test(projectId))
+    return null;
 
   const inlineHtml = `(function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -20,5 +13,9 @@ export function ClarityAnalytics({
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window, document, "clarity", "script", "${projectId}");`;
 
-  return <ClientScript id="clarity-analytics" inlineHtml={inlineHtml} />;
+  return (
+    <script id="clarity-analytics" type="text/javascript">
+      {inlineHtml}
+    </script>
+  );
 }
