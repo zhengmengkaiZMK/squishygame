@@ -24,7 +24,7 @@ import { toys, rares, isRare, type Toy, type RareToy } from './catalog';
 import { drawRequest, type Wallet } from './draw';
 import { RareGuide } from './rare-guide';
 import { PlayGuide } from './play-guide';
-import { Header } from './frame';
+import { Header, SiteFooter } from './frame';
 import { SlowPlay } from './slow-play';
 import { ToyView } from './view';
 import { Play } from './play';
@@ -481,6 +481,7 @@ export function Playground({ special }: { special: boolean }) {
           →
         </a>
       </section>
+      <SiteFooter />
       <dialog
         ref={dialog}
         onCancel={close}

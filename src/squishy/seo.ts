@@ -190,6 +190,14 @@ export function info(special: boolean) {
         { title },
         { name: 'keywords', content: keyword },
         { name: 'description', content: description },
+        ...(special
+          ? []
+          : [
+              {
+                name: 'legit-verify',
+                content: 'legit-bm5JY4IB7YQlXEudWuDwh4XT3y01',
+              },
+            ]),
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
         { property: 'og:url', content: url },

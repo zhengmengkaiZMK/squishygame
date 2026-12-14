@@ -835,3 +835,17 @@
   height: auto;
   border-radius: 20px;
 }
+
+/* Slim site footer with partner badge */
+.site-foot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 26px 0 24px;
+}
+.site-foot img {
+  display: block;
+  height: 30px;
+  width: auto;
+  border-radius: 6px;
+}

@@ -183,6 +183,27 @@ export function Header({
   );
 }
 
+export function SiteFooter() {
+  return (
+    <footer className="site-foot">
+      <a
+        href="https://www.pavelaunch.com/p/3299e1d1-8e37-495c-9d6d-968c5ee0ee1c"
+        target="_blank"
+        rel="noopener"
+        aria-label="Squishy on PaveLaunch"
+      >
+        <img
+          src="https://www.pavelaunch.com/api/embed?type=featured&theme=light"
+          alt="On PaveLaunch"
+          width="118"
+          height="32"
+          loading="lazy"
+        />
+      </a>
+    </footer>
+  );
+}
+
 export function Frame({
   children,
   active,
@@ -216,6 +237,7 @@ export function Frame({
         )}
         {children}
       </div>
+      <SiteFooter />
     </main>
   );
 }
