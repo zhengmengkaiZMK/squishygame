@@ -888,7 +888,10 @@ dialog h2 {
     scale: 0.5;
   }
 }
-.language-picker {
+/* .topbar doubles specificity so `.inside label { display:grid }` (club.css)
+   can't flatten the picker's icon and text into a column. */
+.language-picker,
+.topbar .language-picker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
