@@ -200,6 +200,34 @@ export function SiteFooter() {
           loading="lazy"
         />
       </a>
+      <a
+        href="https://theweekly.com/project/squishygame-VZmhfe88TLK0khyvJTU2Zw?utm_source=founder_badge&utm_medium=referral"
+        target="_blank"
+        rel="noopener"
+        aria-label="Squishy on THE WEEKLY"
+      >
+        <img
+          src="https://theweekly.com/badge.svg"
+          alt="Discover us on THE WEEKLY"
+          width="133"
+          height="30"
+          loading="lazy"
+        />
+      </a>
+      <a
+        href="https://saasearch.io/product/squishygame?utm_source=badge&utm_medium=referral&utm_campaign=verified_badge&ref=saasearch"
+        target="_blank"
+        rel="noopener"
+        aria-label="Squishy verified on SaaSearch"
+      >
+        <img
+          src="https://saasearch.io/api/badge/squishygame?theme=light&variant=verified"
+          alt="Verified on SaaSearch"
+          width="168"
+          height="30"
+          loading="lazy"
+        />
+      </a>
     </footer>
   );
 }
