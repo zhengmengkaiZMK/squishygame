@@ -6,10 +6,14 @@ Squishy is a web game that runs in any modern browser (WebGL 2 recommended). No 
 
 ## Pages
 
-- [Squishy](https://squishygame.org/): the main game. Play with eight free 3D squishy toys: hold to squeeze, drag to stretch, pop them and hear them bounce back. Includes a rarity guide for the rare blind-box toys and an FAQ.
+- [Squishy Game](https://squishygame.org/): the main game. Play with eight free 3D squishy toys: hold to squeeze, drag to stretch, pop them and hear them bounce back. Includes a rarity guide for the rare blind-box toys and an FAQ.
 - [Dumpling Squishy](https://squishygame.org/dumpling-squishy): a dedicated page for the dumpling (bao) squishy. Press to flatten it, pull the pleats sideways and watch the dough bounce back.
-- [Shop](https://squishygame.org/shop): a curated directory of physical squishy toys from TabaSquishy and Funny Squishy. Squishy does not sell or ship these; each listing links to the maker's own checkout.
+- [Squishy Toys](https://squishygame.org/shop): a curated directory of physical squishy toys from TabaSquishy and Funny Squishy. Squishy does not sell or ship these; each listing links to the maker's own checkout.
 - [Blog](https://squishygame.org/blog): play tips, Advent gift ideas and guides about digital and physical squishies.
+
+- [Dumpling play guide](https://squishygame.org/blog/three-ways-to-squeeze) explains the controls. Slow press is the default. In Classic mode, hold the center for about 1.6 seconds to pop the dumpling. In Slow press mode, knead different spots until the pressure meter reaches 100%.
+- [Advent gift guide](https://squishygame.org/blog/a-calendar-full-of-notes) explains how to leave a toy and a note behind a door.
+- [Physical toy guide](https://squishygame.org/blog/from-screen-to-shelf) distinguishes seller specifications from suggested checks.
 
 ## Key facts
 

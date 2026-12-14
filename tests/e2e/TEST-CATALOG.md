@@ -459,3 +459,8 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 ## Languages
 - Select English, Simplified Chinese, Portuguese, Japanese, Spanish or French in the header. The current path, query and fragment survive the switch. Localized pages work on direct visits and reloads, with language-aware navigation, metadata, sitemap, blog fallback and server-rendered instructions.
 - Visit the shop, game, rarity guide, Advent, code entry, draw and account screens in the chosen language. The locale does not change toy IDs, prices, account access or creator content. A shared calendar invitation opens in the selected language without owner credentials.
+
+## Game discovery and guides
+- Each language serves distinct titles, keywords and visible main headings for the game, dumpling and physical shop. The homepage names all eight free toys as a group and explains how to play online. Public pages include one deferred PVUV script.
+- Both game FAQs link to the localized play and gift articles. The play guide distinguishes Classic timing from Slow press pressure and returns directly to the dumpling. The buying guide separates sourced product details and a photo from our suggested test.
+- Two hands wrap around the toy. Fingers flex progressively with pressure and relax on release in both modes.

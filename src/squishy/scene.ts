@@ -163,6 +163,7 @@ export function scene(
     const force = useHands ? Math.max(0, Math.min(1, grip)) : 0;
     if (useHands && !hands) {
       hands = makeHands();
+      uniforms.contacts.value = hands.contacts;
       stage.add(hands.group);
     }
     if (hands) {

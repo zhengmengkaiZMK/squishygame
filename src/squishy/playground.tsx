@@ -233,7 +233,6 @@ export function Playground({ special }: { special: boolean }) {
         <Sky />
         <Header
           onMember={loadCollection}
-          home={!special}
           active="play"
           onHelp={() => show('help')}
         >
@@ -266,7 +265,9 @@ export function Playground({ special }: { special: boolean }) {
             aria-live="polite"
           >
             <i />
-            {tr('{0} Squishy', tr(toy.name))}
+            {special && toy.id === 'dumpling'
+              ? tr('Dumpling Squishy')
+              : tr('{0} Squishy', tr(toy.name))}
             <i />
           </ToyName>
           <div className="hero-actions">
@@ -444,6 +445,12 @@ export function Playground({ special }: { special: boolean }) {
         </div>
       </section>
       {!special && (
+        <section className="game-intro">
+          <h1>{tr('Squishy Game')}</h1>
+          <p>{tr('Play with eight free 3D squishy toys in your browser.')}</p>
+        </section>
+      )}
+      {!special && (
         <RareGuide
           owned={owned}
           play={(t) => {
@@ -457,13 +464,14 @@ export function Playground({ special }: { special: boolean }) {
       {!special && <PlayGuide advent={() => show('advent')} draw={openDraw} />}
       <section id="questions">
         <h2>{special ? tr('Dumpling Squishy') : tr('Playing with Squishy')}</h2>
-        {info(special).faq.map(([q, a]) => (
+        {info(special).faq.map(([q, a, guide, label]) => (
           <details key={q}>
             <summary>
               {q}
               <IconPlus />
             </summary>
             <p>{a}</p>
+            {guide && <a href={pageUrl(guide)}>{label} →</a>}
           </details>
         ))}
         <a href={pageUrl(special ? '/' : '/dumpling-squishy')}>

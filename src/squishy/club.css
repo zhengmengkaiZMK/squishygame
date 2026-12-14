@@ -828,3 +828,10 @@
 .admin [data-slot="card-content"] > .grid > .grid {
   min-width: 0;
 }
+
+.story p > img {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  border-radius: 20px;
+}

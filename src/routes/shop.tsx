@@ -7,12 +7,13 @@ import { getIntros, savedItems } from '@/api/club';
 export const Route = createFileRoute('/shop')({
   head: () => ({
     ...pageMeta(
-      tr('Squishy Shop – Physical Toys'),
+      tr('Squishy Toys – Shop Dumplings, Animals & More'),
       '/shop',
       tr(
-        'Shop physical dumplings, animals and food squishies from TabaSquishy and Funny Squishy. Compare toys and buy directly from each seller.'
+        'Compare physical squishy toys from TabaSquishy and Funny Squishy. Browse dumplings, animals and food designs and shop directly with each seller.'
       ),
-      '/og/shop.png'
+      '/og/shop.png',
+      tr('Squishy Toys')
     ),
     scripts: [
       {
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/shop')({
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'ItemList',
-          name: tr('Physical squishy toys'),
+          name: tr('Squishy Toys'),
           itemListElement: products.map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
@@ -41,7 +42,7 @@ function Shop() {
   const { saved, intro } = Route.useLoaderData();
   return (
     <Frame
-      title={tr('Squishy Shop')}
+      title={tr('Squishy Toys')}
       active="shop"
       intro={
         intro ||

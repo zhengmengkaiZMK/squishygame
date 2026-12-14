@@ -25,7 +25,8 @@ export function pageMeta(
   name: string,
   path?: string,
   description?: string,
-  image = '/og/home.png'
+  image = '/og/home.png',
+  keyword?: string
 ) {
   const title = name + ' | Squishy';
   const ogImage = image.startsWith('/') ? base + image : image;
@@ -33,6 +34,7 @@ export function pageMeta(
   return {
     meta: [
       { title },
+      ...(keyword ? [{ name: 'keywords', content: keyword }] : []),
       ...(path
         ? [
             { name: 'description', content: description ?? name },
@@ -61,7 +63,6 @@ export function pageMeta(
 }
 export function Header({
   children,
-  home = false,
   active = '',
   onHelp,
   onMember,
@@ -69,7 +70,6 @@ export function Header({
   onHelp?: () => void;
   onMember?: () => void;
   children?: ReactNode;
-  home?: boolean;
   active?: string;
 }) {
   const [account, setAccount] = useState<{ name: string; role?: string }>();
@@ -87,10 +87,9 @@ export function Header({
       .catch(() => {});
     return () => abort.abort();
   }, [onMember]);
-  const Brand = home ? 'h1' : 'div';
   return (
     <header className="topbar">
-      <Brand className="site-name">
+      <div className="site-name">
         <a className="brand" href={pageUrl('/')}>
           {[...'Squishy'].map((letter, i) => (
             <span
@@ -101,7 +100,7 @@ export function Header({
             </span>
           ))}
         </a>
-      </Brand>
+      </div>
       <div className="main-links" data-open={open}>
         <a
           href={pageUrl('/')}

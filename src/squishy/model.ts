@@ -103,6 +103,7 @@ uniform vec2 finger, pull;
 uniform float ripple;
 attribute float cavity;
 varying vec3 N,P,rest;
+varying vec2 stageXY;
 varying float shade;
 #ifdef SLOW_PRESS
 attribute vec3 pressedPosition,pressedNormal;
@@ -168,13 +169,15 @@ void main(){
  N=normalMatrix*normalize(cross(a,b));
  shade=cavity;
  P=p;
+ stageXY=(modelMatrix*vec4(p,1.)).xy;
  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const fragmentShader = `
 varying vec3 N,P,rest;
+varying vec2 stageXY;
 varying float shade;
 uniform vec3 tint;
-uniform vec4 face;
+uniform vec4 face,contacts;
 uniform sampler2D features;
 uniform float gloss;
 uniform float jewel, clock;
@@ -245,6 +248,12 @@ void main(){
  #ifdef SLOW_PRESS
  col*=1.-indentation*vec3(.21,.26,.31);
  #endif
+ if(grip>0.){
+   vec2 delta=stageXY-(stageXY.x<0.?contacts.xy:contacts.zw);
+   delta.y+=.048;
+   float contact=1.-smoothstep(.055,.265,dot(delta,delta)*3.);
+   col*=1.-vec3(.155,.22,.245)*grip*contact;
+ }
  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.54)-.5)*.017;
  gl_FragColor=vec4(col,1.);
 }`;
@@ -261,6 +270,7 @@ export function makeToy(
     clock: { value: 0 },
     squeeze: { value: 0 },
     grip: { value: 0 },
+    contacts: { value: new T.Vector4() },
     memory: { value: 0 },
     basis: { value: new T.Matrix3() },
     finger: { value: new T.Vector2() },

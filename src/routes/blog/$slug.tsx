@@ -74,7 +74,12 @@ function Story() {
           lang={p.locale}
           dangerouslySetInnerHTML={{ __html: p.markdown.markup }}
         />
-        <a href={pageUrl('/')} className="primary">
+        <a
+          href={pageUrl(
+            p.slug === 'three-ways-to-squeeze' ? '/dumpling-squishy' : '/'
+          )}
+          className="primary"
+        >
           {tr('Back to play')}
         </a>
       </article>

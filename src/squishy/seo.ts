@@ -21,6 +21,8 @@ function answers(special: boolean) {
       tr(
         'In Classic, drag to stretch a toy or hold for about 1.6 seconds to pop it. In Slow press, press with a finger or mouse to leave a dent. Knead different spots until the meter reaches 100% to pop the toy, or let go to watch it slowly rise.'
       ),
+      '/blog/three-ways-to-squeeze',
+      tr('Read the dumpling play guide'),
     ],
     [
       tr('Can I play without sound?'),
@@ -57,6 +59,8 @@ function answers(special: boolean) {
         usd(cents),
         usd(rareCents)
       ),
+      '/blog/a-calendar-full-of-notes',
+      tr('Read the Advent gift guide'),
     ],
   ];
   const dumpling = [
@@ -69,8 +73,10 @@ function answers(special: boolean) {
     [
       tr('How do I squish the dumpling?'),
       tr(
-        'Press near the center to flatten the bun. Hold near a pleat and drag sideways to pull the dough. On a keyboard, focus the dumpling and hold Space.'
+        'Slow press is the default. Knead different spots until the pressure meter reaches 100%. In Classic, drag a pleat to stretch it or hold the center for about 1.6 seconds to pop the dumpling.'
       ),
+      '/blog/three-ways-to-squeeze',
+      tr('Read the dumpling play guide'),
     ],
     [
       tr('What happens if I pop the dumpling?'),
@@ -83,21 +89,24 @@ function answers(special: boolean) {
       tr(
         'Yes. Open their Advent link, choose an empty door, select Dumpling and add a message before checkout. They unwrap the digital bun in their browser. No physical item is shipped.'
       ),
+      '/blog/a-calendar-full-of-notes',
+      tr('Read the Advent gift guide'),
     ],
   ];
   return special ? dumpling : general;
 }
 export function info(special: boolean) {
   const path = special ? '/dumpling-squishy' : '/';
+  const keyword = special ? tr('Dumpling Squishy') : tr('Squishy Game');
   const title = special
     ? tr('Dumpling Squishy – Squeeze a 3D Bao Online | Squishy')
-    : tr('Squishy – Play with Free 3D Squishy Toys Online');
+    : tr('Squishy Game – Play Free with 8 Interactive 3D Toys');
   const description = special
     ? tr(
         'Press, stretch and pop a smiling dumpling squishy. Watch the pleats bounce back and hear soft crackles as you squeeze in your browser.'
       )
     : tr(
-        'Play with eight free 3D squishy toys. Hold to squeeze, drag to stretch and let go to hear them bounce back. Create a digital Advent calendar for friends.'
+        'Play a free squishy game in your browser. Knead, stretch and pop eight 3D toys with sound, try a rare draw or send a friend an Advent gift.'
       );
   const url = base + pageUrl(path),
     faq = answers(special);
@@ -115,7 +124,8 @@ export function info(special: boolean) {
       },
       {
         '@type': 'WebApplication',
-        name: special ? tr('Dumpling Squishy') : 'Squishy',
+        name: keyword,
+        keywords: keyword,
         url,
         description,
         applicationCategory: 'GameApplication',
@@ -161,10 +171,14 @@ export function info(special: boolean) {
       {
         '@type': 'FAQPage',
         url: url + '#questions',
-        mainEntity: faq.map(([name, text]) => ({
+        mainEntity: faq.map(([name, text, guide]) => ({
           '@type': 'Question',
           name,
-          acceptedAnswer: { '@type': 'Answer', text },
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text,
+            ...(guide ? { url: base + pageUrl(guide) } : {}),
+          },
         })),
       },
     ],
@@ -174,6 +188,7 @@ export function info(special: boolean) {
     head: {
       meta: [
         { title },
+        { name: 'keywords', content: keyword },
         { name: 'description', content: description },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },

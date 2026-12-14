@@ -210,7 +210,7 @@ export function PlayGuide({
       aria-labelledby="guide-title"
     >
       <div className="guide-intro">
-        <h2 id="guide-title">{tr('How to play Squishy')}</h2>
+        <h2 id="guide-title">{tr('How to Play Squishy Game Online')}</h2>
         <p>
           {tr(
             'Pick a toy and hold to squeeze it. Try Slow press to knead one spot at a time, or Two hands to squeeze from both sides. Share a {0}-day calendar to get gifts from friends, or open a blind box for a chance at a rare squishy.',
