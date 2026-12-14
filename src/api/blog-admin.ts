@@ -6,6 +6,8 @@ import { adminApiMiddleware } from '@/middlewares/admin-middleware';
 import { getDb } from '@/db';
 import { blogPosts } from '@/db/app.schema';
 import { invalidateBlogCache } from '@/lib/blog';
+import { base } from '@/squishy/catalog';
+import { pingIndexNow } from '@/squishy/indexnow';
 
 const savePostSchema = z.object({
   id: z.string().optional(), // present = edit existing
@@ -101,6 +103,11 @@ export const adminSavePost = createServerFn({ method: 'POST' })
     }
 
     invalidateBlogCache();
+    const prefix = data.locale === 'en' ? '' : '/' + data.locale;
+    pingIndexNow([
+      base + prefix + '/blog/' + encodeURIComponent(data.slug),
+      base + prefix + '/blog',
+    ]);
     return { success: true };
   });
 
