@@ -41,7 +41,7 @@ const sources: Array<{
   {
     toy: 'public/toys/dumpling.webp',
     title: 'Dumpling Squishy',
-    subtitle: 'Squeeze a 3D bao in your browser',
+    subtitle: 'Squeeze and stretch a 3D bao',
     output: 'public/og/dumpling.png',
   },
   {

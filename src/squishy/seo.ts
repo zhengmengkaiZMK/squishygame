@@ -97,9 +97,9 @@ function answers(special: boolean) {
 }
 export function info(special: boolean) {
   const path = special ? '/dumpling-squishy' : '/';
-  const keyword = special ? tr('Dumpling Squishy') : tr('Squishy Game');
+  const keyword = special ? tr('Dumpling Squishy Game') : tr('Squishy Game');
   const title = special
-    ? tr('Dumpling Squishy – Squeeze a 3D Bao Online | Squishy')
+    ? tr('Dumpling Squishy Game – Squeeze and Stretch a 3D Bao')
     : tr('Squishy Game – Play with 3D Toys for Free');
   const description = special
     ? tr(
