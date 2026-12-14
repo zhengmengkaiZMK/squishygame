@@ -447,7 +447,7 @@ export function Playground({ special }: { special: boolean }) {
       {!special && (
         <section className="game-intro">
           <h1>{tr('Squishy Game')}</h1>
-          <p>{tr('Play with eight free 3D squishy toys in your browser.')}</p>
+          <p>{tr('Play with free 3D squishy toys in your browser.')}</p>
         </section>
       )}
       {!special && (

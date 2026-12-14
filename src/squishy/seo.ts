@@ -13,7 +13,7 @@ function answers(special: boolean) {
     [
       tr('What is a squishy?'),
       tr(
-        'A squishy is a soft toy that changes shape when you squeeze it and slowly returns to its original shape. On Squishy, you can play with eight digital 3D toys in your browser for free.'
+        'A squishy is a soft toy that changes shape when you squeeze it and slowly returns to its original shape. On Squishy, you can play with 3D squishy toys in your browser for free.'
       ),
     ],
     [
@@ -100,13 +100,13 @@ export function info(special: boolean) {
   const keyword = special ? tr('Dumpling Squishy') : tr('Squishy Game');
   const title = special
     ? tr('Dumpling Squishy – Squeeze a 3D Bao Online | Squishy')
-    : tr('Squishy Game – Play Free with 8 Interactive 3D Toys');
+    : tr('Squishy Game – Play with 3D Toys for Free');
   const description = special
     ? tr(
         'Press, stretch and pop a smiling dumpling squishy. Watch the pleats bounce back and hear soft crackles as you squeeze in your browser.'
       )
     : tr(
-        'Play a free squishy game in your browser. Knead, stretch and pop eight 3D toys with sound, try a rare draw or send a friend an Advent gift.'
+        'Play a free squishy game in your browser. Knead, stretch and pop 3D toys with sound, try a rare draw or send a friend an Advent gift.'
       );
   const url = base + pageUrl(path),
     faq = answers(special);

@@ -182,7 +182,7 @@ function guide() {
       'donut',
       tr('Try different textures'),
       tr(
-        'Explore eight free designs and eight rares, from bouncy rubber to slow-rising foam.'
+        'Explore free and rare squishies, from bouncy rubber to slow-rising foam.'
       ),
     ],
     [
