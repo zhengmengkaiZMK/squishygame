@@ -475,8 +475,9 @@ nav {
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
-.game-intro p {
-  margin: 10px 0 0;
+.game-intro > p {
+  max-width: 790px;
+  margin: 10px auto 0;
   font-size: clamp(18px, 2vw, 24px);
 }
 #questions details a {
