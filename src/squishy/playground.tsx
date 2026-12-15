@@ -11,6 +11,8 @@ import {
   IconX,
   IconArrowsShuffle,
   IconPlus,
+  IconLockFilled,
+  IconLayoutGrid,
 } from '@tabler/icons-react';
 import {
   useCallback,
@@ -20,7 +22,16 @@ import {
   useEffect,
   useRef,
 } from 'react';
-import { toys, rares, isRare, type Toy, type RareToy } from './catalog';
+import { PassDialog, PassPanel, passRequest } from './pass';
+import {
+  toys,
+  passToys,
+  needsPass,
+  rares,
+  isRare,
+  type Toy,
+  type RareToy,
+} from './catalog';
 import { drawRequest, type Wallet } from './draw';
 import { RareGuide } from './rare-guide';
 import { PlayGuide } from './play-guide';
@@ -29,7 +40,7 @@ import { SlowPlay } from './slow-play';
 import { ToyView } from './view';
 import { Play } from './play';
 import { SquishSound } from './sound';
-import { info } from './seo';
+import { info, passSummary } from './seo';
 const Advent = lazy(() => import('./advent'));
 
 const Mystery = lazy(() => import('./mystery'));
@@ -127,7 +138,41 @@ export function Playground({ special }: { special: boolean }) {
     }
   }
   const [mute, toggle] = useState(false);
-  const [modal, show] = useState<'advent' | 'help' | 'rare' | null>(null);
+  const [modal, show] = useState<'advent' | 'help' | 'rare' | 'pass' | null>(
+    null
+  );
+  const [access, setAccess] = useState(false);
+  const [selected, setSelected] = useState<Toy>(passToys[0]);
+  const [gifted, setGifted] = useState<string[]>([]);
+  const locked = (t: Toy) => !access && needsPass(t) && !gifted.includes(t.id);
+  function openPass(t: Toy) {
+    setSelected(t);
+    show('pass');
+  }
+  const playPass = useCallback(
+    (t: Toy) => {
+      setToy(t);
+      window.scrollTo(0, 0);
+      sound.reward('win');
+    },
+    [sound]
+  );
+  useEffect(() => {
+    let live = true;
+    const refresh = () => {
+      void passRequest({ action: 'status' })
+        .then((s) => {
+          if (live) setAccess(s.active);
+        })
+        .catch(() => {});
+    };
+    if (!location.hash.startsWith('#pass')) refresh();
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      live = false;
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, []);
   const [view] = useState(() => new ToyView());
   const [dual, setDual] = useState(false);
   const [rotate, setRotate] = useState(false);
@@ -174,6 +219,12 @@ export function Playground({ special }: { special: boolean }) {
     const check = () => {
       if (location.hash.startsWith('#advent=')) show('advent');
       if (location.hash.startsWith('#draw')) show('rare');
+      if (location.hash.startsWith('#pass')) {
+        const params = new URLSearchParams(location.hash.split('?')[1]);
+        openPass(
+          passToys.find((t) => t.id === params.get('toy')) ?? passToys[0]
+        );
+      }
     };
     check();
     setOwned(rares.filter((t) => localStorage.getItem('rare-' + t.id) === '1'));
@@ -195,13 +246,16 @@ export function Playground({ special }: { special: boolean }) {
     show(null);
 
     if (
+      location.hash.startsWith('#pass') ||
       location.hash.startsWith('#advent=') ||
       location.hash.startsWith('#draw')
     )
       history.replaceState(null, '', location.pathname);
   }
   function choose(n: number) {
-    setToy(trayToys[(n + trayToys.length) % trayToys.length]);
+    const t = trayToys[(n + trayToys.length) % trayToys.length];
+    if (locked(t)) openPass(t);
+    else setToy(t);
   }
   function unlockGift(t: RareToy) {
     rememberDraw(t);
@@ -213,6 +267,7 @@ export function Playground({ special }: { special: boolean }) {
   }
   function playReward(t: Toy) {
     if (isRare(t)) unlockGift(t);
+    else setGifted((prev) => [...prev, t.id]);
     setToy(t);
     close();
     window.scrollTo(0, 0);
@@ -419,6 +474,9 @@ export function Playground({ special }: { special: boolean }) {
                   key={t.id}
                   className="tile"
                   data-rare={isRare(t)}
+                  data-locked={locked(t)}
+                  data-testid={'select-' + t.id}
+                  aria-description={locked(t) ? tr('Squishy Pass') : undefined}
                   aria-label={tr(t.name)}
                   title={tr(t.name)}
                   aria-pressed={index === i}
@@ -426,6 +484,11 @@ export function Playground({ special }: { special: boolean }) {
                   onClick={() => choose(i)}
                 >
                   <img src={'/toys/' + t.id + '-sm.webp'} alt="" />
+                  {locked(t) && (
+                    <span className="pass-lock" aria-hidden="true">
+                      <IconLockFilled />
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -433,13 +496,20 @@ export function Playground({ special }: { special: boolean }) {
               type="button"
               className="shuffle"
               aria-label={tr('Random toy')}
-              onClick={() =>
-                choose(
-                  index + 1 + Math.floor(Math.random() * (trayToys.length - 1))
-                )
-              }
+              onClick={() => {
+                const choices = trayToys.filter((t) => !locked(t) && t !== toy);
+                setToy(choices[Math.floor(Math.random() * choices.length)]);
+              }}
             >
               <IconArrowsShuffle />
+            </button>
+            <button
+              className="pass-grid-toggle"
+              type="button"
+              aria-label={tr('Squishy Pass')}
+              onClick={() => openPass(passToys[0])}
+            >
+              <IconLayoutGrid />
             </button>
           </div>
         </div>
@@ -447,7 +517,8 @@ export function Playground({ special }: { special: boolean }) {
       {!special && (
         <section className="game-intro">
           <h1>{tr('Squishy Game')}</h1>
-          <p>{tr('Play with free 3D squishy toys in your browser.')}</p>
+          <p>{passSummary()}</p>
+          <PassPanel active={access} open={openPass} />
         </section>
       )}
       {!special && (
@@ -485,13 +556,21 @@ export function Playground({ special }: { special: boolean }) {
       <dialog
         ref={dialog}
         onCancel={close}
-        className={modal === 'rare' ? 'draw-dialog' : undefined}
-        aria-label={
+        className={
           modal === 'rare'
-            ? tr('Rare draw')
-            : modal === 'help'
-              ? tr('How to play')
-              : tr('Advent calendar')
+            ? 'draw-dialog'
+            : modal === 'pass'
+              ? 'pass-dialog'
+              : undefined
+        }
+        aria-label={
+          modal === 'pass'
+            ? tr('Squishy Pass')
+            : modal === 'rare'
+              ? tr('Rare draw')
+              : modal === 'help'
+                ? tr('How to play')
+                : tr('Advent calendar')
         }
       >
         <button
@@ -502,7 +581,14 @@ export function Playground({ special }: { special: boolean }) {
         >
           <IconX />
         </button>
-        {modal === 'rare' ? (
+        {modal === 'pass' ? (
+          <PassDialog
+            initial={selected}
+            onAccess={setAccess}
+            play={playPass}
+            close={close}
+          />
+        ) : modal === 'rare' ? (
           <Suspense fallback={<p>{tr('Opening boxes…')}</p>}>
             <Mystery
               sound={sound}
@@ -519,6 +605,7 @@ export function Playground({ special }: { special: boolean }) {
         ) : modal === 'help' ? (
           <>
             <h2>{tr('How to play')}</h2>
+            <p>{passSummary()}</p>
             <img className="big" alt="" src="/toys/berry-sm.webp" />
             <p>
               <strong>{tr('Classic')}</strong>{' '}

@@ -17,7 +17,22 @@ export const toys = [
   { id: 'donut', name: 'Donut', tile: '#ffbfcd', tint: 0xff8dbe },
   { id: 'bunny', name: 'Bunny', tile: '#a8ddff', tint: 0xffebec },
   { id: 'peach', name: 'Peach', tile: '#ffd5bc', tint: 0xff9568 },
+  { id: 'soap', name: 'Crunchy Soap', tile: '#a8f6eb', tint: 0x47dfd8 },
+  { id: 'butter', name: 'Jumbo Butter', tile: '#ffdcc0', tint: 0xffe368 },
+  { id: 'egg', name: 'Crackle Egg', tile: '#ffc897', tint: 0xfff7e9 },
+  { id: 'capy', name: 'Capybara', tile: '#c8edac', tint: 0xd39563 },
+  { id: 'paw', name: 'Kitty Paw', tile: '#ffbadb', tint: 0xfff4e9 },
+  { id: 'goldcube', name: 'Golden Cube', tile: '#ffe698', tint: 0xffbf27 },
+  { id: 'crystal', name: 'Crystal Kitty', tile: '#bbceff', tint: 0x7ceafb },
+  { id: 'magma', name: 'Magma Ball', tile: '#ffa47c', tint: 0xff5729 },
+  { id: 'puff', name: 'Mystery Puff', tile: '#c6b1ff', tint: 0xaa77ff },
+  { id: 'drop', name: 'Galaxy Drop', tile: '#a1a2ff', tint: 0x5552e8 },
+  { id: 'mysterybao', name: 'Mystery Bao', tile: '#fbc1fe', tint: 0xff9fd5 },
 ] as const;
+export const passCents = 499;
+export const freeToys = toys.slice(0, 3);
+export const passToys = toys.slice(freeToys.length);
+export const needsPass = (toy: Toy) => passToys.some((t) => t.id === toy.id);
 export const rares = [
   {
     id: 'royal',

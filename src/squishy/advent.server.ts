@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import Stripe from 'stripe';
 import { z } from 'zod';
 import { auth } from '@/auth/auth';
+import { settlePass } from './pass.server';
 import { settlePack, stripeClient } from './draw-payment.server';
 import { normalizeCode } from './calendar-code';
 import { serverEnv } from '@/env/server';
@@ -105,11 +106,26 @@ async function webhook(request: Request, stripe: Stripe, secret: string) {
   } catch {
     return fail('Invalid signature');
   }
+  if (event.type === 'charge.refunded') {
+    const charge = event.data.object;
+    const intent = charge.payment_intent;
+    if (charge.refunded && intent)
+      await env.DB.prepare(
+        "UPDATE pass_order SET state='refunded' WHERE payment_intent=?"
+      )
+        .bind(typeof intent === 'string' ? intent : intent.id)
+        .run();
+    return reply({ received: true });
+  }
   if (
     event.type === 'checkout.session.completed' ||
     event.type === 'checkout.session.expired'
   ) {
     const session = event.data.object;
+    if (session.metadata?.product === 'squishy-regular-pass')
+      return (await settlePass(session))
+        ? reply({ received: true })
+        : fail('Pass order mismatch', 503);
     if (session.metadata?.product === 'squishy-draw-pack') {
       const settled = await settlePack(
         session,

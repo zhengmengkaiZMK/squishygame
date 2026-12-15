@@ -182,7 +182,7 @@ function guide() {
       'donut',
       tr('Try different textures'),
       tr(
-        'Explore free and rare squishies, from bouncy rubber to slow-rising foam.'
+        'Try a free toy, then explore crunchy shells and soft gel with Squishy Pass.'
       ),
     ],
     [

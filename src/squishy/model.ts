@@ -81,7 +81,12 @@ function paintFace(toy: Toy, closed: boolean) {
   } else {
     g.lineWidth = 17;
     g.beginPath();
-    if (kind === 'cat' || kind === 'bunny' || kind === 'sakura') {
+    if (
+      kind === 'crystal' ||
+      kind === 'cat' ||
+      kind === 'bunny' ||
+      kind === 'sakura'
+    ) {
       g.moveTo(433, 271);
       g.bezierCurveTo(433, 317, 500, 321, 512, 273);
       g.bezierCurveTo(524, 321, 591, 317, 591, 271);
@@ -180,7 +185,7 @@ uniform vec3 tint;
 uniform vec4 face,contacts;
 uniform sampler2D features;
 uniform float gloss;
-uniform float jewel, clock;
+uniform float jewel, clock, variant;
 #ifdef SLOW_PRESS
 varying float indentation;
 #endif
@@ -215,6 +220,49 @@ void main(){
    if(jewel==8.)base=mix(vec3(.55,.15,.06),vec3(1.,.62,.23),u);
  }
 
+ #ifdef SPECIAL
+ float force=max(squeeze,grip);
+ #ifdef SLOW_PRESS
+ force=max(force,indentation);
+ #endif
+ vec3 p=rest;
+ #if SPECIAL==1 || SPECIAL==3 || SPECIAL==8
+ // Thin irregular shell plates. Pressure exposes the softer centre.
+ vec3 q=p*vec3(7.,7.,6.)+.23*sin(p.yzx*11.);
+ float vein=abs(sin(q.x+cos(q.y))+cos(q.y+sin(q.z))+sin(q.z+.6*sin(q.x)));
+ #if SPECIAL==8
+ float lava=sin(p.y*6.+p.x*3.+clock*1.6);
+ base=mix(vec3(1.,.23,.02),vec3(1.,.92,.16),.48+.43*lava);
+ base=mix(base,vec3(.19,.055,.15)+.11*vein,smoothstep(.19+.69*force,.29+.69*force,vein));
+ #else
+ float crack=1.-smoothstep(.016,.05+.34*force,vein);
+ base=mix(base,SPECIAL==1?vec3(.86,1.,1.):vec3(.96,.57,.1),crack*(.3+.7*force));
+ #if SPECIAL==3
+ float yolk=smoothstep(.21,.7,force);
+ base=mix(base,vec3(1.,.67,.065),yolk);
+ #else
+ base=mix(base,vec3(.13,.52,.96),smoothstep(.02,.78,-p.y+.05*cos(p.x*5.)));
+ #endif
+ #endif
+ #elif SPECIAL==2
+ base*=.96+.04*cos(p.x*19.63);
+ #elif SPECIAL==6
+ float gleam=sin(4.6*(p.x+.43*p.y)+n.x*3.+clock*.68);
+ base=mix(vec3(.99,.47,.018),vec3(1.,.95,.43),.45+.32*gleam+.19*n.y);
+ base+=vec3(.38,.28,.19)*pow(abs(gleam),15.);
+ #elif SPECIAL==7
+ base=mix(vec3(.37,.22,.98),vec3(.28,1.,1.),smoothstep(-.65,.57,p.y+.2*sin(p.x*6.)));
+ base+=.15*abs(sin(12.*p.x+9.*p.y+4.*p.z));
+ #elif SPECIAL==9
+ base=.7+.27*cos(vec3(0.,2.,4.)+variant+p.y*1.45);
+ #elif SPECIAL==10
+ float nebula=sin(p.y*4.+sin(3.2*p.x+2.*p.z)+clock*.37);
+ base=mix(vec3(.18,.08,.55),vec3(.75,.28,1.),.48+.48*nebula);
+ base=mix(base,vec3(.1,.96,1.),pow(1.-max(n.z,0.),1.26)+.48*smoothstep(.5,.9,-p.y));
+ #elif SPECIAL==11
+ base=.77+.22*cos(vec3(0.,2.3,4.2)+variant+4.*p.y+sin(p.x*4.3+p.z*2.));
+ #endif
+ #endif
  vec3 col=base*mix(vec3(.83,.65,.62),vec3(1.0,1.012,1.03),soft*.78+top*.22);
  col+=vec3(.11,.085,.12)*(1.-smoothstep(-1.,-.4,n.y));
  col*=mix(vec3(1.,.83,.69)*.84,vec3(1.),shade);
@@ -222,7 +270,7 @@ void main(){
  col+=vec3(.14,.12,.14)*pow(max(0.,dot(n,normalize(vec3(.79,.48,-.26)))),3.);
  float spec=max(0.,dot(n,normalize(vec3(-.44,.65,.69))));
  col+=gloss*(.19*pow(spec,12.)+.27*pow(spec,86.)+.12*pow(max(0.,dot(n,normalize(vec3(.52,.42,.76)))),42.));
- if(jewel>0.){
+ if(jewel!=0.){
    vec2 grid=rest.xy*27.;
    float seed=fract(sin(dot(floor(grid),vec2(127.1,311.7)))*43758.545);
    vec2 spark=abs(fract(grid)-.5);
@@ -264,6 +312,21 @@ export function makeToy(
   toy: Toy,
   pad?: { texture: T.Texture; depth: number; span: number }
 ) {
+  const finish =
+    [
+      'soap',
+      'butter',
+      'egg',
+      '',
+      '',
+      'goldcube',
+      'crystal',
+      'magma',
+      'puff',
+      'drop',
+      'mysterybao',
+    ].indexOf(toy.id) + 1;
+  const variant = Math.random() * 2 * pi;
   const group = new T.Group();
   const maps = [paintFace(toy, false), paintFace(toy, true)];
   const uniforms = {
@@ -313,7 +376,12 @@ export function makeToy(
       geo.setAttribute('pressedNormal', geo.getAttribute('normal').clone());
     }
     const mat = new T.ShaderMaterial({
-      defines: pad ? { SLOW_PRESS: 1 } : {},
+      defines: {
+        ...(pad ? { SLOW_PRESS: 1 } : {}),
+        ...(finish && (faceWidth || (finish === 7 && color === toy.tint))
+          ? { SPECIAL: finish }
+          : {}),
+      },
       vertexShader,
       fragmentShader,
       uniforms: {
@@ -328,8 +396,14 @@ export function makeToy(
         face: { value: new T.Vector4(0, faceY, faceWidth, 0) },
         tint: { value: new T.Color(color).convertLinearToSRGB() },
         gloss: { value: gloss },
+        variant: { value: variant },
         jewel: {
-          value: faceWidth && isRare(toy) ? toy.jewel : 0,
+          value:
+            faceWidth && isRare(toy)
+              ? toy.jewel
+              : faceWidth && [6, 7, 10, 11].includes(finish)
+                ? -1
+                : 0,
         },
       },
     });
@@ -743,6 +817,215 @@ export function makeToy(
       }
       star(-0.54, 0.224, 0.482, 0.136, 0xffeb5b);
       break;
+    case 'soap':
+    case 'butter':
+    case 'goldcube': {
+      const soap = toy.id === 'soap',
+        cube = toy.id === 'goldcube';
+      const w = cube ? 0.773 : 1.04,
+        h = cube ? 0.773 : soap ? 0.63 : 0.51,
+        d = cube ? 0.773 : soap ? 0.56 : 0.61;
+      const curve = (x: number) =>
+        Math.sign(x) * pow(abs(x), soap ? 0.49 : cube ? 0.34 : 0.24);
+      surface(
+        (a, t) => {
+          const b = pi * (t - 0.5),
+            r = curve(cos(b));
+          return [
+            w * r * curve(sin(a)),
+            h * curve(sin(b)),
+            d * r * curve(cos(a)),
+          ];
+        },
+        color,
+        0,
+        1.54,
+        cube ? 2.45 : 1.3,
+        112,
+        74
+      );
+      if (soap) {
+        for (const [x, y, z, r] of [
+          [-0.65, 0.59, 0.12, 0.23],
+          [-0.42, 0.69, 0.1, 0.136],
+          [-0.32, 0.59, 0.24, 0.112],
+          [0.72, 0.55, 0.11, 0.144],
+          [0.63, 0.72, 0.05, 0.067],
+        ]) {
+          ball(x, y, z, r, r, r, 0xe1ffff, 0, 2.1);
+          ball(
+            x - r * 0.26,
+            y + r * 0.42,
+            z + 0.86 * r,
+            0.2 * r,
+            0.145 * r,
+            0.08 * r,
+            0xffffff
+          );
+        }
+      } else if (cube) {
+        star(-0.51, 0.51, 0.77, 0.16, 0xfff5a0);
+        star(0.52, -0.44, 0.78, 0.09, 0xfffadd);
+      } else {
+        for (let i = 0; i < 5; i++)
+          ball((i - 2) * 0.32, 0.503, 0, 0.016, 0.016, 0.42, 0xe7aa37, 0, 0.3);
+      }
+      break;
+    }
+    case 'egg':
+    case 'magma':
+    case 'drop': {
+      const drop = toy.id === 'drop',
+        egg = toy.id === 'egg';
+      surface(
+        (a, t) => {
+          const b = pi * (t - 0.5),
+            s = sin(b);
+          const r = drop
+            ? 0.818 * pow(cos(b), 1.12) * (1 - 0.48 * s)
+            : egg
+              ? 0.808 * cos(b) * (1 - 0.2 * s)
+              : 0.934 * cos(b);
+          return [
+            r * sin(a) + (drop ? 0.24 * pow(Math.max(s, 0), 4) : 0),
+            (drop ? 1.052 : egg ? 1.01 : 0.934) * s,
+            r * cos(a),
+          ];
+        },
+        color,
+        drop ? -0.32 : egg ? -0.116 : -0.02,
+        drop ? 1.56 : 1.53,
+        egg ? 0.82 : 2.26,
+        104,
+        76
+      );
+      if (drop) {
+        star(-0.41, 0.14, 0.63, 0.115, 0xfcf5a3);
+        star(0.42, 0.028, 0.714, 0.066, 0xc9ffff);
+      }
+      break;
+    }
+    case 'capy': {
+      surface(
+        (a, t) => {
+          const b = pi * (t - 0.5),
+            r = 0.862 * pow(cos(b), 0.74) * (1 - 0.09 * sin(b));
+          return [r * sin(a), -0.14 + 0.715 * sin(b), r * cos(a) * 0.9];
+        },
+        color,
+        -0.01,
+        2.05,
+        0.42,
+        84,
+        54
+      );
+      for (const side of [-1, 1]) {
+        ball(
+          side * 0.625,
+          0.43,
+          -0.09,
+          0.17,
+          0.2,
+          0.125,
+          0x99512d,
+          -side * 0.5
+        );
+        ball(
+          side * 0.63,
+          0.46,
+          0.005,
+          0.099,
+          0.12,
+          0.048,
+          0x673728,
+          -side * 0.5
+        );
+        ball(
+          side * 0.52,
+          -0.602,
+          0.466,
+          0.166,
+          0.228,
+          0.134,
+          0xae683b,
+          side * 0.55,
+          0.32
+        );
+      }
+      ball(0, -0.171, 0.748, 0.338, 0.25, 0.121, 0x8a4930, 0, 0.28);
+      ball(0, -0.11, 0.864, 0.141, 0.062, 0.04, 0x392027);
+      ball(0, -0.187, 0.868, 0.015, 0.061, 0.01, 0x392027);
+      ball(0.046, 0.738, 0, 0.322, 0.274, 0.301, 0xff8a13);
+      ball(0.15, 1.009, 0, 0.157, 0.055, 0.082, 0x60b856, 0.37);
+      break;
+    }
+    case 'paw': {
+      ball(0, -0.263, -0.02, 0.866, 0.67, 0.495, color);
+      for (const side of [-1, 1]) {
+        for (const edge of [false, true]) {
+          const x = side * (edge ? 0.726 : 0.266),
+            y = edge ? 0.248 : 0.58,
+            angle = -side * (edge ? 0.63 : 0.23);
+          ball(x, y, 0, 0.294, 0.405, 0.305, color, angle);
+          ball(x, y + 0.02, 0.254, 0.182, 0.245, 0.108, 0xff85a9, angle, 1.64);
+        }
+      }
+      surface(
+        (a, t) => {
+          const b = pi * (t - 0.5),
+            r = cos(b);
+          return [
+            0.594 * r * sin(a),
+            -0.313 + sin(b) * 0.39 + 0.123 * cos(2 * a) * r * r,
+            0.424 + 0.165 * r * cos(a),
+          ];
+        },
+        0xff779d,
+        -0.285,
+        1.06,
+        1.28
+      );
+      break;
+    }
+    case 'puff': {
+      for (let i = 0; i < 12; i++) {
+        const a = (pi * i) / 6;
+        ball(0.782 * sin(a), 0.755 * cos(a), 0, 0.212, 0.256, 0.237, color, -a);
+      }
+      ball(0, 0, -0.07, 0.907, 0.9, 0.796, color);
+      surface(
+        (a, t) => {
+          const b = pi * (t - 0.5),
+            r = cos(b);
+          return [
+            0.673 * r * sin(a),
+            -0.04 + 0.65 * sin(b),
+            0.51 + 0.437 * r * cos(a),
+          ];
+        },
+        0xffbe85,
+        0,
+        1.4,
+        2,
+        80,
+        48
+      );
+      for (const side of [-1, 1]) {
+        ball(
+          side * 0.392,
+          0.691,
+          0.38,
+          0.116,
+          0.21,
+          0.145,
+          0xffda67,
+          -side * 0.42
+        );
+        ball(side * 0.63, -0.37, 0.623, 0.2, 0.169, 0.16, color);
+      }
+      break;
+    }
+    case 'mysterybao':
     case 'sakura':
     case 'eclipse':
     case 'royal':
@@ -1078,7 +1361,7 @@ export function makeToy(
             0xff96ad,
             side * -0.19
           );
-        } else if (toy.id === 'cat') {
+        } else if (toy.id === 'cat' || toy.id === 'crystal') {
           surface((a, t) => {
             const r = 0.39 * pow(1 - t, 0.62);
             return [

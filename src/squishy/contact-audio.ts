@@ -44,6 +44,17 @@ export class ContactAudio {
     this.grit(t, f.friction, 0.105, 0.205);
     if (f.filling === 'rubber') this.squeak(t + 0.034, 1);
     if (f.filling === 'dough') this.grit(t + 0.044, f.grainHz, 0.13, 0.25);
+    if (f.filling === 'beads' && f.grainHz > 4500) {
+      for (const offset of [0, 0.017, 0.051, 0.103]) {
+        this.grit(
+          t + offset,
+          f.grainHz * between(0.68, 1.25),
+          0.035,
+          0.28,
+          1.8
+        );
+      }
+    }
     this.next = t + 0.06;
   }
   private grit(

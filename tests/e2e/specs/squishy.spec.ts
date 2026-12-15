@@ -377,11 +377,8 @@ test('knead individual spots, recover, reset and switch to classic', async ({
   await page.mouse.up();
   await expect(toy).toHaveAttribute('data-state', 'idle');
   expect(await load()).toBe(0);
-  await page.getByRole('button', { name: 'Donut', exact: true }).click();
+  await page.getByTestId('select-cat').click();
   await ready();
-  await toy.click();
-  await expect(toy).toHaveAttribute('data-state', 'idle');
-  expect(await load()).toBe(0);
   await toy.focus();
   await page.keyboard.down('Space');
   await page.keyboard.press('ArrowRight');

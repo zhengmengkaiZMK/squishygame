@@ -1,3 +1,5 @@
+import { loadEnv } from 'vite';
+import { createHmac, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { test, expect, type Page } from '@playwright/test';
 async function ready(page: Page, path: string) {
@@ -158,4 +160,114 @@ test('a settled pack supports exactly five more openings on the account', async 
   await expect(page.getByText(/0 draws left/)).toBeVisible();
   await page.getByRole('link', { name: 'Play Royal Bao' }).click();
   await expect(page.getByTestId('toy')).toHaveAccessibleName(/Royal Bao/);
+});
+
+test('one regular pass covers new toys, email recovery and an original browser account claim', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(75000);
+  const id = randomUUID(),
+    device = randomUUID();
+  const email = 'e2e-' + id + '@example.test';
+  // The local Worker loads its bindings from Vite's mode-specific env files.
+  const key =
+    loadEnv('e2e', process.cwd(), 'BETTER_AUTH_SECRET').BETTER_AUTH_SECRET ||
+    'e2e-better-auth-secret';
+  const hash = (value: string) =>
+    createHmac('sha256', key)
+      .update('pass:' + value)
+      .digest('base64');
+  const status = (target: Page, action = 'status') =>
+    target.evaluate(async (action) => {
+      const r = await fetch('/api/pass', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      return r.json();
+    }, action);
+  const locked = page.locator('[data-locked=true]');
+  await ready(page, '/#pass?toy=soap&cancel=1');
+  await expect(page.getByTestId('pass-buy')).toBeEnabled();
+  await expect(locked).toHaveCount(16);
+  await expect(page.locator('[data-locked=false]')).toHaveCount(3);
+  await page.keyboard.press('Escape');
+  await page.getByTestId('select-donut').click();
+  await expect(page.getByTestId('pass-buy')).toBeEnabled();
+  await page.getByTestId('pass-restore').click();
+  const enterEmail = async (target: Page, value: string) => {
+    await target.locator('dialog input[name=email]').fill(value);
+    await target.locator('dialog button[type=submit]').click();
+  };
+  await enterEmail(page, email);
+  await expect(page.getByTestId('pass').getByRole('alert')).toBeVisible();
+  await expect(locked).toHaveCount(16);
+  execFileSync('pnpm', [
+    'exec',
+    'wrangler',
+    'd1',
+    'execute',
+    'squishy',
+    '--local',
+    '--persist-to',
+    './.wrangler/e2e-state',
+    '--command',
+    `INSERT INTO pass_order(purchase,reference,device,price_cents,state,email_hash) VALUES ('cs_${id}','${id}','${hash('browser:' + device)}',499,'paid','${hash('email:' + email)}')`,
+  ]);
+  await page
+    .context()
+    .addCookies([
+      { name: 'sq_pass', value: device, url: baseURL!, httpOnly: true },
+    ]);
+  await page.goto('/?paid=1#pass?toy=soap&order=' + id);
+  await expect(page.getByTestId('pass-play')).toBeEnabled();
+  await page.getByTestId('pass-play').click();
+  await expect(locked).toHaveCount(0);
+  await expect(page.getByTestId('select-soap')).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await page.reload();
+  await expect(locked).toHaveCount(0);
+  const donut = page.getByTestId('select-donut');
+  await donut.click();
+  await expect(donut).toHaveAttribute('aria-pressed', 'true');
+  // The unlocked donut has a hole. Pressing its center must miss the dough.
+  const toy = page.getByTestId('toy');
+  await expect(toy).toHaveAttribute('data-ready', 'true');
+  await toy.click();
+  await expect(toy).toHaveAttribute('data-state', 'idle');
+  expect(
+    await page
+      .getByLabel('Overall pressure')
+      .evaluate((node: HTMLProgressElement) => node.value)
+  ).toBe(0);
+  const other = await browser.newPage({ baseURL });
+  try {
+    await ready(other, '/zh/#pass');
+    await other.getByTestId('pass-restore').click();
+    await enterEmail(other, email.toUpperCase());
+    await other.getByTestId('pass-play').click();
+    await other.reload();
+    await expect(other.locator('[data-locked=true]')).toHaveCount(0);
+    await register(other, 'restored');
+    expect(await status(other, 'claim')).toMatchObject({
+      active: true,
+      claimable: false,
+      account: false,
+    });
+  } finally {
+    await other.close();
+  }
+  await register(page, 'passbuyer');
+  await page.getByTestId('save-pass').click();
+  await expect
+    .poll(() => status(page))
+    .toMatchObject({ account: true, claimable: false });
+  await page.context().clearCookies({ name: 'sq_pass' });
+  await page.goto('/');
+  await expect(locked).toHaveCount(0);
+  expect(await status(page)).toMatchObject({ account: true, active: true });
 });

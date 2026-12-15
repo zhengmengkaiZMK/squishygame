@@ -3,6 +3,7 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 const server = await createServer({
   configFile: false,
+  cacheDir: 'node_modules/.vite-toy-preview',
   server: { port: 5144 },
 });
 server.middlewares.use('/preview', (_, res) => {
@@ -81,6 +82,11 @@ try {
     ];
   }, process.argv.includes('--wraps-only'));
   for (const [id, url] of data) {
+    if (
+      process.argv.includes('--only') &&
+      !process.argv.slice(process.argv.indexOf('--only') + 1).includes(id)
+    )
+      continue;
     if (
       process.argv.includes('--new-rares') &&
       !['eclipse', 'noel', 'aurora', 'sakura', 'holly'].includes(id)

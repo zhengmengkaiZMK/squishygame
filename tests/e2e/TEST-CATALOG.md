@@ -467,3 +467,8 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 
 ## Analytics
 - Production pages include one Microsoft Clarity bootstrap in the server-rendered head across all six languages. It loads the configured project asynchronously alongside PVUV. Local development leaves Clarity off.
+
+## Regular toy pass
+- The first three regular toys work immediately. Selecting any other regular toy opens a single-purchase confirmation. Navigation, shuffle and deep links cannot start a locked toy. Gifts and rare rewards remain independent.
+- A guest or member can buy the regular collection once through Stripe for USD 4.99 including future regular releases. Cancellation, missing payments and mismatched notifications grant nothing. The paid browser remembers access and can bind the purchase to a signed-in account.
+- A checkout email alone restores regular play in another browser without sending mail or claiming an account. Unmatched addresses do not unlock anything. The status, payment and restore flows work in all supported languages.

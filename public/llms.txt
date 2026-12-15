@@ -1,12 +1,12 @@
 # Squishy
 
-> Squishy (squishygame.org) is a free browser game where you squeeze, stretch and pop soft 3D squishy toys in real time. It also lets players create digital Advent calendars and send squishy toys as gifts, plus a rare-toy blind-box draw and a shop directory for physical squishies.
+> Squishy (squishygame.org) is a free-to-start browser game where you squeeze, stretch and pop soft 3D squishy toys in real time. It also lets players create digital Advent calendars and send squishy toys as gifts, plus a rare-toy blind-box draw and a shop directory for physical squishies.
 
 Squishy is a web game that runs in any modern browser (WebGL 2 recommended). No download or install is needed. The site is available in English, Simplified Chinese, Portuguese, Japanese, Spanish and French. All prices are in USD. Digital items are for play only and have no real-world or cash value.
 
 ## Pages
 
-- [Squishy Game](https://squishygame.org/): the main game. Play with free 3D squishy toys in your browser. Hold to squeeze, drag to stretch, pop them and hear them bounce back. Includes a rarity guide for the rare blind-box toys and an FAQ.
+- [Squishy Game](https://squishygame.org/): the main game. Play with Dumpling, Strawberry and Kitty for free in your browser. Hold to squeeze, drag to stretch, pop them and hear them bounce back. Includes a rarity guide for the rare blind-box toys and an FAQ.
 - [Dumpling Squishy](https://squishygame.org/dumpling-squishy): a dedicated page for the dumpling (bao) squishy. Press to flatten it, pull the pleats sideways and watch the dough bounce back.
 - [Squishy Toys](https://squishygame.org/shop): a curated directory of physical squishy toys from TabaSquishy and Funny Squishy. Squishy does not sell or ship these; each listing links to the maker's own checkout.
 - [Blog](https://squishygame.org/blog): play tips, Advent gift ideas and guides about digital and physical squishies.
@@ -17,9 +17,11 @@ Squishy is a web game that runs in any modern browser (WebGL 2 recommended). No 
 
 ## Key facts
 
-- The game is free to play; the first rare-draw round is free.
+- Dumpling, Strawberry and Kitty are free to play. The first rare draw is free.
+- [Squishy Pass](https://squishygame.org/#pass) costs $4.99 USD once and unlocks all current and future regular digital toys. No subscription or registration is needed. Rare toys, draws, physical products and gifts are separate. Received gifts can be played without a pass.
+- Choose Restore purchase and enter the Stripe checkout email to restore regular toy access on this browser without a code. To link a guest purchase, log in on the original browser and save the pass on the dashboard.
 - Digital Advent gifts cost $1.99 USD (classic toy) or $9.90 USD (rare toy) per door. Payments are handled by Stripe; gifts are delivered on the calendar door date.
 - Extra draw packs cost $9.90 (5 draws), $19.90 (12 draws) or $39.90 (30 draws). Draws can be empty or repeat a toy.
-- The game offers free and rare virtual toys. The homepage rarity guide lists each rare toy and its exact odds.
+- The game offers free, pass and rare virtual toys. The homepage rarity guide lists each rare toy and its exact odds.
 - Digital toys cannot be exchanged for money, shipped or transferred between accounts.
 - Accounts use email or Google sign-in; email verification is not required.

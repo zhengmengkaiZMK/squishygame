@@ -1,0 +1,260 @@
+.dock .tile[data-locked="true"] {
+  position: relative;
+}
+.pass-lock {
+  position: absolute;
+  right: -3px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fffbaf, #ffc126);
+  color: #7f420b;
+  border: 2px solid white;
+  box-shadow: 0 3px 5px #6e391d4d;
+}
+.pass-lock svg {
+  width: 74%;
+  height: auto;
+}
+.dock .pass-grid-toggle {
+  background: #eadeff;
+  color: #6938c9;
+  border-radius: 30%;
+  width: calc(var(--tile) * 0.72);
+  height: calc(var(--tile) * 0.72);
+  flex-shrink: 0;
+}
+.pass-grid-toggle svg {
+  width: 60%;
+  height: 60%;
+}
+.dock .tray {
+  margin-right: -6px;
+  overscroll-behavior-x: contain;
+}
+.game-intro > p {
+  max-width: 790px;
+  margin-inline: auto;
+}
+.pass-promo {
+  padding: 18px 12px 0;
+}
+.pass-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 auto 18px;
+}
+.pass-lineup img {
+  width: clamp(48px, 7vw, 82px);
+  height: auto;
+  filter: drop-shadow(0 6px 3px #276bc626);
+}
+.pass-lineup button:nth-child(odd) {
+  rotate: -7deg;
+}
+.pass-lineup button:nth-child(even) {
+  rotate: 6deg;
+}
+.pass-promo .primary,
+.pass-card .primary {
+  margin-inline: auto;
+}
+.pass-dialog {
+  padding: 24px 28px 25px;
+  width: min(94vw, 512px);
+  background: linear-gradient(168deg, #f1e8ff, white 45%);
+  border: 4px solid white;
+  box-shadow:
+    0 8px #baa2f7,
+    0 20px 55px #36166260;
+}
+.pass-dialog .close {
+  background: white;
+  color: #8054d3;
+  z-index: 1;
+}
+.pass-tag {
+  color: #7434c6;
+  font-weight: 700;
+  display: inline-block;
+  letter-spacing: 0.04em;
+  font-size: 16px;
+  padding: 4px 20px;
+}
+.pass-card h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 6px 0 18px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.pass-feature {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 13px;
+  padding: 8px 15px;
+  border-radius: 24px;
+  margin-bottom: 17px;
+}
+.pass-feature b {
+  font-size: 22px;
+  line-height: 1.1;
+}
+.pass-card small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.25;
+  margin-top: 6px;
+}
+.pass-feature img {
+  width: 24%;
+  filter: drop-shadow(0 5px 5px #341c5f25);
+}
+.pass-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.pass-grid button {
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 27%;
+  box-shadow: inset 0 -3px #51108915;
+}
+.pass-grid img {
+  width: 100%;
+  display: block;
+}
+.pass-grid button[aria-pressed="true"] {
+  outline: 3px solid #8453ee;
+  outline-offset: 1px;
+}
+.pass-card p {
+  font-size: 15px;
+  line-height: 1.32;
+  margin: 17px auto;
+  max-width: 385px;
+  text-wrap: balance;
+}
+.pass-card [role="alert"] {
+  color: #ad1335;
+}
+.pass-card .primary.pass-buy {
+  width: 100%;
+  min-height: 55px;
+  gap: 8px;
+  font-size: 20px;
+  padding: 7px 10px;
+}
+.pass-card .primary + small {
+  margin-top: 14px;
+}
+.pass-card a,
+.pass-restore,
+.pass-account a {
+  color: #6c32ba;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pass-restore {
+  margin: 12px auto 0;
+  font-size: 16px;
+  min-height: 34px;
+}
+.pass-card form {
+  text-align: left;
+}
+.pass-card input {
+  border: 2px solid #cec1ef;
+  width: 100%;
+  border-radius: 15px;
+  padding: 12px;
+  background: white;
+  display: block;
+}
+.pass-card .back {
+  margin: 15px auto 0;
+}
+.pass-account.panel {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  margin: 18px auto;
+}
+.pass-account b {
+  color: #713db6;
+}
+@media (max-width: 600px) {
+  .dock .shuffle {
+    width: 32px;
+  }
+  .pass-dialog {
+    padding: 20px 16px 18px;
+  }
+  .pass-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pass-feature {
+    padding: 9px;
+  }
+  .pass-feature b {
+    font-size: 19px;
+  }
+  .pass-tag {
+    max-width: 82%;
+  }
+  .pass-lineup {
+    max-width: 350px;
+  }
+  .pass-lineup img {
+    width: min(13vw, 56px);
+  }
+  .room .stage .toy-name {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    text-align: center;
+    max-width: 96vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pass-feature img {
+    animation: pass-pop 0.35s ease-out;
+  }
+  .pass-card.celebrate .pass-grid button {
+    animation: pass-pop 0.65s both;
+  }
+  .pass-card.celebrate .pass-grid button:nth-child(2n) {
+    animation-delay: 0.09s;
+  }
+  .pass-card.celebrate .pass-grid button:nth-child(3n) {
+    animation-delay: 0.19s;
+  }
+  .pass-card.celebrate .pass-grid button:nth-child(5n) {
+    animation-delay: 0.28s;
+  }
+  .pass-card.celebrate .pass-tag {
+    animation: pass-pop 0.65s;
+  }
+  @keyframes pass-pop {
+    0% {
+      transform: scale(0.45) rotate(-18deg);
+      opacity: 0.1;
+    }
+    62% {
+      transform: scale(1.1) rotate(6deg);
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

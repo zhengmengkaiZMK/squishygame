@@ -2,6 +2,7 @@ import { tr, pageUrl } from '@/squishy/language';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/auth/client';
 import { Frame } from './frame';
+import { PassAccount } from './pass';
 import { Shelf } from './shelf';
 import { drawRequest, type Wallet } from './draw';
 import { ranked, rankOf } from './rarity';
@@ -156,6 +157,7 @@ export function Profile({
           </button>
         </div>
       </div>
+      <PassAccount />
       <div className="pills">
         <a
           href={pageUrl('/dashboard')}

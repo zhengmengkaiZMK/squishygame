@@ -6,9 +6,27 @@ import {
   codes,
   pageUrl,
 } from '@/squishy/language';
-import { base, cents, rareCents, usd } from './catalog';
+import { base, passToys, passCents, cents, rareCents, usd } from './catalog';
 import { odds, ranked } from './rarity';
+export const passSummary = () =>
+  tr(
+    'Play with Dumpling, Strawberry and Kitty for free. Unlock {0} more toys and all future regular releases for {1} USD, once.',
+    passToys.length,
+    usd(passCents)
+  );
 function answers(special: boolean) {
+  const passFaq = [
+    [
+      tr('What does Squishy Pass unlock?'),
+      passSummary() + ' ' + tr('Rare toys, draw packs and gifts are separate.'),
+    ],
+    [
+      tr('How do I restore my pass?'),
+      tr(
+        'Select a locked toy, choose Restore purchase and enter your checkout email. This restores regular toys on this browser only. To save a guest purchase, log in on the original browser and save the pass on your dashboard.'
+      ),
+    ],
+  ];
   const general = [
     [
       tr('What is a squishy?'),
@@ -93,20 +111,20 @@ function answers(special: boolean) {
       tr('Read the Advent gift guide'),
     ],
   ];
-  return special ? dumpling : general;
+  return [...(special ? dumpling : general), ...passFaq];
 }
 export function info(special: boolean) {
   const path = special ? '/dumpling-squishy' : '/';
   const keyword = special ? tr('Dumpling Squishy Game') : tr('Squishy Game');
   const title = special
     ? tr('Dumpling Squishy Game – Squeeze and Stretch a 3D Bao')
-    : tr('Squishy Game – Play with 3D Toys for Free');
+    : tr('Squishy Game – Start Free with 3D Squishy Toys');
   const description = special
     ? tr(
         'Press, stretch and pop a smiling dumpling squishy. Watch the pleats bounce back and hear soft crackles as you squeeze in your browser.'
       )
     : tr(
-        'Play a free squishy game in your browser. Knead, stretch and pop 3D toys with sound, try a rare draw or send a friend an Advent gift.'
+        'Start your squishy game with a free dumpling, strawberry or kitty. Squeeze 3D toys with sound and unlock the full regular collection with Squishy Pass.'
       );
   const url = base + pageUrl(path),
     faq = answers(special);
@@ -131,7 +149,24 @@ export function info(special: boolean) {
         applicationCategory: 'GameApplication',
         operatingSystem: 'Web browser',
         isPartOf: { '@id': base + '/#site' },
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        offers: [
+          {
+            '@type': 'Offer',
+            name: tr('Dumpling'),
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          {
+            '@type': 'Offer',
+            name: tr('Squishy Pass'),
+            description: tr(
+              'All future regular toys included. No subscription.'
+            ),
+            price: (passCents / 100).toFixed(2),
+            priceCurrency: 'USD',
+            url: url + '#pass',
+          },
+        ],
         featureList: [
           tr('3D squeeze and stretch'),
           tr('360-degree rotation and two-handed squeezing on WebGL 2 devices'),

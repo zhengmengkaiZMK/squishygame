@@ -214,10 +214,16 @@ export function scene(
   draw(0, 0, 0, 0, 0, 0, 0, 0);
   resize();
   observer.observe(canvas);
-  // Only visible rare toys need an idle sparkle pass. Normal play stays event-driven.
+  // Only visible shimmering toys need an idle sparkle pass. Normal play stays event-driven.
   let glints: IntersectionObserver | undefined;
   let timer: number | undefined;
-  if (isRare(toy) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (
+    (isRare(toy) ||
+      ['goldcube', 'crystal', 'magma', 'drop', 'mysterybao'].includes(
+        toy.id
+      )) &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
     glints = new IntersectionObserver(([entry]) => {
       window.clearInterval(timer);
       if (entry.isIntersecting)

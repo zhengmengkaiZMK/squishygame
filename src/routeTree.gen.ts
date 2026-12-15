@@ -23,6 +23,7 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiAdventRouteImport } from './routes/api/advent'
 import { Route as ApiDrawRouteImport } from './routes/api/draw'
+import { Route as ApiPassRouteImport } from './routes/api/pass'
 import { Route as AuthErrorRouteImport } from './routes/auth/error'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -105,6 +106,11 @@ const ApiDrawRoute = ApiDrawRouteImport.update({
   path: '/api/draw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPassRoute = ApiPassRouteImport.update({
+  id: '/api/pass',
+  path: '/api/pass',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthErrorRoute = AuthErrorRouteImport.update({
   id: '/auth/error',
   path: '/auth/error',
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
+  '/api/pass': typeof ApiPassRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
+  '/api/pass': typeof ApiPassRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
+  '/api/pass': typeof ApiPassRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
+    | '/api/pass'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
+    | '/api/pass'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
+    | '/api/pass'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAdventRoute: typeof ApiAdventRoute
   ApiDrawRoute: typeof ApiDrawRoute
+  ApiPassRoute: typeof ApiPassRoute
   AuthErrorRoute: typeof AuthErrorRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthLoginRoute: typeof AuthLoginRoute
@@ -449,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDrawRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pass': {
+      id: '/api/pass'
+      path: '/api/pass'
+      fullPath: '/api/pass'
+      preLoaderRoute: typeof ApiPassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/error': {
       id: '/auth/error'
       path: '/auth/error'
@@ -556,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAdventRoute: ApiAdventRoute,
   ApiDrawRoute: ApiDrawRoute,
+  ApiPassRoute: ApiPassRoute,
   AuthErrorRoute: AuthErrorRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthLoginRoute: AuthLoginRoute,
