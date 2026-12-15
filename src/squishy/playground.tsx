@@ -12,7 +12,7 @@ import {
   IconArrowsShuffle,
   IconPlus,
   IconLockFilled,
-  IconLayoutGrid,
+  IconLockOpen,
 } from '@tabler/icons-react';
 import {
   useCallback,
@@ -25,7 +25,10 @@ import {
 import { PassDialog, PassPanel, passRequest } from './pass';
 import {
   toys,
+  freeToys,
   passToys,
+  passCents,
+  usd,
   needsPass,
   rares,
   isRare,
@@ -272,16 +275,31 @@ export function Playground({ special }: { special: boolean }) {
     close();
     window.scrollTo(0, 0);
   }
-  const tray = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const t = tray.current;
-    const item = t?.children[index] as HTMLElement;
-    if (item && t)
-      t.scrollTo({
-        left: item.offsetLeft - t.clientWidth / 2 + item.offsetWidth / 2,
-        behavior: 'smooth',
-      });
-  }, [index]);
+  function tile(t: Toy) {
+    return (
+      <button
+        type="button"
+        key={t.id}
+        className="tile"
+        data-rare={isRare(t)}
+        data-locked={locked(t)}
+        data-testid={'select-' + t.id}
+        aria-description={locked(t) ? tr('Squishy Pass') : undefined}
+        aria-label={tr(t.name)}
+        title={tr(t.name)}
+        aria-pressed={toy === t}
+        style={{ background: t.tile }}
+        onClick={() => choose(trayToys.indexOf(t))}
+      >
+        <img src={'/toys/' + t.id + '-sm.webp'} alt="" />
+        {locked(t) && (
+          <span className="pass-lock" aria-hidden="true">
+            <IconLockFilled />
+          </span>
+        )}
+      </button>
+    );
+  }
   return (
     <main>
       <section className="room" aria-label={tr('Squishy playground')}>
@@ -467,50 +485,41 @@ export function Playground({ special }: { special: boolean }) {
             )}
           </div>
           <div className="dock">
-            <div className="tray" ref={tray}>
-              {trayToys.map((t, i) => (
-                <button
-                  type="button"
-                  key={t.id}
-                  className="tile"
-                  data-rare={isRare(t)}
-                  data-locked={locked(t)}
-                  data-testid={'select-' + t.id}
-                  aria-description={locked(t) ? tr('Squishy Pass') : undefined}
-                  aria-label={tr(t.name)}
-                  title={tr(t.name)}
-                  aria-pressed={index === i}
-                  style={{ background: t.tile }}
-                  onClick={() => choose(i)}
-                >
-                  <img src={'/toys/' + t.id + '-sm.webp'} alt="" />
-                  {locked(t) && (
-                    <span className="pass-lock" aria-hidden="true">
-                      <IconLockFilled />
-                    </span>
-                  )}
-                </button>
-              ))}
+            <div className="tray starters">
+              {freeToys.map(tile)}
+              <button
+                type="button"
+                className="shuffle"
+                aria-label={tr('Random toy')}
+                onClick={() => {
+                  const choices = trayToys.filter(
+                    (t) => !locked(t) && t !== toy
+                  );
+                  setToy(choices[Math.floor(Math.random() * choices.length)]);
+                }}
+              >
+                <IconArrowsShuffle />
+              </button>
             </div>
-            <button
-              type="button"
-              className="shuffle"
-              aria-label={tr('Random toy')}
-              onClick={() => {
-                const choices = trayToys.filter((t) => !locked(t) && t !== toy);
-                setToy(choices[Math.floor(Math.random() * choices.length)]);
-              }}
-            >
-              <IconArrowsShuffle />
-            </button>
+            <div className="tray collection">{passToys.map(tile)}</div>
             <button
               className="pass-grid-toggle"
               type="button"
               aria-label={tr('Squishy Pass')}
+              title={
+                access
+                  ? tr('All regular toys unlocked')
+                  : tr('Unlock all · {0}', usd(passCents))
+              }
+              aria-haspopup="dialog"
               onClick={() => openPass(passToys[0])}
             >
-              <IconLayoutGrid />
+              {access ? <IconCheck /> : <IconLockOpen />}
+              <span>{access ? tr('Squishy Pass') : usd(passCents)}</span>
             </button>
+            {owned.length > 0 && (
+              <div className="tray collected">{owned.map(tile)}</div>
+            )}
           </div>
         </div>
       </section>

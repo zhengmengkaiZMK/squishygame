@@ -66,14 +66,13 @@ svg {
 }
 .room {
   height: 100svh;
-  min-height: 620px;
+  min-height: min(620px, 100svh);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   color: white;
   user-select: none;
   --size: min(33vw, 47svh, 550px);
-  --tile: clamp(58px, min(6.2vw, 9svh), 88px);
 }
 .sky,
 .loops,
@@ -292,6 +291,7 @@ nav {
   rotate: -12deg;
 }
 .arena {
+  container-type: size;
   width: 100%;
   position: relative;
   justify-content: center;
@@ -317,6 +317,8 @@ nav {
   right: 12%;
 }
 .squeeze {
+  max-width: 104cqh;
+  max-height: 87.36cqh;
   width: var(--size);
   height: calc(var(--size) * 0.84);
   position: relative;
@@ -398,10 +400,13 @@ nav {
   opacity: 0;
 }
 .dock {
-  padding: 14px;
-  border-radius: 34px;
-  max-width: 93vw;
-  gap: 14px;
+  --tile: min(6.95vw, 7.2svh, 78px);
+  --gap: min(1.14vw, clamp(6px, 1.15svh, 12px));
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: var(--gap) calc(1.65 * var(--gap));
+  padding: calc(1.35 * var(--gap));
+  border-radius: calc(var(--tile) * 0.5);
   background: #fffffff2;
   box-shadow:
     0 6px 0 #0084ce40,
@@ -409,12 +414,33 @@ nav {
     inset 0 -3px #b9edff;
 }
 .tray {
-  gap: 12px;
-  position: relative;
-  overflow: auto;
-  scrollbar-width: none;
-  margin: -16px;
-  padding: 16px;
+  display: grid;
+  gap: var(--gap);
+}
+.starters {
+  grid-template-columns: repeat(2, var(--tile));
+  border-right: 2px solid #d4edf9;
+  padding-right: calc(1.65 * var(--gap));
+}
+.collection {
+  grid-template-columns: repeat(8, var(--tile));
+}
+.collected {
+  grid-column: 1 / -1;
+  grid-auto-flow: column;
+  justify-content: center;
+  --tile: min(5.2svh, 8vw, 54px);
+}
+.dock .tile[aria-pressed="true"] {
+  transform: none;
+  outline-offset: 1px;
+}
+.dock .shuffle {
+  height: var(--tile);
+  width: var(--tile);
+  background: #e1f6ff;
+  border-radius: 24%;
+  color: #058ed6;
 }
 .tile {
   width: var(--tile);
@@ -432,14 +458,6 @@ nav {
   width: 100%;
   filter: drop-shadow(0 3px 2px #65265336);
   pointer-events: none;
-}
-.shuffle {
-  flex-shrink: 0;
-  height: calc(var(--tile) * 0.72);
-  width: calc(var(--tile) * 0.86);
-  color: #0fa8ed;
-  border-left: 2px solid #d4edf9;
-  padding-left: 9px;
 }
 .shuffle svg {
   width: 50%;
@@ -537,7 +555,6 @@ dialog h2 {
 @media (max-width: 960px) {
   .room {
     --size: min(46vw, 45svh);
-    --tile: 7.7vw;
   }
   .prev {
     left: 6%;
@@ -561,9 +578,8 @@ dialog h2 {
 }
 @media (max-width: 680px) {
   .room {
-    min-height: 570px;
+    min-height: min(570px, 100svh);
     --size: min(66vw, 39svh);
-    --tile: 60px;
   }
   header {
     padding: 20px 4vw;
@@ -639,20 +655,6 @@ dialog h2 {
   }
   .arena {
     padding-bottom: 4svh;
-  }
-  .dock {
-    padding: 11px;
-    gap: 10px;
-    border-radius: 26px;
-  }
-  .tray {
-    gap: 10px;
-    margin: -9px;
-    padding: 9px;
-    scroll-snap-type: x proximity;
-  }
-  .tile {
-    scroll-snap-align: center;
   }
   .cloud {
     scale: 1.9;
@@ -823,9 +825,8 @@ dialog h2 {
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .room {
-    min-height: 350px;
+    min-height: min(350px, 100svh);
     --size: min(28vw, 46svh);
-    --tile: 11svh;
   }
   header {
     padding: 14px 3vw 0;
@@ -862,10 +863,7 @@ dialog h2 {
   .hint svg {
     width: 88%;
   }
-  .dock {
-    padding: 9px;
-    border-radius: 22px;
-  }
+
   .heart {
     right: 20%;
     width: 32px;
@@ -1051,5 +1049,52 @@ dialog h2 {
   }
   .game-caption h2 {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .arena .squeeze {
+    max-width: 84cqh;
+    max-height: 70.56cqh;
+  }
+  .room .stage {
+    bottom: 3svh;
+  }
+  .dock {
+    --gap: clamp(5px, 1.6vw, 9px);
+    --tile: min(calc((94vw - 7 * var(--gap) - 22px) / 8), 6.4svh, 60px);
+    padding: 11px;
+    grid-template-columns: auto 1fr;
+    gap: calc(var(--gap) * 1.6);
+    border-radius: 24px;
+  }
+  .starters {
+    grid-template-columns: repeat(4, var(--tile));
+    padding: 0;
+    border: 0;
+  }
+  .collection {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .dock .tile[aria-pressed="true"] {
+    outline-width: 2px;
+  }
+  .room .play-tools {
+    margin-bottom: 2.2svh;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .dock {
+    --tile: min(8.4svh, 6.2vw);
+    --gap: 5px;
+    padding: 7px;
+  }
+}
+@media (max-width: 680px) and (orientation: landscape) and (max-height: 520px) {
+  .room .hero-actions {
+    top: 32%;
+  }
+  .room .hero-actions button {
+    font-size: min(2.4vw, 3.65svh);
   }
 }

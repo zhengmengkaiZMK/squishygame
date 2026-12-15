@@ -54,7 +54,7 @@ export function PassPanel({
   return (
     <div className="pass-promo">
       <div className="pass-lineup">
-        {passToys.slice(5).map((t) => (
+        {passToys.map((t) => (
           <button
             type="button"
             key={t.id}
