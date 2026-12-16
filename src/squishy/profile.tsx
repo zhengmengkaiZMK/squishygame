@@ -1,6 +1,7 @@
 import { tr, pageUrl } from '@/squishy/language';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/auth/client';
+import { FeedbackList } from './feedback-list';
 import { Frame } from './frame';
 import { PassAccount } from './pass';
 import { Shelf } from './shelf';
@@ -96,6 +97,8 @@ export function Profile({
 }) {
   const [error, showError] = useState('');
   const [message, notify] = useState('');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
   const [image, choose] = useState(user.image || '/toys/dumpling-sm.webp');
   async function update(data: FormData) {
@@ -181,11 +184,13 @@ export function Profile({
       {error && <p role="alert">{error}</p>}
       {tab === 'saved' ? (
         <>
+          <FeedbackList userId={user.id} />
           <Collection />
           <Shelf initial={saved} onlySaved />
         </>
       ) : (
         <form
+          method="post"
           className="panel profile-form"
           onSubmit={(e) => {
             e.preventDefault();
@@ -254,7 +259,7 @@ export function Profile({
             </>
           )}
           {message && <output>{message}</output>}
-          <button type="submit" disabled={busy} className="primary">
+          <button type="submit" disabled={!ready || busy} className="primary">
             {tr('Save changes')}
           </button>
         </form>

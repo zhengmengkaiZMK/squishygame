@@ -1,5 +1,5 @@
 import { tr, pageUrl } from '@/squishy/language';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IconBrandGoogle } from '@tabler/icons-react';
 import { authClient } from '@/auth/client';
 import { Frame } from './frame';
@@ -10,6 +10,7 @@ export function SignIn({
   local,
   shop = false,
   draw = false,
+  feedback = false,
   token,
   error,
 }: {
@@ -18,15 +19,26 @@ export function SignIn({
   local: boolean;
   shop?: boolean;
   draw?: boolean;
+  feedback?: boolean;
   token?: string;
   error?: string;
 }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [problem, setProblem] = useState(
     error ? tr('This link is invalid or has expired. Please try again.') : ''
   );
-  const destination = pageUrl(draw ? '/#draw' : shop ? '/shop' : '/dashboard');
+  const destination = pageUrl(
+    feedback
+      ? '/dashboard#send-feedback'
+      : draw
+        ? '/#draw'
+        : shop
+          ? '/shop'
+          : '/dashboard'
+  );
   const register = mode === 'register',
     forgot = mode === 'forgot-password',
     reset = mode === 'reset-password',
@@ -70,7 +82,8 @@ export function SignIn({
       const data = {
         email,
         password,
-        callbackURL: draw ? location.origin + destination : destination,
+        callbackURL:
+          draw || feedback ? location.origin + destination : destination,
       };
       if (register) {
         const result = await authClient.signUp.email({
@@ -114,6 +127,7 @@ export function SignIn({
         <h1>{title}</h1>
         {register && <p>{tr('Keep your favorite squishies in one place.')}</p>}
         <form
+          method="post"
           onSubmit={(e) => {
             e.preventDefault();
             void submit(new FormData(e.currentTarget));
@@ -165,7 +179,7 @@ export function SignIn({
           )}
           {notice && <output>{notice}</output>}
           {problem && <p role="alert">{problem}</p>}
-          <button type="submit" className="primary" disabled={busy}>
+          <button type="submit" className="primary" disabled={!ready || busy}>
             {busy
               ? tr('Please wait…')
               : register
@@ -184,7 +198,10 @@ export function SignIn({
             onClick={() =>
               authClient.signIn.social({
                 provider: 'google',
-                callbackURL: draw ? location.origin + destination : destination,
+                callbackURL:
+                  draw || feedback
+                    ? location.origin + destination
+                    : destination,
               })
             }
           >
@@ -201,7 +218,13 @@ export function SignIn({
             href={pageUrl(
               '/auth/' +
                 (login ? 'register' : 'login') +
-                (draw ? '?next=draw' : shop ? '?next=shop' : '')
+                (feedback
+                  ? '?next=feedback'
+                  : draw
+                    ? '?next=draw'
+                    : shop
+                      ? '?next=shop'
+                      : '')
             )}
           >
             {login ? tr('Create account') : tr('Log in')}

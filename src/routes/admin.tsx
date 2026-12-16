@@ -21,6 +21,7 @@ function Admin() {
           {[
             ['/admin/posts', tr('Blog posts')],
             ['/admin/users', tr('Users')],
+            ['/admin/feedback', tr('User feedback')],
             ['/admin/insights', tr('Data insights')],
             ['/admin/settings', tr('Site settings')],
           ].map(([href, label]) => (

@@ -10,6 +10,7 @@ import {
 } from '@/squishy/language';
 import {
   IconBook2,
+  IconMessageCircleHeart,
   IconWorld,
   IconDiamond,
   IconDeviceGamepad2,
@@ -18,9 +19,10 @@ import {
   IconMenu2,
   IconX,
 } from '@tabler/icons-react';
-import { useState, useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useState, useEffect, type ReactNode } from 'react';
 import { base } from './catalog';
 
+const FeedbackDialog = lazy(() => import('./feedback-dialog'));
 export function pageMeta(
   name: string,
   path?: string,
@@ -73,6 +75,7 @@ export function Header({
   active?: string;
 }) {
   const [account, setAccount] = useState<{ name: string; role?: string }>();
+  const [feedback, showFeedback] = useState<'compose' | 'resume'>();
   const [open, toggle] = useState(false);
   useEffect(() => {
     const abort = new AbortController();
@@ -82,7 +85,10 @@ export function Header({
         const user = (data as { user?: { name: string; role?: string } } | null)
           ?.user;
         setAccount(user);
-        if (user) onMember?.();
+        if (user) {
+          onMember?.();
+          if (location.hash === '#send-feedback') showFeedback('resume');
+        }
       })
       .catch(() => {});
     return () => abort.abort();
@@ -145,6 +151,21 @@ export function Header({
       </div>
       <nav>
         {children}
+        <button
+          type="button"
+          className="feedback-trigger"
+          aria-haspopup="dialog"
+          data-testid="feedback-open"
+          title={tr('Feedback')}
+          aria-label={tr('Feedback')}
+          onClick={() => {
+            toggle(false);
+            showFeedback('compose');
+          }}
+        >
+          <IconMessageCircleHeart aria-hidden="true" />
+          <span>{tr('Feedback')}</span>
+        </button>
         <label className="language-picker">
           <IconWorld aria-hidden="true" />
           <span>{languages[language()].short}</span>
@@ -179,6 +200,15 @@ export function Header({
           {open ? <IconX /> : <IconMenu2 />}
         </button>
       </nav>
+      {feedback && (
+        <Suspense fallback={null}>
+          <FeedbackDialog
+            member={!!account}
+            resume={feedback === 'resume'}
+            close={() => showFeedback(undefined)}
+          />
+        </Suspense>
+      )}
     </header>
   );
 }

@@ -271,3 +271,101 @@ test('one regular pass covers new toys, email recovery and an original browser a
   await expect(locked).toHaveCount(0);
   expect(await status(page)).toMatchObject({ account: true, active: true });
 });
+
+test('private feedback survives registration, admin review and a dashboard reload', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(75000);
+  const staff = await browser.newPage({ baseURL });
+  const other = await browser.newPage({ baseURL });
+  const message = 'feedback ' + randomUUID();
+  const reply = 'reply ' + randomUUID();
+  const item = (target: Page) =>
+    target.getByTestId('feedback-item').filter({ hasText: message });
+  try {
+    await ready(page, '/');
+    await expect(page.getByTestId('toy')).toHaveAttribute('data-ready', 'true');
+    await page.getByTestId('feedback-open').click();
+    const text = page.locator('textarea[name=feedback]');
+    await text.fill('   ');
+    await expect(page.getByTestId('feedback-submit')).toBeDisabled();
+    await text.fill(message);
+    await page.getByTestId('feedback-register').click();
+    await expect(page).toHaveURL(/register\?next=feedback/);
+    await page.locator('[name=name]').fill('author');
+    await page
+      .locator('input[type=email]')
+      .fill('e2e-feedback-author@example.test');
+    await page.locator('input[type=password]').fill('Password123!');
+    await page.locator('form [type=submit]').click();
+    await expect(page).toHaveURL(/dashboard/, { timeout: 9000 });
+    await expect(text).toHaveValue(message);
+    await page.getByTestId('feedback-submit').click();
+    await page.locator('[data-testid=feedback-sent] a').click();
+    await expect(item(page)).toHaveCount(1);
+    await expect(item(page).getByTestId('feedback-answer')).toHaveCount(0);
+
+    await register(staff, 'support');
+    execFileSync('pnpm', [
+      'exec',
+      'wrangler',
+      'd1',
+      'execute',
+      'squishy',
+      '--local',
+      '--persist-to',
+      './.wrangler/e2e-state',
+      '--command',
+      "UPDATE user SET role='admin' WHERE email='e2e-support@example.test'",
+    ]);
+    await ready(staff, '/admin/feedback');
+    await staff.getByTestId('feedback-pending').click();
+    await item(staff).getByTestId('feedback-reply').click();
+    await item(staff).locator('textarea[name=reply]').fill(reply);
+    await item(staff).getByTestId('feedback-send-reply').click();
+    await expect(item(staff)).toHaveCount(0);
+    await staff.getByTestId('feedback-answered').click();
+    await expect(item(staff).getByTestId('feedback-answer')).toContainText(
+      reply
+    );
+    await expect(item(staff).getByTestId('feedback-reply')).toHaveCount(0);
+    await page.reload();
+    await expect(item(page).getByTestId('feedback-answer')).toContainText(
+      reply
+    );
+
+    await register(other, 'unrelated');
+    await ready(other, '/admin/feedback');
+    await expect(other).toHaveURL(/dashboard/);
+    await other.getByTestId('feedback-open').click();
+    await other.locator('textarea[name=feedback]').fill('separate question');
+    await other.getByTestId('feedback-submit').click();
+    await other.locator('[data-testid=feedback-sent] a').click();
+    await expect(other.getByTestId('feedback-item')).toContainText(
+      'separate question'
+    );
+    await expect(item(other)).toHaveCount(0);
+    await expect(other.getByTestId('feedback-answer')).toHaveCount(0);
+  } finally {
+    await staff.close();
+    await other.close();
+  }
+});
+
+test('account credentials cannot submit via GET during page startup', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    for (const path of ['/auth/register?next=feedback', '/auth/login']) {
+      await page.goto(path);
+      await expect(page.locator('form')).toHaveAttribute('method', 'post');
+      await expect(page.locator('form button[type=submit]')).toBeDisabled();
+    }
+  } finally {
+    await page.close();
+  }
+});

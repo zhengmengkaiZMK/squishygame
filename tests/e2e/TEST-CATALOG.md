@@ -472,3 +472,9 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 - The first three regular toys work immediately. Selecting any other regular toy opens a single-purchase confirmation. Navigation, shuffle and deep links cannot start a locked toy. Gifts and rare rewards remain independent.
 - A guest or member can buy the regular collection once through Stripe for USD 4.99 including future regular releases. Cancellation, missing payments and mismatched notifications grant nothing. The paid browser remembers access and can bind the purchase to a signed-in account.
 - A checkout email alone restores regular play in another browser without sending mail or claiming an account. Unmatched addresses do not unlock anything. The status, payment and restore flows work in all supported languages.
+
+## Feedback
+- A guest can compose feedback from the header, sign in or register in the same tab and confirm the retained draft. Only signed-in users can submit. Empty text cannot be sent.
+- A member can send feedback and find their pending messages on the dashboard. Another member cannot see these messages or access the feedback admin route.
+- An administrator can filter pending and answered feedback, read a submission and reply once. The reply persists for the submitting member after a reload and remains private from other members.
+- Registration, login and account forms disable submission until the client is ready. Native forms use POST so credential fields cannot end up in the URL when the page loads slowly.
