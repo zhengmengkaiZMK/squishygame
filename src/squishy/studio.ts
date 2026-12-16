@@ -73,6 +73,12 @@ export function asset(key: string, thumb = false) {
     '/api/studio?key=' + encodeURIComponent(key) + (thumb ? '&preview=1' : '')
   );
 }
+export class StudioError extends Error {
+  constructor(readonly status: number) {
+    super(String(status));
+  }
+}
+
 export async function studio<T = StudioState>(
   action: string,
   data: Record<string, unknown> = {}
@@ -82,7 +88,7 @@ export async function studio<T = StudioState>(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action, ...data }),
   });
-  if (!res.ok) throw new Error(String(res.status));
+  if (!res.ok) throw new StudioError(res.status);
   return res.json();
 }
 

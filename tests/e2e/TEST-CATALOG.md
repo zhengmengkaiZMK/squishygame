@@ -484,6 +484,7 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 ## Squishy Studio
 - The hero Create link opens Studio in the selected language. Visitors can select the sailor, rotate it directly, then knead it without signing in or generating a paid result.
 - Guests open Create from the home page, play and rotate examples without spending credits, and sign in before buying. Unconfigured generation cannot sell packs.
+- Signed-in members including admins with no credits go to Stripe without sending the photo. An expired session returns to login. A paid return restores the draft and waits for consent before generation.
 - A paid one-time Studio checkout credits exactly three creations once. Only a signed-in owner with credit can submit a valid photo. Successful jobs persist on the dashboard, failed jobs release the reserved credit.
 - Private artwork is owner-only. Publishing enables anonymous play by link or code without revealing the source photo. Revoking, removing or moderating a work disables its links. Only admins can inspect jobs or grant replacement credits.
 - Choosing a material while trying a handmade example applies it to that demo without submitting a generation. When a visitor follows a valid shared toy into Studio, only a paid checkout by a different account contributes to the admin referral count.

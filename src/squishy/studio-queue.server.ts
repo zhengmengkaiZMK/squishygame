@@ -4,6 +4,8 @@ import type { Creation, Finish } from './studio';
 
 const queue = 'https://queue.fal.run/fal-ai/';
 export const configured = () => !!process.env.STUDIO_FAL_KEY && !!env.STUDIO;
+// Workers rejects redirect: 'error'. Use manual throughout so 3xx fails the
+// response.ok check without forwarding credentials or photos.
 // The read-only pricing endpoint accepts standard API keys and submits no jobs.
 export async function studioKeyStatus() {
   if (!configured()) return 'missing';
@@ -12,7 +14,7 @@ export async function studioKeyStatus() {
       'https://api.fal.ai/v1/models/pricing?endpoint_id=fal-ai%2Fnano-banana%2Fedit',
       {
         headers: { Authorization: 'Key ' + process.env.STUDIO_FAL_KEY?.trim() },
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(6000),
       }
     );
@@ -31,7 +33,7 @@ async function fal(path: string, body?: unknown) {
   if (!configured() || !/^[\w./-]+$/.test(path)) throw new Rejected();
   const response = await fetch(queue + path, {
     method: body ? 'POST' : 'GET',
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(18000),
     headers: {
       Authorization: 'Key ' + process.env.STUDIO_FAL_KEY?.trim(),
@@ -63,7 +65,7 @@ async function file(raw: string | undefined, model: boolean) {
   if (url.protocol !== 'https:' || !/(^|\.)fal\.media$/.test(url.hostname))
     throw new Rejected();
   const r = await fetch(url, {
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok || !r.body) throw Error('download');

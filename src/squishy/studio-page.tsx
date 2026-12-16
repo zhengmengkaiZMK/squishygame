@@ -14,6 +14,7 @@ import { products } from './products';
 import { ShareAdvent } from './share-advent';
 import {
   studio,
+  StudioError,
   asset,
   codePattern,
   finishes,
@@ -431,8 +432,17 @@ export function Studio() {
       sample(undefined);
       await refetch();
       move('mine=' + id);
-    } catch {
-      tell(tr('Please try again.'));
+    } catch (error) {
+      if (error instanceof StudioError && error.status === 401) {
+        remember();
+        location.assign(pageUrl('/auth/login?next=studio'));
+        return;
+      }
+      tell(
+        buy
+          ? tr('Checkout unavailable. Please try again later.')
+          : tr('Please try again.')
+      );
       void refetch();
     } finally {
       wait(false);
