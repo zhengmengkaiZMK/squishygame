@@ -442,6 +442,28 @@
     scale: 1.25;
   }
 }
+.studio-progress {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.studio-progress-label {
+  font-weight: 600;
+}
+.studio-progress-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #e3d5ff;
+  overflow: hidden;
+}
+.studio-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f5fe8, #6336b3);
+  transition: width 1s linear;
+}
 .studio-faq details {
   border-top: 2px solid #e6f5ff;
   text-align: left;

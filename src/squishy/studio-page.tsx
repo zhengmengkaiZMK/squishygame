@@ -25,7 +25,7 @@ import {
   type Finish,
   type Creation,
 } from './studio';
-import { useStudio, stateLabel } from './studio-shelf';
+import { useStudio, StudioProgress } from './studio-shelf';
 import { StudioPlayer } from './studio-player';
 
 export const studioFaq = () => [
@@ -301,7 +301,7 @@ function Owned({ job, refresh }: { job: Creation; refresh: () => void }) {
           )}
         </>
       ) : (
-        <output>{stateLabel(job)}</output>
+        <StudioProgress job={job} />
       )}
       {error && <p role="alert">{tr('Please try again.')}</p>}
     </section>
@@ -660,7 +660,7 @@ export function Studio() {
         {active && (
           <output className="studio-working">
             <IconSparkles />
-            {stateLabel(active)}
+            <StudioProgress job={active} />
           </output>
         )}
         {data?.member && (

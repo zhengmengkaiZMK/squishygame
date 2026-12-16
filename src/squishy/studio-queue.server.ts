@@ -27,7 +27,7 @@ export async function studioKeyStatus() {
 }
 type Task = Creation & { remote: string };
 const prompt =
-  'Render exactly one original kawaii squishy stress toy based on the main subject in this photo. Preserve defining colors, markings, hair and accessories. Turn a person into a clothed chibi toy. Round, plump, single fused silhouette, tiny attached limbs, soft pastel silicone, shiny black bead eyes, a tiny smile and rosy cheeks. All features molded onto one solid, no detached parts. Full toy, front view, centered, entirely visible, pure white background, no cast shadow, no text, no base, no hands.';
+  'Render exactly one original kawaii squishy stress toy based on the main subject in this photo. Preserve defining colors, markings, hair and accessories. Turn a person into a clothed chibi toy. Round, plump, single fused silhouette, tiny attached limbs, soft pastel silicone, shiny black bead eyes, a tiny smile and rosy cheeks. All features molded onto one solid, no detached parts. CRITICAL: the toy must be one single fully solid, watertight volume with a completely closed, uninterrupted surface — absolutely no holes, cracks, splits, broken or chipped edges, missing pieces, hollow cavities, gaps or see-through openings anywhere on the body; every limb, hair strand and accessory firmly fused to the body with no space between them; the back of the toy is a plain smooth closed shell, and the entire silhouette stays connected and intact like one seamless molded piece of soft vinyl. Full toy, front view, centered, entirely visible, pure white background, no cast shadow, no text, no base, no hands.';
 class Rejected extends Error {}
 async function fal(path: string, body?: unknown) {
   if (!configured() || !/^[\w./-]+$/.test(path)) throw new Rejected();
