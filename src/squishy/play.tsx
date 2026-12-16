@@ -119,11 +119,12 @@ export function Play({ toy, sound, view }: PlayerProps) {
         ((r.top + r.height / 2 - e.clientY) * 3.7) / r.height,
       ];
     }
-    function begin(id: number, a = 0, b = 0) {
+    function begin(id: number, a = 0, b = 0, time = performance.now()) {
       if (pointer !== null) return;
       pointer = id;
       aimX = aimY = 0;
-      started = last = performance.now();
+      started = time;
+      last = performance.now();
       x = clamp(a, 0.89);
       y = clamp(b, 0.69);
       burst = explosion = tx = ty = 0;
@@ -135,8 +136,8 @@ export function Play({ toy, sound, view }: PlayerProps) {
     }
     function press(e: PointerEvent) {
       if (e.button !== 0 || pointer !== null) return;
-      el.setPointerCapture(e.pointerId);
-      begin(e.pointerId, ...pos(e));
+      const [a, b] = pos(e);
+      begin(e.pointerId, a, b, e.timeStamp);
     }
     function gaze(a = 0, b = 0) {
       aimX = clamp(a) * 0.13;
@@ -174,15 +175,16 @@ export function Play({ toy, sound, view }: PlayerProps) {
         else if (!e.repeat) begin(-1);
       }
     };
-    const unbind = orbit(el, view, () => {
-      if (view.rotate || view.dual) aimX = aimY = lookX = lookY = 0;
-      if (!frame) mesh?.draw(0, 0, 0, 0, 0, 0, 0, 0);
-    });
-    el.dataset.ready = 'true';
-    el.addEventListener('pointerdown', press);
-    el.addEventListener('pointermove', move);
+    const unbind = orbit(
+      el,
+      view,
+      () => {
+        if (view.rotate || view.dual) aimX = aimY = lookX = lookY = 0;
+        if (!frame) mesh?.draw(0, 0, 0, 0, 0, 0, 0, 0);
+      },
+      { ready: () => !!mesh, press, move, end }
+    );
     el.addEventListener('pointerleave', leave);
-    el.addEventListener('lostpointercapture', end);
     el.addEventListener('keydown', key);
     el.addEventListener('keyup', key);
     el.addEventListener('blur', stop);
@@ -193,10 +195,7 @@ export function Play({ toy, sound, view }: PlayerProps) {
       sound.cancel();
       cancelAnimationFrame(frame);
       mesh?.dispose();
-      el.removeEventListener('pointerdown', press);
-      el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
-      el.removeEventListener('lostpointercapture', end);
       el.removeEventListener('keydown', key);
       el.removeEventListener('keyup', key);
       el.removeEventListener('blur', stop);
@@ -209,6 +208,7 @@ export function Play({ toy, sound, view }: PlayerProps) {
       className="squeeze"
       ref={ref}
       data-testid="toy"
+      data-ready={ready}
       data-state="idle"
       aria-label={tr('Press and hold to squish') + ' ' + tr(toy.name)}
       onContextMenu={(e) => e.preventDefault()}
@@ -219,7 +219,7 @@ export function Play({ toy, sound, view }: PlayerProps) {
         <img
           draggable={false}
           fetchPriority="high"
-          src={'/toys/' + toy.id + '.webp'}
+          src={view.studio?.preview ?? '/toys/' + toy.id + '.webp'}
           alt={tr(toy.name) + ' squishy'}
         />
       )}

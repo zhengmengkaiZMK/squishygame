@@ -51,16 +51,42 @@ describe('Slow press', () => {
     const p = surface();
     hold(p, 0, 0, 400);
     expect(p.load).toBeLessThan(1);
-    for (const x of [-0.6, 0, 0.6])
-      for (const y of [-0.45, 0.45]) {
-        p.step(0, false, 0, 0);
-        hold(p, x, y, 50);
-      }
+    const knead = () => {
+      for (const x of [-0.6, 0, 0.6])
+        for (const y of [-0.45, 0.45]) {
+          p.step(0, false, 0, 0);
+          hold(p, x, y, 50);
+        }
+    };
+    knead();
+    expect(p.load).toBeLessThan(1);
+    const first = p.load;
+    knead();
+    expect(p.load).toBeGreaterThan(first);
+    knead();
     expect(p.load).toBe(1);
     p.reset();
     expect(p.load).toBe(0);
     expect(p.dent.some(Boolean)).toBe(false);
     expect(p.hit(0, 0)).toBe(true);
+  });
+  it.each([
+    false,
+    true,
+  ])('paces continuous strokes with paired grip %s', (pair) => {
+    const p = surface();
+    p.pair = pair;
+    // Alternate smooth motion with batched moves from a slower pointer.
+    for (let step = 1; step <= 640; step++) {
+      const time = step <= 240 ? step / 40 : Math.floor(step / 4) / 10;
+      p.step(0.025, true, 0.64 * Math.sin(3 * time), 0.44 * Math.sin(6 * time));
+      if (step === 200) {
+        expect(p.load).toBeGreaterThan(0.2);
+        expect(p.load).toBeLessThan(0.5);
+      }
+      if (step === 400) expect(p.load).toBeLessThan(1);
+    }
+    expect(p.load).toBe(1);
   });
   it('drags material with the stroke and relaxes sideways movement first', () => {
     const p = surface();

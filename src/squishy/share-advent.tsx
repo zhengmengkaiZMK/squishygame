@@ -23,12 +23,13 @@ type Props = {
   name: string;
   filled: number[];
   doors: number;
+  artwork?: string;
 };
-export function ShareAdvent({ id, code, name, filled, doors }: Props) {
+export function ShareAdvent({ id, code, name, filled, doors, artwork }: Props) {
   const apple =
     /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const invite = invitations(location.origin, code, apple);
+  const invite = invitations(location.origin, code, apple, !!artwork);
   const [notice, tell] = useState('');
   const [manual, setManual] = useState('');
   const [loading, setLoading] = useState(false);
@@ -60,7 +61,7 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: tr('My Squishy Advent'),
+          title: artwork ? tr('Squishy Studio') : tr('My Squishy Advent'),
           text: invite.text,
           url: invite.url,
         });
@@ -80,7 +81,14 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
     setLoading(true);
     try {
       const { makeStory } = await import('./story-pic');
-      const file = await makeStory(name, code, location.host, filled, doors);
+      const file = await makeStory(
+        name,
+        code,
+        location.host,
+        filled,
+        doors,
+        artwork
+      );
       setPic({ file, url: URL.createObjectURL(file) });
     } catch {
       tell(tr('Could not make your Story pic. Please try again.'));
@@ -107,7 +115,7 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
             ' ' +
             name +
             ' ' +
-            tr('with calendar code') +
+            (artwork ? tr('Code') : tr('with calendar code')) +
             ' ' +
             formatCode(code)
           }
@@ -149,7 +157,13 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
   return (
     <section className="share-panel" aria-label={tr('Invite friends')}>
       <h3>{tr('Invite friends')}</h3>
-      <p>{tr('Share your calendar so friends can fill a door.')}</p>
+      <p>
+        {artwork
+          ? tr(
+              'Anyone with this code can play for free. Your photo stays private.'
+            )
+          : tr('Share your calendar so friends can fill a door.')}
+      </p>
       <div className="share-tools">
         <button
           type="button"
@@ -157,7 +171,9 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
           aria-label={tr('Copy link')}
           onClick={() =>
             copy(
-              location.origin + pageUrl('/#advent=') + id,
+              artwork
+                ? invite.url
+                : location.origin + pageUrl('/#advent=') + id,
               tr('Link copied!')
             )
           }
@@ -216,16 +232,16 @@ export function ShareAdvent({ id, code, name, filled, doors }: Props) {
           {tr(
             'On Snapchat, TikTok or Instagram, send this code instead. Friends enter it at'
           )}{' '}
-          <a href={pageUrl('/code')}>
+          <a href={pageUrl(artwork ? '/create' : '/code')}>
             {location.host}
-            {pageUrl('/code')}
+            {pageUrl(artwork ? '/create' : '/code')}
           </a>
           .
         </p>
         <button
           type="button"
           className="copy-code"
-          aria-label={tr('Copy calendar code')}
+          aria-label={artwork ? tr('Code') : tr('Copy calendar code')}
           onClick={() => copy(formatCode(code), tr('Code copied!'))}
         >
           <code data-testid="calendar-code">{formatCode(code)}</code>

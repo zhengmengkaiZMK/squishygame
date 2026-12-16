@@ -9,6 +9,7 @@ import {
   switchLanguage,
 } from '@/squishy/language';
 import {
+  IconSparkles,
   IconBook2,
   IconMessageCircleHeart,
   IconWorld,
@@ -114,6 +115,15 @@ export function Header({
         >
           <IconDeviceGamepad2 />
           {tr('Play')}
+        </a>
+        <a
+          className="studio-link"
+          data-testid="studio-nav"
+          href={pageUrl('/create')}
+          aria-current={active === 'create' ? 'page' : undefined}
+        >
+          <IconSparkles />
+          {tr('Create')}
         </a>
         <a href={pageUrl('/#rarity')} onClick={() => toggle(false)}>
           <IconDiamond />

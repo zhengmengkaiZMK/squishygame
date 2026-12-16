@@ -34,6 +34,7 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
       .catch(async () => {
         if (!active) return;
         view.onSupport?.(false);
+        if (view.studio) return;
         const { fallback } = await import('./slow-preview');
         const paint = await fallback(canvas, toy, pad);
         if (active) {
@@ -92,6 +93,7 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
         return;
       }
       last = time;
+      if (down && !burst) align?.();
       const target =
         down && view.dual && !burst && pad.hit(tx, ty)
           ? Math.min(1, 0.24 + 0.82 * pad.intensity)
@@ -165,8 +167,7 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
     }
     function press(e: PointerEvent) {
       if (e.button !== 0) return;
-      if (begin(e.pointerId, ...position(e), strength(e)))
-        el.setPointerCapture(e.pointerId);
+      begin(e.pointerId, ...position(e), strength(e));
     }
     function move(e: PointerEvent) {
       if (pointer !== e.pointerId || burst) return;
@@ -214,12 +215,14 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
         );
       }
     }
-    const unbind = orbit(el, view, () => {
-      if (!burst) render();
-    });
-    el.addEventListener('pointerdown', press);
-    el.addEventListener('pointermove', move);
-    el.addEventListener('lostpointercapture', end);
+    const unbind = orbit(
+      el,
+      view,
+      () => {
+        if (!burst) render();
+      },
+      { ready: () => !!align, press, move, end }
+    );
     el.addEventListener('blur', stop);
     el.addEventListener('keyup', key);
     el.addEventListener('keydown', key);
@@ -231,9 +234,6 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
       cancelAnimationFrame(frame);
       sound.cancel();
       dispose?.();
-      el.removeEventListener('pointerdown', press);
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('lostpointercapture', end);
       el.removeEventListener('blur', stop);
       el.removeEventListener('keyup', key);
       el.removeEventListener('keydown', key);
@@ -255,7 +255,12 @@ export function SlowPlay({ toy, sound, view }: PlayerProps) {
       >
         <span className="shadow" />
         <canvas style={{ opacity: ready ? 1 : 0 }} />
-        {!ready && <img src={'/toys/' + toy.id + '.webp'} alt="" />}
+        {!ready && (
+          <img
+            src={view.studio?.preview ?? '/toys/' + toy.id + '.webp'}
+            alt=""
+          />
+        )}
         <span className="pops">
           {Array.from({ length: 12 }, (_, i) => (
             <i key={i} style={{ rotate: i * 30 + 'deg' }} />

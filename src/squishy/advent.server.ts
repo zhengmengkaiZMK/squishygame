@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import { z } from 'zod';
 import { auth } from '@/auth/auth';
 import { settlePass } from './pass.server';
+import { studioProduct, settleStudio } from './studio-payment.server';
 import { settlePack, stripeClient } from './draw-payment.server';
 import { normalizeCode } from './calendar-code';
 import { serverEnv } from '@/env/server';
@@ -111,6 +112,12 @@ async function webhook(request: Request, stripe: Stripe, secret: string) {
     const intent = charge.payment_intent;
     if (charge.refunded && intent)
       await env.DB.prepare(
+        "UPDATE studio_order SET state='refunded' WHERE intent=?"
+      )
+        .bind(typeof intent === 'string' ? intent : intent.id)
+        .run();
+    if (charge.refunded && intent)
+      await env.DB.prepare(
         "UPDATE pass_order SET state='refunded' WHERE payment_intent=?"
       )
         .bind(typeof intent === 'string' ? intent : intent.id)
@@ -122,6 +129,13 @@ async function webhook(request: Request, stripe: Stripe, secret: string) {
     event.type === 'checkout.session.expired'
   ) {
     const session = event.data.object;
+    if (session.metadata?.product === studioProduct)
+      return (await settleStudio(
+        session,
+        event.type === 'checkout.session.expired'
+      ))
+        ? reply({ received: true })
+        : fail('Studio order mismatch', 503);
     if (session.metadata?.product === 'squishy-regular-pass')
       return (await settlePass(session))
         ? reply({ received: true })

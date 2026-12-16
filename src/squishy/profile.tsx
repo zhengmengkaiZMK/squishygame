@@ -1,6 +1,7 @@
 import { tr, pageUrl } from '@/squishy/language';
 import { useEffect, useState } from 'react';
 import { authClient } from '@/auth/client';
+import { StudioShelf } from './studio-shelf';
 import { FeedbackList } from './feedback-list';
 import { Frame } from './frame';
 import { PassAccount } from './pass';
@@ -185,6 +186,7 @@ export function Profile({
       {tab === 'saved' ? (
         <>
           <FeedbackList userId={user.id} />
+          <StudioShelf />
           <Collection />
           <Shelf initial={saved} onlySaved />
         </>

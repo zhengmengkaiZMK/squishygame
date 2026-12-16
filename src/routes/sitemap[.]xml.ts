@@ -13,6 +13,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           const localized = [
             '/',
             '/dumpling-squishy',
+            '/create',
             '/shop',
             '/blog',
             ...posts

@@ -362,6 +362,16 @@ export function Playground({ special }: { special: boolean }) {
             >
               <img src="/toys/chest-1-sm.webp" alt="" /> {tr('Rare draw')}
             </button>
+            {!special && (
+              <a
+                className="studio-cta"
+                data-testid="studio-hero"
+                href={pageUrl('/create')}
+              >
+                <img src="/toys/paw-sm.webp" alt="" />
+                {tr('Create')}
+              </a>
+            )}
           </div>
           <div
             className="arena"
@@ -531,6 +541,21 @@ export function Playground({ special }: { special: boolean }) {
         </section>
       )}
       {!special && (
+        <a href={pageUrl('/create')} className="studio-banner">
+          <span>
+            <img loading="lazy" src="/shop/ragdoll.webp" alt="" /> ✦{' '}
+            <img loading="lazy" src="/toys/cat.webp" alt="" />
+          </span>
+          <div>
+            <h2>{tr('What if you were a squishy?')}</h2>
+            <p>
+              {tr('Turn a photo into a 3D squishy to play with and share.')}
+            </p>
+          </div>
+          <strong>{tr('Squishy Studio')} →</strong>
+        </a>
+      )}
+      {!special && (
         <RareGuide
           owned={owned}
           play={(t) => {
@@ -617,9 +642,14 @@ export function Playground({ special }: { special: boolean }) {
             <p>{passSummary()}</p>
             <img className="big" alt="" src="/toys/berry-sm.webp" />
             <p>
+              {tr(
+                'Drag to rotate. Tap to squeeze or hold, then drag to knead. While squeezing, turn with the mouse wheel or a second finger.'
+              )}
+            </p>
+            <p>
               <strong>{tr('Classic')}</strong>{' '}
               {tr(
-                '· Drag to stretch the whole toy. Hold to pop it and let go to bring it back.'
+                '· Hold briefly before dragging to stretch. Keep holding to pop, then release to reset.'
               )}
             </p>
             <p>
@@ -631,7 +661,7 @@ export function Playground({ special }: { special: boolean }) {
             <p>
               <strong>{tr('Two hands')}</strong>{' '}
               {tr(
-                '· Hold to squeeze from both sides. Select 360° to turn the toy by dragging or using arrow keys. Select Done to squeeze from that angle. Both controls need WebGL 2.'
+                '· Hold to squeeze from both sides. Use 360° for rotation only, with dragging or arrow keys. Both controls need WebGL 2.'
               )}
             </p>
             <p>

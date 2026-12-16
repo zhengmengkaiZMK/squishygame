@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CodeRouteImport } from './routes/code'
+import { Route as CreateRouteImport } from './routes/create'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DumplingSquishyRouteImport } from './routes/dumpling-squishy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -19,12 +20,15 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminFeedbackRouteImport } from './routes/admin/feedback'
+import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
 import { Route as AdminPostsRouteImport } from './routes/admin/posts'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminStudioRouteImport } from './routes/admin/studio'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as ApiAdventRouteImport } from './routes/api/advent'
 import { Route as ApiDrawRouteImport } from './routes/api/draw'
 import { Route as ApiPassRouteImport } from './routes/api/pass'
+import { Route as ApiStudioRouteImport } from './routes/api/studio'
 import { Route as AuthErrorRouteImport } from './routes/auth/error'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -50,6 +54,11 @@ const AdminRoute = AdminRouteImport.update({
 const CodeRoute = CodeRouteImport.update({
   id: '/code',
   path: '/code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -87,6 +96,11 @@ const AdminFeedbackRoute = AdminFeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminInsightsRoute = AdminInsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPostsRoute = AdminPostsRouteImport.update({
   id: '/posts',
   path: '/posts',
@@ -95,6 +109,11 @@ const AdminPostsRoute = AdminPostsRouteImport.update({
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudioRoute = AdminStudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -115,6 +134,11 @@ const ApiDrawRoute = ApiDrawRouteImport.update({
 const ApiPassRoute = ApiPassRouteImport.update({
   id: '/api/pass',
   path: '/api/pass',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStudioRoute = ApiStudioRouteImport.update({
+  id: '/api/studio',
+  path: '/api/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthErrorRoute = AuthErrorRouteImport.update({
@@ -177,18 +201,22 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/code': typeof CodeRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/studio': typeof AdminStudioRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
   '/api/pass': typeof ApiPassRoute
+  '/api/studio': typeof ApiStudioRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -205,18 +233,22 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/code': typeof CodeRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/studio': typeof AdminStudioRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
   '/api/pass': typeof ApiPassRoute
+  '/api/studio': typeof ApiStudioRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -235,18 +267,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/code': typeof CodeRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/feedback': typeof AdminFeedbackRoute
+  '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/studio': typeof AdminStudioRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/advent': typeof ApiAdventRoute
   '/api/draw': typeof ApiDrawRoute
   '/api/pass': typeof ApiPassRoute
+  '/api/studio': typeof ApiStudioRoute
   '/auth/error': typeof AuthErrorRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
@@ -266,18 +302,22 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/code'
+    | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
     | '/admin/feedback'
+    | '/admin/insights'
     | '/admin/posts'
     | '/admin/settings'
+    | '/admin/studio'
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
     | '/api/pass'
+    | '/api/studio'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -294,18 +334,22 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/code'
+    | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
     | '/admin/feedback'
+    | '/admin/insights'
     | '/admin/posts'
     | '/admin/settings'
+    | '/admin/studio'
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
     | '/api/pass'
+    | '/api/studio'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -323,18 +367,22 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/code'
+    | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
     | '/admin/feedback'
+    | '/admin/insights'
     | '/admin/posts'
     | '/admin/settings'
+    | '/admin/studio'
     | '/admin/users'
     | '/api/advent'
     | '/api/draw'
     | '/api/pass'
+    | '/api/studio'
     | '/auth/error'
     | '/auth/forgot-password'
     | '/auth/login'
@@ -353,6 +401,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   CodeRoute: typeof CodeRoute
+  CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
   DumplingSquishyRoute: typeof DumplingSquishyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -361,6 +410,7 @@ export interface RootRouteChildren {
   ApiAdventRoute: typeof ApiAdventRoute
   ApiDrawRoute: typeof ApiDrawRoute
   ApiPassRoute: typeof ApiPassRoute
+  ApiStudioRoute: typeof ApiStudioRoute
   AuthErrorRoute: typeof AuthErrorRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthLoginRoute: typeof AuthLoginRoute
@@ -395,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/code'
       fullPath: '/code'
       preLoaderRoute: typeof CodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -446,6 +503,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFeedbackRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/insights': {
+      id: '/admin/insights'
+      path: '/insights'
+      fullPath: '/admin/insights'
+      preLoaderRoute: typeof AdminInsightsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/posts': {
       id: '/admin/posts'
       path: '/posts'
@@ -458,6 +522,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/studio': {
+      id: '/admin/studio'
+      path: '/studio'
+      fullPath: '/admin/studio'
+      preLoaderRoute: typeof AdminStudioRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/users': {
@@ -486,6 +557,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pass'
       fullPath: '/api/pass'
       preLoaderRoute: typeof ApiPassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/studio': {
+      id: '/api/studio'
+      path: '/api/studio'
+      fullPath: '/api/studio'
+      preLoaderRoute: typeof ApiStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/error': {
@@ -570,16 +648,20 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminFeedbackRoute: typeof AdminFeedbackRoute
+  AdminInsightsRoute: typeof AdminInsightsRoute
   AdminPostsRoute: typeof AdminPostsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStudioRoute: typeof AdminStudioRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminFeedbackRoute: AdminFeedbackRoute,
+  AdminInsightsRoute: AdminInsightsRoute,
   AdminPostsRoute: AdminPostsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminStudioRoute: AdminStudioRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -590,6 +672,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   CodeRoute: CodeRoute,
+  CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
   DumplingSquishyRoute: DumplingSquishyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
@@ -598,6 +681,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdventRoute: ApiAdventRoute,
   ApiDrawRoute: ApiDrawRoute,
   ApiPassRoute: ApiPassRoute,
+  ApiStudioRoute: ApiStudioRoute,
   AuthErrorRoute: AuthErrorRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthLoginRoute: AuthLoginRoute,

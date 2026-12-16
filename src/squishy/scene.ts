@@ -33,7 +33,8 @@ export function scene(
   }
   const model = makeToy(
     toy,
-    pad && texture ? { texture, span, depth: pad.feel.depth } : undefined
+    pad && texture ? { texture, span, depth: pad.feel.depth } : undefined,
+    view.studio
   );
   const uniforms = model.uniforms;
   const rotation = new T.Matrix4(),
@@ -218,7 +219,8 @@ export function scene(
   let glints: IntersectionObserver | undefined;
   let timer: number | undefined;
   if (
-    (isRare(toy) ||
+    (view.studio?.finish === 'Glitter' ||
+      isRare(toy) ||
       ['goldcube', 'crystal', 'magma', 'drop', 'mysterybao'].includes(
         toy.id
       )) &&

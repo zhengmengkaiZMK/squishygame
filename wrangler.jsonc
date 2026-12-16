@@ -68,6 +68,10 @@
   /**
    * D1: create a database with `npx wrangler d1 create <DATABASE_NAME>`
    */
+  "r2_buckets": [
+    { "binding": "STUDIO", "bucket_name": "squishy-studio-private" }
+  ],
+  "triggers": { "crons": ["*/2 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

@@ -426,6 +426,8 @@ AI model refresh: summaries, taglines and captions use Gemma 4 chat-completion r
 At `/ai#web-search`, load one of three query presets or enter a query, select Ceramic.ai, Exa or Linkup, and search. Empty input disables submission. Results expose source links and descriptions; changing input/provider clears stale output. Provider failures allow retry. Local UI tests intercept server-function requests; live provider evidence is separate.
 
 ## Squishy playground
+- Slow press allows repeated kneading before the toy pops. Progress survives short pauses and turns, recovers at rest, and reaches 100% with sustained strokes. Classic keeps its original hold timing.
+- In Slow press and Classic, a direct drag rotates without squeezing. A tap or hold squeezes, holding before dragging keeps kneading, and a wheel turn while held changes the angle without releasing. Dedicated rotation remains available.
 - Visitors can squeeze, drag, burst and release a toy, switch toys, and mute sound. Both public pages include readable answers without JS.
 - Create an Advent, share the visitor URL, send a demo gift from a separate browser and unwrap it as owner. A visitor cannot read notes or open gifts. A filled door cannot be purchased twice.
 
@@ -478,3 +480,10 @@ At `/ai#web-search`, load one of three query presets or enter a query, select Ce
 - A member can send feedback and find their pending messages on the dashboard. Another member cannot see these messages or access the feedback admin route.
 - An administrator can filter pending and answered feedback, read a submission and reply once. The reply persists for the submitting member after a reload and remains private from other members.
 - Registration, login and account forms disable submission until the client is ready. Native forms use POST so credential fields cannot end up in the URL when the page loads slowly.
+
+## Squishy Studio
+- The hero Create link opens Studio in the selected language. Visitors can select the sailor, rotate it directly, then knead it without signing in or generating a paid result.
+- Guests open Create from the home page, play and rotate examples without spending credits, and sign in before buying. Unconfigured generation cannot sell packs.
+- A paid one-time Studio checkout credits exactly three creations once. Only a signed-in owner with credit can submit a valid photo. Successful jobs persist on the dashboard, failed jobs release the reserved credit.
+- Private artwork is owner-only. Publishing enables anonymous play by link or code without revealing the source photo. Revoking, removing or moderating a work disables its links. Only admins can inspect jobs or grant replacement credits.
+- Choosing a material while trying a handmade example applies it to that demo without submitting a generation. When a visitor follows a valid shared toy into Studio, only a paid checkout by a different account contributes to the admin referral count.

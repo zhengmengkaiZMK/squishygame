@@ -4,6 +4,10 @@ import handler from '@tanstack/react-start/server-entry';
 import { localeMiddleware } from '@/locale/middleware';
 
 export default {
+  async scheduled() {
+    const { runStudio } = await import('./squishy/studio-queue.server');
+    await runStudio();
+  },
   async fetch(request: Request) {
     const url = new URL(request.url);
     // Send the www subdomain to the apex domain, preserving path and query.

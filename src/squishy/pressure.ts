@@ -25,15 +25,15 @@ export class Pressure {
   private lastX = 0;
   private lastY = 0;
   private touching = false;
+  private strokeSpeed = 0;
   private rest = 0;
   pair = false;
   memory = 0;
-  private previousLoad = 0;
   keepLoad() {
     const load = this.load;
     this.reset();
     this.memory = 1;
-    this.previousLoad = this.load = load;
+    this.load = load;
   }
   clearSurface() {
     this.mask.fill(0);
@@ -115,9 +115,10 @@ export class Pressure {
       this.slideY,
     ])
       a.fill(0);
-    this.memory = this.previousLoad = 0;
+    this.memory = 0;
     this.touching = false;
     this.elapsed =
+      this.strokeSpeed =
       this.load =
       this.rest =
       this.speed =
@@ -134,8 +135,14 @@ export class Pressure {
     }
     const dx = x - this.lastX,
       dy = y - this.lastY;
+    const distance = Math.hypot(dx, dy);
     this.speed = touching
-      ? Math.min(1, (Math.hypot(dx, dy) / Math.max(0.001, dt)) * 0.29)
+      ? Math.min(1, (distance / Math.max(0.001, dt)) * 0.29)
+      : 0;
+    // Smooth pointer travel over 125 ms. A stroke can span several render
+    // frames between events, especially with a trackpad or a slow display.
+    this.strokeSpeed = touching
+      ? this.strokeSpeed * Math.exp(-8 * dt) + 8 * distance
       : 0;
     this.elapsed += dt;
     this.rest = touching ? 0 : this.rest + dt;
@@ -157,8 +164,7 @@ export class Pressure {
     const ix = cell(contact),
       iy = cell(y);
     const rr = (unit * unit) / (r * r);
-    let mass = 0,
-      work = 0;
+    let work = 0;
     for (let j = 0; j < size; j++) {
       const by = (j - iy) * (j - iy) * rr;
       for (let i = 0; i < size; i++) {
@@ -191,16 +197,19 @@ export class Pressure {
           -0.14,
           Math.min(0.14, this.slideY[k] * relax + w * dy * 0.48)
         );
-        if (this.mask[k]) {
-          mass += h;
-          work += delta;
-        }
+        if (this.mask[k]) work += delta;
       }
     }
     this.memory *= recovery;
-    this.load = clamp(
-      this.previousLoad * this.memory + mass / Math.max(1, this.count * 0.38)
-    );
+    // Keep the dents responsive. Count new compression and repeated kneading
+    // separately so a saturated patch still responds to another stroke.
+    const compression = work / Math.max(1, this.count);
+    const effort = touching
+      ? Math.max(clamp(this.strokeSpeed * 0.29), Math.exp(-2 * this.elapsed))
+      : 0;
+    // Limit progress per second even on small toys and with both thumbs.
+    const gain = Math.min(dt * 0.09, compression + dt * effort * 0.065);
+    this.load = clamp(this.load * recovery + gain);
     this.intensity = touching
       ? this.dent[Math.round(iy) * size + Math.round(ix)]
       : 0;

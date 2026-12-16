@@ -102,6 +102,9 @@ function paintFace(toy: Toy, closed: boolean) {
 }
 
 const vertexShader = `
+#ifdef CUSTOM_MAP
+ varying vec2 studioUV;
+#endif
 uniform float squeeze,grip;
 uniform mat3 basis;
 uniform vec2 finger, pull;
@@ -160,6 +163,9 @@ vec3 press(vec3 v){
  #endif
 }
 void main(){
+ #ifdef CUSTOM_MAP
+ studioUV=uv;
+ #endif
  rest=position;
  vec3 surface=position,n0=normal;
  #ifdef SLOW_PRESS
@@ -178,6 +184,10 @@ void main(){
  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const fragmentShader = `
+#ifdef CUSTOM_MAP
+ varying vec2 studioUV;
+ uniform sampler2D studioMap;
+#endif
 varying vec3 N,P,rest;
 varying vec2 stageXY;
 varying float shade;
@@ -199,6 +209,9 @@ void main(){
  float top=smoothstep(-.77,.85,P.y);
  float rim=pow(1.-max(0.,n.z),3.);
  vec3 base=tint;
+ #ifdef CUSTOM_MAP
+ base=texture2D(studioMap,studioUV).rgb;
+ #endif
  if(jewel>0.){
    float u=clamp(.54-rest.y*.61+sin(rest.x*3.3)*.12,0.,1.);
    vec3 aurora=mix(vec3(.43,.99,1.),vec3(.66,.53,1.),smoothstep(.12,.64,u));
@@ -270,6 +283,10 @@ void main(){
  col+=vec3(.14,.12,.14)*pow(max(0.,dot(n,normalize(vec3(.79,.48,-.26)))),3.);
  float spec=max(0.,dot(n,normalize(vec3(-.44,.65,.69))));
  col+=gloss*(.19*pow(spec,12.)+.27*pow(spec,86.)+.12*pow(max(0.,dot(n,normalize(vec3(.52,.42,.76)))),42.));
+ #ifdef JELLY
+ col=mix(col,base*.92+vec3(.06,.08,.1),.18);
+ col+=pow(1.-max(n.z,0.),2.)*vec3(.16,.32,.42)+pow(max(0.,dot(n,normalize(vec3(.22,.81,.55)))),55.)*.42;
+ #endif
  if(jewel!=0.){
    vec2 grid=rest.xy*27.;
    float seed=fract(sin(dot(floor(grid),vec2(127.1,311.7)))*43758.545);
@@ -310,7 +327,8 @@ const pi = Math.PI;
 const { sin, cos, pow, abs } = Math;
 export function makeToy(
   toy: Toy,
-  pad?: { texture: T.Texture; depth: number; span: number }
+  pad?: { texture: T.Texture; depth: number; span: number },
+  studio?: import('./studio-mesh').StudioMesh
 ) {
   const finish =
     [
@@ -371,12 +389,24 @@ export function makeToy(
     geo.setAttribute('cavity', new T.Float32BufferAttribute(occlusion, 1));
     geo.setIndex(indices);
     geo.computeVertexNormals();
+    attach(geo, color, faceY, faceWidth, gloss);
+  }
+  function attach(
+    geo: T.BufferGeometry,
+    color: number,
+    faceY: number,
+    faceWidth: number,
+    gloss: number,
+    map?: T.Texture
+  ) {
     if (pad) {
       geo.setAttribute('pressedPosition', geo.getAttribute('position').clone());
       geo.setAttribute('pressedNormal', geo.getAttribute('normal').clone());
     }
     const mat = new T.ShaderMaterial({
       defines: {
+        ...(map ? { CUSTOM_MAP: 1 } : {}),
+        ...(studio?.finish === 'Crystal jelly' ? { JELLY: 1 } : {}),
         ...(pad ? { SLOW_PRESS: 1 } : {}),
         ...(finish && (faceWidth || (finish === 7 && color === toy.tint))
           ? { SPECIAL: finish }
@@ -386,6 +416,7 @@ export function makeToy(
       fragmentShader,
       uniforms: {
         ...uniforms,
+        ...(map ? { studioMap: { value: map } } : {}),
         ...(pad
           ? {
               imprint: { value: pad.texture },
@@ -395,15 +426,17 @@ export function makeToy(
           : {}),
         face: { value: new T.Vector4(0, faceY, faceWidth, 0) },
         tint: { value: new T.Color(color).convertLinearToSRGB() },
-        gloss: { value: gloss },
+        gloss: { value: studio?.finish === 'Crystal jelly' ? 1.85 : gloss },
         variant: { value: variant },
         jewel: {
           value:
-            faceWidth && isRare(toy)
-              ? toy.jewel
-              : faceWidth && [6, 7, 10, 11].includes(finish)
-                ? -1
-                : 0,
+            studio?.finish === 'Glitter'
+              ? -1
+              : faceWidth && isRare(toy)
+                ? toy.jewel
+                : faceWidth && [6, 7, 10, 11].includes(finish)
+                  ? -1
+                  : 0,
         },
       },
     });
@@ -462,6 +495,181 @@ export function makeToy(
       main ? 150 : 40,
       main ? 70 : 19
     );
+  }
+  if (studio?.parts) {
+    for (const { geo, map } of studio.parts) {
+      const part = geo.clone();
+      part.setAttribute(
+        'cavity',
+        new T.BufferAttribute(
+          new Float32Array(part.attributes.position.count).fill(1),
+          1
+        )
+      );
+      attach(part, 0xffffff, 0, 0, 1, map);
+    }
+    return result();
+  }
+  if (studio?.sample && !['golden-bao', 'strawberry'].includes(studio.sample)) {
+    // Hand-sculpted practice toys, kept separate from generated samples.
+    const kind = studio.sample;
+    if (kind === 'sailor') {
+      const skin = 0xffc599,
+        hair = 0x743922,
+        jacket = 0x2763bf,
+        gold = 0xffbf21;
+      // The face, cap and clothes all follow the same pressure field.
+      ball(0, -0.62, 0, 0.48, 0.39, 0.39, jacket);
+      ball(0, 0.11, -0.14, 0.765, 0.66, 0.635, hair);
+      surface(
+        (a, t) => {
+          const v = pi * (t - 0.5),
+            r = cos(v) * (1 - 0.08 * sin(v));
+          return [
+            0.72 * r * sin(a),
+            0.082 + 0.59 * sin(v),
+            0.085 + 0.61 * r * cos(a),
+          ];
+        },
+        skin,
+        0.025,
+        1.37,
+        0.94,
+        100,
+        64
+      );
+      for (const side of [-1, 1]) {
+        ball(side * 0.71, 0.03, 0.035, 0.117, 0.145, 0.1, skin);
+        ball(side * 0.655, 0.24, 0.296, 0.112, 0.245, 0.096, hair, side * 0.21);
+        ball(side * 0.24, -0.93, 0.13, 0.193, 0.135, 0.215, 0x183a72);
+        ball(
+          side * 0.46,
+          -0.605,
+          0.025,
+          0.143,
+          0.237,
+          0.163,
+          jacket,
+          side * 0.49
+        );
+        ball(side * 0.526, -0.756, 0.086, 0.133, 0.129, 0.138, skin);
+        ball(
+          side * 0.18,
+          -0.514,
+          0.323,
+          0.206,
+          0.068,
+          0.068,
+          gold,
+          side * 0.42
+        );
+        ball(
+          side * 0.088,
+          -0.715,
+          0.378,
+          0.061,
+          0.147,
+          0.047,
+          gold,
+          side * 0.54
+        );
+        ball(side * 0.291, -0.675, 0.305, 0.036, 0.037, 0.029, gold);
+      }
+      ball(0, -0.602, 0.406, 0.099, 0.09, 0.062, 0xffab18);
+      for (let i = -2; i <= 2; i++) {
+        const x = i * 0.206;
+        ball(
+          x,
+          0.413 + 0.022 * Math.cos(3 * i),
+          0.538 - x * x * 0.56,
+          0.155,
+          0.208,
+          0.105,
+          i % 2 ? 0x884224 : hair,
+          -0.34 + i * 0.2
+        );
+      }
+      ball(0, 0.53, -0.038, 0.743, 0.497, 0.675, 0x00aec3);
+      surface(
+        (a, t) => {
+          const v = pi * (t - 0.5),
+            r = 0.677 + 0.134 * cos(v) + 0.007 * cos(42 * a);
+          return [r * sin(a), 0.55 + 0.145 * sin(v), r * cos(a) * 0.96 - 0.018];
+        },
+        0x11c7d6,
+        0,
+        0,
+        1.12,
+        190,
+        24
+      );
+      star(0, 0.57, 0.76, 0.16, 0xffca19);
+      return result();
+    }
+    if (kind === 'star') star(0, 0, 0, 1.09, 0xffbd51, true);
+    else {
+      const cat = kind === 'orange-cat',
+        chick = kind === 'chick';
+      const fur = cat ? 0xffce93 : chick ? 0xffdd55 : 0xf0faff;
+      surface(
+        (a, t) => {
+          const v = pi * (t - 0.5),
+            r = cos(v) * (1 - 0.14 * sin(v));
+          return [0.93 * r * sin(a), 0.79 * sin(v) - 0.06, 0.82 * r * cos(a)];
+        },
+        fur,
+        0.02,
+        1.52,
+        1.13,
+        112,
+        76
+      );
+      for (const sign of [-1, 1]) {
+        if (cat) {
+          ball(0.56 * sign, 0.55, 0, 0.26, 0.41, 0.24, 0xe58a46, -sign * 0.49);
+          ball(
+            0.56 * sign,
+            0.57,
+            0.12,
+            0.16,
+            0.27,
+            0.15,
+            0xffb5bb,
+            -sign * 0.49
+          );
+          ball(0.44 * sign, -0.63, 0.47, 0.21, 0.18, 0.2, fur);
+          ball(
+            0.48 * sign,
+            0.44,
+            0.474,
+            0.174,
+            0.175,
+            0.082,
+            0xeaa063,
+            sign * 0.32
+          );
+        } else {
+          ball(0.88 * sign, -0.25, 0, 0.18, 0.33, 0.22, fur, sign * 0.6);
+          ball(
+            0.38 * sign,
+            -0.72,
+            0.13,
+            0.22,
+            0.12,
+            0.29,
+            chick ? 0xff9943 : 0xb6defe
+          );
+        }
+      }
+      if (cat) ball(0.72, -0.42, -0.48, 0.19, 0.52, 0.17, 0xf39a4f, -0.72);
+      if (chick) {
+        ball(0, -0.025, 0.825, 0.15, 0.083, 0.108, 0xff9236);
+        ball(0, 0.74, 0, 0.082, 0.2, 0.077, 0xffac30, -0.45);
+        ball(-0.09, 0.74, 0, 0.079, 0.147, 0.076, 0xffbd38, 0.53);
+      }
+      if (kind === 'seal') ball(0, 0.07, 0.823, 0.07, 0.048, 0.041, 0x433b63);
+    }
+    return result();
   }
   switch (toy.id) {
     case 'noel': {
@@ -1195,7 +1403,11 @@ export function makeToy(
             1 - pleat * fold * 0.97 - 0.8 * pow(Math.max(s, 0), 40),
           ];
         },
-        toy.id === 'dumpling' ? 0xfff3db : color,
+        studio?.sample === 'golden-bao'
+          ? 0xffbd38
+          : toy.id === 'dumpling'
+            ? 0xfff3db
+            : color,
         -0.073,
         1.81,
         0.68,
@@ -1416,19 +1628,22 @@ export function makeToy(
       }
     }
   }
-  return {
-    group,
-    uniforms,
-    maps,
-    dispose() {
-      for (const m of maps) m.dispose();
-      for (const mesh of group.children as T.Mesh<
-        T.BufferGeometry,
-        T.ShaderMaterial
-      >[]) {
-        mesh.geometry.dispose();
-        mesh.material.dispose();
-      }
-    },
-  };
+  return result();
+  function result() {
+    return {
+      group,
+      uniforms,
+      maps,
+      dispose() {
+        for (const m of maps) m.dispose();
+        for (const mesh of group.children as T.Mesh<
+          T.BufferGeometry,
+          T.ShaderMaterial
+        >[]) {
+          mesh.geometry.dispose();
+          mesh.material.dispose();
+        }
+      },
+    };
+  }
 }

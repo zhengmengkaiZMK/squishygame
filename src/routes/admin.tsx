@@ -19,6 +19,7 @@ function Admin() {
       <div className="admin">
         <div className="admin-links">
           {[
+            ['/admin/studio', tr('Squishy Studio')],
             ['/admin/posts', tr('Blog posts')],
             ['/admin/users', tr('Users')],
             ['/admin/feedback', tr('User feedback')],

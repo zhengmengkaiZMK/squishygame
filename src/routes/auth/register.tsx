@@ -12,7 +12,10 @@ export const Route = createFileRoute('/auth/register')({
     s: Record<string, unknown>
   ): { next?: string; token?: string; error?: string } => ({
     next:
-      s.next === 'feedback' || s.next === 'shop' || s.next === 'draw'
+      s.next === 'studio' ||
+      s.next === 'feedback' ||
+      s.next === 'shop' ||
+      s.next === 'draw'
         ? s.next
         : undefined,
     token: typeof s.token === 'string' ? s.token : undefined,
@@ -29,6 +32,7 @@ function AuthPage() {
       token={token}
       shop={next === 'shop'}
       draw={next === 'draw'}
+      studio={next === 'studio'}
       feedback={next === 'feedback'}
       error={error}
     />

@@ -10,6 +10,7 @@ export function SignIn({
   local,
   shop = false,
   draw = false,
+  studio = false,
   feedback = false,
   token,
   error,
@@ -19,6 +20,7 @@ export function SignIn({
   local: boolean;
   shop?: boolean;
   draw?: boolean;
+  studio?: boolean;
   feedback?: boolean;
   token?: string;
   error?: string;
@@ -31,13 +33,15 @@ export function SignIn({
     error ? tr('This link is invalid or has expired. Please try again.') : ''
   );
   const destination = pageUrl(
-    feedback
-      ? '/dashboard#send-feedback'
-      : draw
-        ? '/#draw'
-        : shop
-          ? '/shop'
-          : '/dashboard'
+    studio
+      ? '/create#make'
+      : feedback
+        ? '/dashboard#send-feedback'
+        : draw
+          ? '/#draw'
+          : shop
+            ? '/shop'
+            : '/dashboard'
   );
   const register = mode === 'register',
     forgot = mode === 'forgot-password',
@@ -83,7 +87,9 @@ export function SignIn({
         email,
         password,
         callbackURL:
-          draw || feedback ? location.origin + destination : destination,
+          studio || draw || feedback
+            ? location.origin + destination
+            : destination,
       };
       if (register) {
         const result = await authClient.signUp.email({
@@ -199,7 +205,7 @@ export function SignIn({
               authClient.signIn.social({
                 provider: 'google',
                 callbackURL:
-                  draw || feedback
+                  studio || draw || feedback
                     ? location.origin + destination
                     : destination,
               })
@@ -218,13 +224,15 @@ export function SignIn({
             href={pageUrl(
               '/auth/' +
                 (login ? 'register' : 'login') +
-                (feedback
-                  ? '?next=feedback'
-                  : draw
-                    ? '?next=draw'
-                    : shop
-                      ? '?next=shop'
-                      : '')
+                (studio
+                  ? '?next=studio'
+                  : feedback
+                    ? '?next=feedback'
+                    : draw
+                      ? '?next=draw'
+                      : shop
+                        ? '?next=shop'
+                        : '')
             )}
           >
             {login ? tr('Create account') : tr('Log in')}

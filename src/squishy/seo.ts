@@ -37,7 +37,7 @@ function answers(special: boolean) {
     [
       tr('How do I play with a squishy online?'),
       tr(
-        'In Classic, drag to stretch a toy or hold for about 1.6 seconds to pop it. In Slow press, press with a finger or mouse to leave a dent. Knead different spots until the meter reaches 100% to pop the toy, or let go to watch it slowly rise.'
+        'Drag to rotate. In Classic, hold briefly then drag to stretch, or hold for about 1.6 seconds to pop. In Slow press, knead different spots until the meter reaches 100% or release to let the toy slowly recover.'
       ),
       '/blog/three-ways-to-squeeze',
       tr('Read the dumpling play guide'),
@@ -91,7 +91,7 @@ function answers(special: boolean) {
     [
       tr('How do I squish the dumpling?'),
       tr(
-        'Slow press is the default. Knead different spots until the pressure meter reaches 100%. In Classic, drag a pleat to stretch it or hold the center for about 1.6 seconds to pop the dumpling.'
+        'Drag to rotate the dumpling. In Slow press, the default, knead different spots until the meter reaches 100%. In Classic, hold a pleat before dragging to stretch it or hold the center for about 1.6 seconds to pop.'
       ),
       '/blog/three-ways-to-squeeze',
       tr('Read the dumpling play guide'),

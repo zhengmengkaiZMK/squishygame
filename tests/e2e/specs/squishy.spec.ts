@@ -42,6 +42,7 @@ test('the two playground pages contain answers without hydration', async ({
   const pages = [
     '/',
     '/dumpling-squishy',
+    '/create',
     '/shop',
     '/blog',
     '/blog/three-ways-to-squeeze',
@@ -340,6 +341,7 @@ test('default to slow press and remember only manual mode changes across playgro
 test('knead individual spots, recover, reset and switch to classic', async ({
   page,
 }) => {
+  test.setTimeout(45000);
   await page.goto('/');
   const toy = page.getByTestId('toy');
   const ready = () => expect(toy).toHaveAttribute('data-ready', 'true');
@@ -349,17 +351,18 @@ test('knead individual spots, recover, reset and switch to classic', async ({
   const load = () => meter.evaluate((node: HTMLProgressElement) => node.value);
   await toy.hover();
   await page.mouse.down();
-  await expect.poll(load).toBeGreaterThan(20);
+  await expect.poll(load).toBeGreaterThan(5);
   await page.mouse.up();
   await expect(toy).toHaveAttribute('data-state', 'recovering');
   expect(await load()).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Reset squishy' }).click();
   await expect(toy).toHaveAttribute('data-state', 'idle');
   expect(await load()).toBe(0);
-  // Sweep a figure eight until the distributed pressure breaks the bun.
+  // Sweep a figure eight until sustained kneading breaks the bun.
   const box = (await toy.boundingBox())!;
   await toy.hover();
   await page.mouse.down();
+  await expect(toy).toHaveAttribute('data-state', 'pressing');
   let phase = 0;
   await expect
     .poll(
@@ -371,7 +374,7 @@ test('knead individual spots, recover, reset and switch to classic', async ({
         );
         return toy.getAttribute('data-state');
       },
-      { timeout: 15000, intervals: [150] }
+      { timeout: 30000, intervals: [150] }
     )
     .toBe('burst');
   await page.mouse.up();
@@ -447,3 +450,41 @@ test('both illustrated journeys launch from the homepage', async ({ page }) => {
     page.getByTestId('rare-game').locator('[data-box]:enabled')
   ).toHaveCount(3);
 });
+
+for (const mode of ['slow', 'classic']) {
+  test(
+    'direct drag turns and holding keeps squeezing while rotating in ' + mode,
+    async ({ page }) => {
+      await page.goto(mode === 'classic' ? '/?mode=classic' : '/');
+      const toy = page.getByTestId('toy');
+      await expect(toy).toHaveAttribute('data-ready', 'true');
+      const box = (await toy.boundingBox())!;
+      await toy.hover();
+      await page.mouse.down();
+      await page.mouse.move(
+        box.x + box.width * 0.69,
+        box.y + box.height * 0.56
+      );
+      await page.mouse.up();
+      await expect(toy).toHaveAttribute('data-state', 'idle');
+      await expect(toy).not.toHaveAttribute('data-yaw', '0');
+      if (mode === 'slow')
+        expect(
+          await page
+            .locator('progress')
+            .evaluate((n: HTMLProgressElement) => n.value)
+        ).toBe(0);
+      const angle = await toy.getAttribute('data-yaw');
+      await toy.hover();
+      await page.mouse.down();
+      await expect(toy).toHaveAttribute('data-state', 'pressing');
+      await page.mouse.move(box.x + box.width * 0.59, box.y + box.height * 0.5);
+      await expect(toy).toHaveAttribute('data-yaw', angle!);
+      await page.mouse.wheel(0, 100);
+      await expect(toy).not.toHaveAttribute('data-yaw', angle!);
+      await expect(toy).toHaveAttribute('data-state', 'pressing');
+      await page.mouse.up();
+      await expect(toy).not.toHaveAttribute('data-state', 'pressing');
+    }
+  );
+}

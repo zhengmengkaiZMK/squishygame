@@ -14,7 +14,8 @@ export async function makeStory(
   code: string,
   host: string,
   filled: number[],
-  doors: number
+  doors: number,
+  artwork?: string
 ) {
   const [bao, star, pony] = await Promise.all([
     toy('royal'),
@@ -86,57 +87,73 @@ export async function makeStory(
   }
   label('Squishy', 218, 102, '#078ed5', 820, '400 Chewy');
   label('Squishy', 208, 102, '#ffec36', 820, '400 Chewy');
-  label(tr('{0}’s Advent', name), 350, 97, '#198edc');
-  label(tr('{0}’s Advent', name), 340, 97, 'white');
-  label(tr('Pick a door and surprise me!'), 418, 49, blue);
-  card(62, 679, 956, 1000, 72, '#4874d277');
-  card(62, 658, 956, 1000, 72, 'white');
-  sticker(star, 255, 617, 275, -0.19);
-  sticker(pony, 824, 607, 287, 0.17);
-  sticker(bao, 540, 606, 353, 0);
-  const colors = ['#cef2ff', '#e8ddff', '#ffedb4', '#ffe2ed'];
-  const columns = doors === 12 ? 4 : 6;
-  const width = (852 + 18) / columns - 18;
-  const height = (520 + 20) / (doors / columns) - 20;
-  for (let i = 0; i < doors; i++) {
-    const col = i % columns,
-      row = Math.floor(i / columns),
-      x = 114 + col * (width + 18),
-      y = 803 + row * (height + 20);
-    const taken = filled.includes(i + 1);
-    card(x, y + 7, width, height, 29, taken ? '#f896b4' : '#9bc5dd4f');
-    card(
-      x,
-      y,
-      width,
-      height,
-      29,
-      taken ? '#ffb9d7' : colors[(col + row) % colors.length]
-    );
-    ctx.font = '700 ' + Math.round(height * 0.44) + 'px Fredoka';
-    ctx.fillStyle = blue;
-    ctx.fillText(String(i + 1), x + width / 2, y + height * 0.65);
-    if (taken) {
-      ctx.font = '30px sans-serif';
-      ctx.fillStyle = '#b61760';
-      ctx.fillText('♥', x + width - 23, y + 35);
+  if (artwork) {
+    const img = new Image();
+    img.src = artwork;
+    await img.decode();
+    label(tr('Try my 3D squishy!'), 365, 76, 'white');
+    card(62, 467, 956, 1191, 72, 'white');
+    sticker(img, 540, 960, 852, 0);
+    card(92, 1430, 896, 175, 50, '#eee2ff');
+    label(tr('Code'), 1496, 36, blue);
+    label(formatCode(code), 1566, 58, '#582aa0', 836, '700 monospace');
+  } else {
+    label(tr('{0}’s Advent', name), 350, 97, '#198edc');
+    label(tr('{0}’s Advent', name), 340, 97, 'white');
+    label(tr('Pick a door and surprise me!'), 418, 49, blue);
+    card(62, 679, 956, 1000, 72, '#4874d277');
+    card(62, 658, 956, 1000, 72, 'white');
+    sticker(star, 255, 617, 275, -0.19);
+    sticker(pony, 824, 607, 287, 0.17);
+    sticker(bao, 540, 606, 353, 0);
+    const colors = ['#cef2ff', '#e8ddff', '#ffedb4', '#ffe2ed'];
+    const columns = doors === 12 ? 4 : 6;
+    const width = (852 + 18) / columns - 18;
+    const height = (520 + 20) / (doors / columns) - 20;
+    for (let i = 0; i < doors; i++) {
+      const col = i % columns,
+        row = Math.floor(i / columns),
+        x = 114 + col * (width + 18),
+        y = 803 + row * (height + 20);
+      const taken = filled.includes(i + 1);
+      card(x, y + 7, width, height, 29, taken ? '#f896b4' : '#9bc5dd4f');
+      card(
+        x,
+        y,
+        width,
+        height,
+        29,
+        taken ? '#ffb9d7' : colors[(col + row) % colors.length]
+      );
+      ctx.font = '700 ' + Math.round(height * 0.44) + 'px Fredoka';
+      ctx.fillStyle = blue;
+      ctx.fillText(String(i + 1), x + width / 2, y + height * 0.65);
+      if (taken) {
+        ctx.font = '30px sans-serif';
+        ctx.fillStyle = '#b61760';
+        ctx.fillText('♥', x + width - 23, y + 35);
+      }
     }
+    label(
+      tr('{0} of {1} doors filled', filled.length, doors),
+      1399,
+      42,
+      '#486489'
+    );
+    card(112, 1445, 856, 162, 45, '#f2eaff');
+    label(tr('MY CALENDAR CODE'), 1499, 32, '#7245b8');
+    label(formatCode(code), 1571, 69, '#582aa0', 795, '700 monospace');
   }
-  label(
-    tr('{0} of {1} doors filled', filled.length, doors),
-    1399,
-    42,
-    '#486489'
-  );
-  card(112, 1445, 856, 162, 45, '#f2eaff');
-  label(tr('MY CALENDAR CODE'), 1499, 32, '#7245b8');
-  label(formatCode(code), 1571, 69, '#582aa0', 795, '700 monospace');
   label(tr('Enter my code at'), 1738, 43, 'white');
-  label(host + pageUrl('/code'), 1812, 60, '#fffa9f');
+  label(host + pageUrl(artwork ? '/create' : '/code'), 1812, 60, '#fffa9f');
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(Error())), 'image/png')
   );
-  return new File([blob], 'squishy-advent-' + code + '.png', {
-    type: 'image/png',
-  });
+  return new File(
+    [blob],
+    (artwork ? 'squishy-studio-' : 'squishy-advent-') + code + '.png',
+    {
+      type: 'image/png',
+    }
+  );
 }
