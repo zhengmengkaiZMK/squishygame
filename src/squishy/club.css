@@ -857,6 +857,35 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.site-legal-links {
+  margin: 0;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.85;
+}
+.site-legal-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal {
+  max-width: 720px;
+}
+.legal h2 {
+  margin-top: 28px;
+  font-size: 18px;
+}
+.legal li {
+  margin: 6px 0;
+}
+.legal-updated {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+.legal-related {
+  margin-top: 24px;
+}
 .site-foot-badges {
   display: flex;
   align-items: center;

@@ -1,0 +1,560 @@
+import type { LegalDoc } from './legal';
+
+export const tosDocs = {
+  en: {
+    title: 'Terms of Service',
+    updated: 'Last updated: December 21, 2026',
+    sections: [
+      {
+        h: '1. Acceptance of terms',
+        p: [
+          'Welcome to Squishy (squishygame.org, the “Service”), operated by an independent developer (“we”, “us”). By creating an account, making a purchase or using the Service in any way, you agree to these Terms of Service (“Terms”) and to our Privacy Policy. If you do not agree, please do not use the Service.',
+          'We may update these Terms from time to time. Continuing to use the Service after an update takes effect means you accept the revised version.',
+        ],
+      },
+      {
+        h: '2. Service description',
+        p: [
+          'Squishy is an entertainment website where you can, free of charge or for a one-time payment:',
+        ],
+        li: [
+          'Play 3D squishy toys directly in your browser (soft-body physics, sound effects, slow-squeeze modes).',
+          'Draw rare toys from the mystery blind box. Free draws may be offered; extra draws are available as paid draw packs with published odds.',
+          'Unlock all premium toys with the All-Access Pass, a one-time purchase.',
+          'Create a personalized advent calendar, place digital gifts behind its doors and share it with friends. Gifts are purchased one by one through checkout.',
+          'Use Squishy Studio to turn a photo into a 3D squishy toy. Studio purchases grant 3 generations.',
+          'Browse the shop, which links to third-party sellers. Checkout, shipping, returns and customer service for physical toys are handled entirely by those sellers.',
+        ],
+      },
+      {
+        h: '3. Accounts and eligibility',
+        p: [
+          'You can browse and play most toys without an account. An account (email and password, or Google sign-in) is required for blind-box records, purchases, advent calendars and the Studio.',
+          'You must provide accurate information, keep your credentials confidential and are responsible for all activity under your account. The Service is not directed at children under 13; if the minimum age for digital consent in your country is higher (up to 16), you must meet it or have parental consent.',
+          'One account per person. Do not share accounts or resell access.',
+        ],
+      },
+      {
+        h: '4. Payments, credits and refunds',
+        p: [
+          'Prices are shown at checkout and charged in USD through Stripe, our payment processor. We never receive or store your full card number.',
+          'Studio credits: each purchase grants 3 generations. A credit is consumed when a generation completes; if a generation fails technically, the credit is automatically returned. Unused credits remain valid while your account is active.',
+          'Draw packs are consumed as used. The Pass is a one-time unlock valid for as long as we operate the Service. Advent gifts are one-time purchases; a gift becomes claimable by the recipient after payment and cannot be refunded once delivered or opened.',
+          'Because all products are digital and delivered immediately, purchases are generally non-refundable, except: duplicate or erroneous charges (full refund); Studio credits entirely unused within 7 days of purchase (full refund); and any statutory withdrawal rights that apply in your country (e.g. EU/UK 14-day right of withdrawal), which are unaffected by these Terms.',
+          'To request a refund or dispute a charge, email us first (see Contact) with your account email and transaction ID. We reply within 2 business days and process approved refunds to the original payment method within 5–10 business days. Please contact us before initiating a bank chargeback.',
+        ],
+      },
+      {
+        h: '5. Your content and acceptable use',
+        p: [
+          'You keep ownership of the photos you upload and of the toys generated from them. You grant us a limited, non-exclusive licence to process them solely to operate the Service (generation, storage, display in your shelf and, when you choose to share, public access through your share link or share code). Shared works can be viewed by anyone with the link or code.',
+          'You agree NOT to upload or generate: content that is illegal; content that infringes others’ rights; sexual, violent or hateful content; sexualized content involving minors; images of real people (including celebrities) used to mislead or without their consent; malware or scraping tools; or anything else we reasonably consider harmful.',
+          'You also agree not to: circumvent payments, usage limits or security measures; create multiple accounts to abuse free draws or credits; resell or commercially exploit the Service; or interfere with its operation.',
+          'We may remove content that breaks these rules and limit, suspend or close the responsible account.',
+        ],
+      },
+      {
+        h: '6. AI generation',
+        p: [
+          'Studio generations use third-party AI services (an image model and an image-to-3D model). Your photo is sent to those providers solely to generate your toy and is not used to train AI models.',
+          'AI results vary and are probabilistic. We do not guarantee that a generated toy will match a specific appearance, and minor cosmetic imperfections do not count as a technical failure. A credit is returned only when a generation fails to produce a result at all.',
+        ],
+      },
+      {
+        h: '7. Disclaimers and limitation of liability',
+        p: [
+          'The Service is provided “as is” and “as available” without warranties of any kind. We may change, pause or discontinue features at any time.',
+          'To the maximum extent permitted by law, we are not liable for indirect, incidental or consequential damages, and our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing in these Terms limits liability that cannot be limited by law.',
+        ],
+      },
+      {
+        h: '8. Violations, suspension and termination',
+        p: [
+          'If you break these Terms or the law, or abuse the Service, we may warn you, limit features, suspend or terminate your account. Purchases and unused credits on an account terminated for violations are not refunded, except where the law requires otherwise.',
+          'You may stop using the Service at any time and request account deletion by email (see Contact). If we ever discontinue the Service, we will give reasonable notice and, where feasible, refund unused paid credits proportionally.',
+        ],
+      },
+      {
+        h: '9. Changes to these terms',
+        p: [
+          'We may update these Terms. For material changes we will try to give at least 14 days’ notice on the site or by email before they take effect. The “last updated” date above always shows the current version.',
+        ],
+      },
+      {
+        h: '10. Governing law and disputes',
+        p: [
+          'These Terms are governed by the laws of the operator’s principal place of business, without prejudice to mandatory consumer-protection rules in your country of residence. If you have a dispute, please email us first and we will try to resolve it in good faith.',
+        ],
+      },
+      {
+        h: '11. Contact us',
+        p: [
+          'Questions about these Terms, billing or refunds: support@squishygame.org or 372509446@qq.com. We usually reply within one day.',
+        ],
+      },
+    ],
+  },
+  zh: {
+    title: '服务条款',
+    updated: '最后更新：2026 年 12 月 21 日',
+    sections: [
+      {
+        h: '1. 条款的接受',
+        p: [
+          '欢迎使用 Squishy（squishygame.org，以下简称“本服务”）。本服务由独立开发者运营（以下简称“我们”）。创建账号、完成购买或以任何方式使用本服务，即表示你同意本《服务条款》（“条款”）及我们的《隐私政策》。如不同意，请勿使用本服务。',
+          '我们可能不时更新本条款。更新生效后你继续使用本服务，即视为接受修订后的版本。',
+        ],
+      },
+      {
+        h: '2. 服务说明',
+        p: ['Squishy 是一个娱乐网站，你可以免费或通过一次性付费使用以下功能：'],
+        li: [
+          '在浏览器中直接游玩 3D 捏捏乐玩具（软体物理、音效、慢捏等玩法）。',
+          '从神秘盲盒中抽取稀有玩具。我们可能提供免费抽取次数；额外次数可通过付费抽次包获得，抽取概率公开可查。',
+          '通过“全站通行证”（一次性买断）解锁全部付费玩具。',
+          '创建个性化的圣诞 advent 日历，把数字礼物放进日历格子并分享给朋友。礼物逐个通过结账购买。',
+          '使用捏捏工坊（Squishy Studio）：上传一张照片，由 AI 生成专属 3D 捏捏乐。工坊按次收费，每次购买包含 3 次生成。',
+          '浏览商店：商店仅展示第三方卖家的商品链接。实物玩具的付款、发货、退换与售后均由对应卖家负责。',
+        ],
+      },
+      {
+        h: '3. 账号注册与资格',
+        p: [
+          '无需账号即可试玩大部分玩具。使用盲盒记录、购买、圣诞日历和工坊功能需要注册账号（邮箱+密码，或 Google 登录）。',
+          '你需要提供真实信息，妥善保管登录凭据，并对账号下的全部操作负责。本服务不面向 13 岁以下儿童；若你所在国家/地区的数字同意年龄更高（最高 16 岁），你必须达到该年龄或取得监护人同意。',
+          '每人限一个账号。不得共享账号或转售访问权限。',
+        ],
+      },
+      {
+        h: '4. 收费、次数与退款规则',
+        p: [
+          '价格以结账页展示为准，以美元计价，由我们的支付服务商 Stripe 处理扣款。我们不会收到或存储你的完整银行卡号。',
+          '工坊生成次数：每次购买包含 3 次生成。生成成功即消耗一次；如生成因技术原因失败，次数会自动退回。未使用的次数在账号存续期间一直有效。',
+          '抽次包按使用消耗。通行证为一次性买断，在本服务运营期间持续有效。圣诞日历礼物为一次性购买；付款后礼物即可被收件人领取，一经送达或打开不支持退款。',
+          '所有商品均为即时交付的数字内容，因此购买原则上不予退款，但以下情形除外：重复扣款或计费错误（全额退款）；工坊次数购买后 7 天内完全未使用（全额退款）；以及你所在国家法律赋予的法定撤销权（如欧盟/英国 14 天冷静期），该等权利不因本条款受影响。',
+          '申请退款或对扣款有异议时，请先通过电子邮件联系我们（见“联系我们”），并提供账号邮箱与交易 ID。我们会在 2 个工作日内回复，批准的退款将在 5–10 个工作日内原路退回。发起银行拒付前请先联系我们。',
+        ],
+      },
+      {
+        h: '5. 用户内容与行为规范',
+        p: [
+          '你上传的照片及由其生成的玩具归你所有。你授予我们一项有限的、非独占的许可，仅用于运营本服务（生成、存储、在你的作品架中展示，以及在你选择分享时通过分享链接或分享码提供公开访问）。被分享的作品可通过链接或分享码被任何人查看。',
+          '你同意不上传、不生成以下内容：违法内容；侵犯他人权利的内容；色情、暴力或仇恨内容；涉及未成年人的性化内容；用于误导或未经本人同意的真实人物（包括公众人物）图像；恶意软件或爬虫工具；以及其他我们合理认为有害的内容。',
+          '你还同意：不规避支付、次数限制或安全措施；不注册多个账号滥用免费次数或赠送次数；不转售或将本服务用于商业牟利；不干扰本服务的正常运行。',
+          '对于违反上述规则的内容，我们可予以删除，并可对相关账号采取限制、暂停或封禁等措施。',
+        ],
+      },
+      {
+        h: '6. AI 生成说明',
+        p: [
+          '工坊生成使用第三方 AI 服务（图像模型与图转 3D 模型）。你的照片仅用于生成你的玩具，不会被用于训练 AI 模型。',
+          'AI 生成结果具有随机性。我们不保证生成的玩具与特定外观一致，轻微的外观瑕疵不属于技术故障；仅当生成完全未能产出结果时才会退回次数。',
+        ],
+      },
+      {
+        h: '7. 免责声明与责任上限',
+        p: [
+          '本服务按“现状”和“可用”状态提供，不作任何形式的保证。我们可能随时变更、暂停或终止部分功能。',
+          '在法律允许的最大范围内，我们对间接、附带或后果性损失不承担责任；我们对你的累计赔偿责任以你在索赔发生前 12 个月内实际支付的金额为上限。本条款不排除法律不能排除的责任。',
+        ],
+      },
+      {
+        h: '8. 违约处理与账号终止',
+        p: [
+          '如你违反本条款或法律、或滥用本服务，我们可对你予以警告、限制功能、暂停或终止账号。因违规被终止的账号，其购买内容与未使用次数不予退还，法律另有要求的除外。',
+          '你可以随时停止使用本服务，并通过电子邮件申请删除账号（见“联系我们”）。如我们未来终止运营本服务，将提前合理通知，并尽可能按比例退还未使用的付费次数。',
+        ],
+      },
+      {
+        h: '9. 条款的变更',
+        p: [
+          '我们可能更新本条款。对于重大变更，我们会尽量在生效前至少 14 天通过网站公告或邮件通知。页面顶部的“最后更新”日期始终显示当前版本。',
+        ],
+      },
+      {
+        h: '10. 适用法律与争议解决',
+        p: [
+          '本条款受运营者主要经营地法律管辖，且不影响你居住国强制性消费者保护规则的适用。如发生争议，请先通过电子邮件联系我们，我们将本着诚意协商解决。',
+        ],
+      },
+      {
+        h: '11. 联系我们',
+        p: [
+          '有关本条款、账单或退款的问题，请联系：support@squishygame.org 或 372509446@qq.com。我们通常会在一天内回复。',
+        ],
+      },
+    ],
+  },
+  ja: {
+    title: '利用規約',
+    updated: '最終更新日：2026 年 12 月 21 日',
+    sections: [
+      {
+        h: '1. 規約への同意',
+        p: [
+          'Squishy（squishygame.org、以下「本サービス」）へようこそ。本サービスは個人開発者（以下「当社」）が運営します。アカウントの作成、購入、または本サービスの利用により、本利用規約（「本規約」）およびプライバシーポリシーに同意したものとみなされます。同意できない場合は、本サービスをご利用いただけません。',
+          '当社は本規約を随時更新することがあります。更新後も本サービスを利用し続けた場合、改訂版に同意したものとみなされます。',
+        ],
+      },
+      {
+        h: '2. サービスの内容',
+        p: [
+          'Squishy は、無料または都度課金で以下を提供するエンターテインメントサイトです。',
+        ],
+        li: [
+          'ブラウザ上で直接遊べる 3D スクイーズトイ（柔体物理演算、効果音、スローモードなど）。',
+          'ミステリーブラインドボックスからのレアトイ抽選。無料抽選回数が提供されることがあり、追加回数は公開された確率付きの有料抽選パックで購入できます。',
+          '買い切りのオールアクセスパスで、プレミアムトイをすべて解放。',
+          'アドベントカレンダーの作成。デジタルギフトをカレンダーの扉に設定し、友人と共有できます。ギフトは決済ページから都度購入されます。',
+          'スクイーズスタジオ：写真をアップロードすると AI が 3D スクイーズトイを生成。購入 1 回につき生成 3 回分。',
+          'ショップは第三者販売者へのリンク集です。実物玩具の決済・配送・返品・カスタマーサポートはすべて販売者が担当します。',
+        ],
+      },
+      {
+        h: '3. アカウントと利用資格',
+        p: [
+          'ほとんどのトイはアカウントなしで試遊できます。ブラインドボックスの記録、購入、アドベントカレンダー、スタジオの利用にはアカウント（メールアドレスとパスワード、または Google ログイン）が必要です。',
+          '正確な情報を登録し、認証情報を厳重に管理し、アカウント下のすべての操作に責任を負います。本サービスは 13 歳未満の児童を対象としていません。お住まいの国のデジタル同意年齢がそれより高い場合（最大 16 歳）、その年齢に達しているか保護者の同意が必要です。',
+          'アカウントは 1 人 1 つに限ります。アカウントの共有やアクセス権の転売は禁止です。',
+        ],
+      },
+      {
+        h: '4. 課金、回数および返金',
+        p: [
+          '価格は決済画面に表示され、米ドルで決済されます。決済は Stripe が処理し、当社がカード番号の全体を取得・保存することはありません。',
+          'スタジオ生成回数：購入 1 回につき 3 回。生成が完了すると 1 回消費されます。技術的な故障で生成が失敗した場合、回数は自動的に返還されます。未使用の回数はアカウントが有効な間、失効しません。',
+          '抽選パックは使用分だけ消費されます。パスは当社が本サービスを運営する限り有効な買い切りです。アドベントギフトは都度購入であり、支払後に受取人が受け取れる状態になった時点で、配送または開封後の返金はできません。',
+          'すべての商品は即時提供のデジタルコンテンツのため、原則として返金対象外です。ただし、重複請求・誤請求（全額返金）、スタジオ回数購入後 7 日以内の未使用（全額返金）、およびお住まいの国の法定解約権（例：EU/UK の 14 日間クーリングオフ）は、本規約によっても影響を受けません。',
+          '返金や請求への異議は、まずメールでご連絡ください（「お問い合わせ」参照）。アカウントのメールアドレスと取引 ID をお知らせください。2 営業日以内に返信し、承認された返金は 5〜10 営業日で元の決済手段に返金します。銀行へのチャージバック前に必ずご連絡ください。',
+        ],
+      },
+      {
+        h: '5. ユーザーコンテンツと禁止事項',
+        p: [
+          'アップロードした写真とそこから生成したトイの所有権はあなたにあります。当社は、本サービスの運営に必要な範囲（生成・保存・ギャラリー表示、および共有選択時の共有リンク・共有コード経由の公開アクセス）に限り、これらを処理する非独占的ライセンスを取得します。共有された作品は、リンクまたはコードを知る誰でも閲覧できます。',
+          '違法なコンテンツ、他人の権利を侵害するコンテンツ、性的・暴力的・差別的なコンテンツ、未成年者の性的描写、実在の人物（セレブリティを含む）の同意なき利用や誤導目的の画像、マルウェアやスクレイピングツールなど、有害と合理的に判断されるコンテンツのアップロード・生成を禁止します。',
+          'また、決済・利用制限・セキュリティの回避、無料回数や付与回数を狙った複数アカウントの作成、本サービスの転売・商用利用、運営への妨害も禁止します。',
+          '規約違反のコンテンツは削除し、該当アカウントに対して制限・停止・閉鎖の措置を取ることがあります。',
+        ],
+      },
+      {
+        h: '6. AI 生成について',
+        p: [
+          'スタジオの生成には第三者 AI サービス（画像モデルと画像から 3D への変換モデル）を使用します。写真はトイの生成のためだけに提供先へ送られ、AI モデルの学習には使用されません。',
+          'AI の結果は確率的で変動します。特定の見た目を保証するものではなく、軽微な外観の不備は技術的故障に該当しません。回数が返還されるのは、生成がまったく結果を生み出せなかった場合のみです。',
+        ],
+      },
+      {
+        h: '7. 免責事項および責任制限',
+        p: [
+          '本サービスは「現状有姿」で提供され、いかなる保証も行いません。当社は機能をいつでも変更・停止・終了できます。',
+          '法律で許容される最大限の範囲で、当社は間接損害・付随損害・結果的損害について責任を負わず、あなたに対する総責任は、請求前 12 か月間にあなたが当社に支払った金額を上限とします。法律により責任制限が認められない部分は制限されません。',
+        ],
+      },
+      {
+        h: '8. 違反時の対応とアカウント終了',
+        p: [
+          '本規約や法律に違反し、または本サービスを濫用した場合、当社は警告、機能制限、アカウントの停止・終了を行うことがあります。違反を理由に終了されたアカウントの購入内容や未使用回数は、法律で義務付けられている場合を除き返金されません。',
+          'いつでも本サービスの利用を止め、メールでアカウント削除を申請できます（「お問い合わせ」参照）。当社が本サービスを終了する場合は、合理的な予告期間を設け、可能な範囲で未使用の有料回数を按分返金します。',
+        ],
+      },
+      {
+        h: '9. 規約の変更',
+        p: [
+          '当社は本規約を更新することがあります。重要な変更については、可能な限り効果前に 14 日以上サイト上またはメールで通知します。上部の「最終更新日」が常に最新のバージョンを示します。',
+        ],
+      },
+      {
+        h: '10. 準拠法と紛争解決',
+        p: [
+          '本規約は、運営者の主たる事業地の法律に準拠します。お住まいの国の強制的な消費者保護規定は影響を受けません。紛争が生じた場合は、まずメールでご連絡いただき、誠意をもって協議します。',
+        ],
+      },
+      {
+        h: '11. お問い合わせ',
+        p: [
+          '本規約、請求、返金に関するご質問：support@squishygame.org または 372509446@qq.com。通常 1 日以内に返信します。',
+        ],
+      },
+    ],
+  },
+  es: {
+    title: 'Términos del Servicio',
+    updated: 'Última actualización: 21 de diciembre de 2026',
+    sections: [
+      {
+        h: '1. Aceptación de los términos',
+        p: [
+          'Bienvenido a Squishy (squishygame.org, el “Servicio”), operado por un desarrollador independiente (“nosotros”). Al crear una cuenta, realizar una compra o usar el Servicio de cualquier forma, aceptas estos Términos del Servicio (“Términos”) y nuestra Política de Privacidad. Si no estás de acuerdo, no uses el Servicio.',
+          'Podemos actualizar estos Términos periódicamente. Seguir usando el Servicio después de una actualización implica aceptar la versión revisada.',
+        ],
+      },
+      {
+        h: '2. Descripción del servicio',
+        p: [
+          'Squishy es un sitio de entretenimiento donde puedes, de forma gratuita o mediante pagos únicos:',
+        ],
+        li: [
+          'Jugar con juguetes squishy 3D directamente en el navegador (física blanda, efectos de sonido, modo de apriete lento).',
+          'Sortear juguetes raros en la caja ciega misteriosa. Puede haber sorteos gratuitos; los sorteos extra se compran en paquetes con probabilidades publicadas.',
+          'Desbloquear todos los juguetes premium con el Pase de Acceso Total, una compra única.',
+          'Crear un calendario de adviento personalizado, colocar regalos digitales tras sus puertas y compartirlo con amigos. Los regalos se compran uno a uno en el checkout.',
+          'Usar el Squishy Studio: sube una foto y la IA genera un squishy 3D. Cada compra incluye 3 generaciones.',
+          'Explorar la tienda, que enlaza a vendedores externos. El pago, envío, devoluciones y atención al cliente de los juguetes físicos los gestiona íntegramente cada vendedor.',
+        ],
+      },
+      {
+        h: '3. Cuentas y elegibilidad',
+        p: [
+          'Puedes probar la mayoría de los juguetes sin cuenta. Se necesita una cuenta (correo y contraseña, o inicio de sesión con Google) para el registro del sorteo, las compras, los calendarios y el Studio.',
+          'Debes facilitar información veraz, proteger tus credenciales y responder de toda actividad en tu cuenta. El Servicio no está dirigido a menores de 13 años; si la edad mínima de consentimiento digital de tu país es mayor (hasta 16), debes cumplirla o contar con consentimiento parental.',
+          'Una cuenta por persona. No compartas cuentas ni revendas el acceso.',
+        ],
+      },
+      {
+        h: '4. Pagos, créditos y reembolsos',
+        p: [
+          'Los precios se muestran en el checkout y se cobran en USD a través de Stripe, nuestro procesador de pagos. Nunca recibimos ni almacenamos tu número completo de tarjeta.',
+          'Créditos del Studio: cada compra incluye 3 generaciones. Se consume un crédito al completarse una generación; si una generación falla por motivos técnicos, el crédito se devuelve automáticamente. Los créditos no usados no caducan mientras la cuenta esté activa.',
+          'Los paquetes de sorteos se consumen al usarse. El Pase es un desbloqueo único válido mientras operemos el Servicio. Los regalos de adviento son compras únicas; tras el pago el destinatario puede reclamarlos y no admiten reembolso una vez entregados o abiertos.',
+          'Al tratarse de productos digitales de entrega inmediata, las compras en general no son reembolsables, salvo: cargos duplicados o erróneos (reembolso total); créditos del Studio sin usar dentro de los 7 días tras la compra (reembolso total); y los derechos de desistimiento legales de tu país (p. ej., 14 días en la UE/Reino Unido), que no quedan afectados por estos Términos.',
+          'Para solicitar un reembolso o disputar un cargo, escríbenos primero (ver Contacto) con tu correo de cuenta e ID de transacción. Respondemos en 2 días laborables y tramitamos los reembolsos aprobados al medio de pago original en 5–10 días laborables. Contáctanos antes de iniciar una disputa bancaria.',
+        ],
+      },
+      {
+        h: '5. Tu contenido y uso aceptable',
+        p: [
+          'Las fotos que subes y los juguetes generados a partir de ellas te pertenecen. Nos concedes una licencia limitada y no exclusiva para procesarlos únicamente para operar el Servicio (generación, almacenamiento, visualización en tu estantería y, si decides compartirlo, acceso público mediante tu enlace o código de compartir). Las obras compartidas pueden ser vistas por cualquiera con el enlace o código.',
+          'Aceptas NO subir ni generar: contenido ilegal; contenido que vulnere derechos ajenos; contenido sexual, violento o de odio; contenido sexualizado de menores; imágenes de personas reales (incluidas celebridades) engañosas o sin su consentimiento; malware ni herramientas de scraping; ni cualquier otro contenido que consideremos razonablemente dañino.',
+          'También aceptas no eludir pagos, límites de uso o medidas de seguridad; no crear varias cuentas para abusar de sorteos o créditos gratuitos; no revender ni explotar comercialmente el Servicio; ni interferir en su funcionamiento.',
+          'Podemos eliminar el contenido que incumpla estas normas y limitar, suspender o cerrar la cuenta responsable.',
+        ],
+      },
+      {
+        h: '6. Generación con IA',
+        p: [
+          'Las generaciones del Studio usan servicios de IA de terceros (un modelo de imagen y un modelo de imagen a 3D). Tu foto se envía a esos proveedores únicamente para generar tu juguete y no se usa para entrenar modelos de IA.',
+          'Los resultados de la IA son probabilísticos. No garantizamos una apariencia concreta, y las imperfecciones estéticas leves no constituyen un fallo técnico. El crédito solo se devuelve cuando una generación no produce ningún resultado.',
+        ],
+      },
+      {
+        h: '7. Exclusión de garantías y límite de responsabilidad',
+        p: [
+          'El Servicio se ofrece “tal cual” y “según disponibilidad”, sin garantías de ningún tipo. Podemos cambiar, pausar o descontinuar funciones en cualquier momento.',
+          'En la máxima medida permitida por la ley, no respondemos de daños indirectos, incidentales o consecutivos, y nuestra responsabilidad total se limita al importe que nos hayas pagado en los 12 meses previos a la reclamación. Nada en estos Términos limita la responsabilidad que la ley no permita limitar.',
+        ],
+      },
+      {
+        h: '8. Incumplimientos, suspensión y terminación',
+        p: [
+          'Si incumples estos Términos o la ley, o abusas del Servicio, podemos avisarte, limitar funciones, suspender o cancelar tu cuenta. Las compras y créditos no usados de una cuenta cancelada por incumplimiento no se reembolsan, salvo obligación legal en contrario.',
+          'Puedes dejar de usar el Servicio en cualquier momento y solicitar la eliminación de tu cuenta por correo (ver Contacto). Si algún día descontinuamos el Servicio, avisaremos con antelación razonable y, cuando sea viable, reembolsaremos proporcionalmente los créditos pagados no usados.',
+        ],
+      },
+      {
+        h: '9. Cambios en los términos',
+        p: [
+          'Podemos actualizar estos Términos. En cambios sustanciales intentaremos avisar con al menos 14 días de antelación en el sitio o por correo. La fecha de “última actualización” indica siempre la versión vigente.',
+        ],
+      },
+      {
+        h: '10. Ley aplicable y disputas',
+        p: [
+          'Estos Términos se rigen por las leyes del domicilio principal del operador, sin perjuicio de las normas imperativas de protección al consumidor de tu país de residencia. Si tienes una disputa, escríbenos primero e intentaremos resolverla de buena fe.',
+        ],
+      },
+      {
+        h: '11. Contacto',
+        p: [
+          'Preguntas sobre estos Términos, facturación o reembolsos: support@squishygame.org o 372509446@qq.com. Solemos responder en un día.',
+        ],
+      },
+    ],
+  },
+  fr: {
+    title: 'Conditions d’Utilisation',
+    updated: 'Dernière mise à jour : 21 décembre 2026',
+    sections: [
+      {
+        h: '1. Acceptation des conditions',
+        p: [
+          'Bienvenue sur Squishy (squishygame.org, le « Service »), exploité par un développeur indépendant (« nous »). En créant un compte, en effectuant un achat ou en utilisant le Service de quelque manière que ce soit, vous acceptez les présentes Conditions d’Utilisation (« Conditions ») ainsi que notre Politique de Confidentialité. Si vous n’êtes pas d’accord, veuillez ne pas utiliser le Service.',
+          'Nous pouvons mettre à jour ces Conditions. Continuer à utiliser le Service après une mise à jour vaut acceptation de la version révisée.',
+        ],
+      },
+      {
+        h: '2. Description du service',
+        p: [
+          'Squishy est un site de divertissement où vous pouvez, gratuitement ou via des paiements uniques :',
+        ],
+        li: [
+          'Jouer avec des jouets squishy 3D directement dans le navigateur (physique molle, effets sonores, mode de compression lente).',
+          'Tirer des jouets rares de la boîte mystère. Des tirages gratuits peuvent être proposés ; les tirages supplémentaires s’achètent en packs aux probabilités publiées.',
+          'Débloquer tous les jouets premium avec le Pass Accès Total, un achat unique.',
+          'Créer un calendrier de l’Avent personnalisé, placer des cadeaux numériques derrière ses portes et le partager avec vos amis. Les cadeaux s’achètent un par un au moment du paiement.',
+          'Utiliser le Squishy Studio : envoyez une photo et l’IA génère un squishy 3D. Chaque achat comprend 3 générations.',
+          'Parcourir la boutique, qui renvoie vers des vendeurs tiers. Le paiement, l’expédition, les retours et le service client des jouets physiques sont entièrement gérés par ces vendeurs.',
+        ],
+      },
+      {
+        h: '3. Comptes et éligibilité',
+        p: [
+          'La plupart des jouets sont accessibles sans compte. Un compte (e-mail et mot de passe, ou connexion Google) est requis pour l’historique des tirages, les achats, les calendriers et le Studio.',
+          'Vous devez fournir des informations exactes, garder vos identifiants secrets et répondre de toute activité sur votre compte. Le Service ne s’adresse pas aux enfants de moins de 13 ans ; si l’âge minimal de consentement numérique de votre pays est plus élevé (jusqu’à 16 ans), vous devez l’avoir atteint ou disposer d’un consentement parental.',
+          'Un compte par personne. Ne partagez pas de comptes et ne revendez pas l’accès.',
+        ],
+      },
+      {
+        h: '4. Paiements, crédits et remboursements',
+        p: [
+          'Les prix sont indiqués au moment du paiement et facturés en USD via Stripe, notre prestataire de paiement. Nous ne recevons ni ne stockons jamais votre numéro de carte complet.',
+          'Crédits du Studio : chaque achat comprend 3 générations. Un crédit est consommé lorsqu’une génération aboutit ; en cas d’échec technique, le crédit est automatiquement restitué. Les crédits non utilisés restent valables tant que votre compte est actif.',
+          'Les packs de tirages sont consommés à l’usage. Le Pass est un déblocage unique valable tant que nous exploitons le Service. Les cadeaux de l’Avent sont des achats uniques ; après paiement, le destinataire peut les réclamer et ils ne sont pas remboursables une fois livrés ou ouverts.',
+          'S’agissant de produits numériques à livraison immédiate, les achats ne sont en principe pas remboursables, sauf : double facturation ou erreur (remboursement intégral) ; crédits du Studio totalement inutilisés dans les 7 jours suivant l’achat (remboursement intégral) ; et tout droit de rétractation statutaire applicable dans votre pays (p. ex. 14 jours UE/Royaume-Uni), que ces Conditions ne sauraient affecter.',
+          'Pour demander un remboursement ou contester un débit, écrivez-nous d’abord (voir Contact) avec votre e-mail de compte et l’ID de transaction. Nous répondons sous 2 jours ouvrés et traitons les remboursements approuvés vers le moyen de paiement d’origine sous 5 à 10 jours ouvrés. Contactez-nous avant d’engager un chargeback bancaire.',
+        ],
+      },
+      {
+        h: '5. Vos contenus et usage acceptable',
+        p: [
+          'Les photos que vous envoyez et les jouets générés à partir de celles-ci vous appartiennent. Vous nous accordez une licence limitée et non exclusive pour les traiter uniquement afin d’exploiter le Service (génération, stockage, affichage dans votre étagère et, si vous choisissez de partager, accès public via votre lien ou code de partage). Les œuvres partagées peuvent être consultées par toute personne disposant du lien ou du code.',
+          'Vous acceptez de NE PAS téléverser ni générer : des contenus illégaux ; portant atteinte aux droits d’autrui ; à caractère sexuel, violent ou haineux ; des contenus sexualisés impliquant des mineurs ; des images de personnes réelles (célébrités comprises) trompeuses ou sans consentement ; des logiciels malveillants ou outils d’extraction ; ou tout autre contenu raisonnablement jugé nuisible.',
+          'Vous acceptez également de ne pas contourner les paiements, limites d’usage ou mesures de sécurité ; de créer plusieurs comptes pour abuser des tirages ou crédits gratuits ; de revendre ou d’exploiter commercialement le Service ; ni d’en perturber le fonctionnement.',
+          'Nous pouvons supprimer les contenus qui enfreignent ces règles et limiter, suspendre ou fermer le compte concerné.',
+        ],
+      },
+      {
+        h: '6. Génération par IA',
+        p: [
+          'Les générations du Studio font appel à des services d’IA tiers (un modèle d’image et un modèle image-vers-3D). Votre photo n’est envoyée à ces fournisseurs que pour générer votre jouet et n’est pas utilisée pour entraîner des modèles d’IA.',
+          'Les résultats de l’IA sont probabilistes. Nous ne garantissons pas une apparence précise, et les imperfections esthétiques mineures ne constituent pas un dysfonctionnement technique. Un crédit n’est restitué que lorsqu’une génération ne produit aucun résultat.',
+        ],
+      },
+      {
+        h: '7. Exclusion de garanties et limitation de responsabilité',
+        p: [
+          'Le Service est fourni « en l’état » et « selon disponibilité », sans garantie d’aucune sorte. Nous pouvons modifier, suspendre ou arrêter des fonctionnalités à tout moment.',
+          'Dans toute la mesure permise par la loi, nous ne répondons pas des dommages indirects, accessoires ou consécutifs, et notre responsabilité totale est limitée aux montants que vous nous avez versés au cours des 12 mois précédant la réclamation. Rien dans ces Conditions ne limite les responsabilités que la loi interdit de limiter.',
+        ],
+      },
+      {
+        h: '8. Infractions, suspension et résiliation',
+        p: [
+          'En cas de violation des présentes Conditions ou de la loi, ou d’abus du Service, nous pouvons vous avertir, restreindre des fonctionnalités, suspendre ou résilier votre compte. Les achats et crédits non utilisés d’un compte résilié pour infraction ne sont pas remboursés, sauf obligation légale contraire.',
+          'Vous pouvez cesser d’utiliser le Service à tout moment et demander la suppression de votre compte par e-mail (voir Contact). Si nous devions un jour arrêter le Service, nous vous en informerions dans un délai raisonnable et, dans la mesure du possible, rembourserions au prorata les crédits payés non utilisés.',
+        ],
+      },
+      {
+        h: '9. Modification des conditions',
+        p: [
+          'Nous pouvons mettre à jour ces Conditions. Pour les changements substantiels, nous nous efforcerons de prévenir au moins 14 jours avant leur entrée en vigueur, sur le site ou par e-mail. La date de « dernière mise à jour » indique toujours la version en vigueur.',
+        ],
+      },
+      {
+        h: '10. Droit applicable et litiges',
+        p: [
+          'Les présentes Conditions sont régies par le droit du principal lieu d’activité de l’opérateur, sans préjudice des règles impératives de protection des consommateurs de votre pays de résidence. En cas de litige, écrivez-nous d’abord ; nous tenterons de le résoudre de bonne foi.',
+        ],
+      },
+      {
+        h: '11. Nous contacter',
+        p: [
+          'Questions sur ces Conditions, la facturation ou les remboursements : support@squishygame.org ou 372509446@qq.com. Nous répondons généralement sous un jour.',
+        ],
+      },
+    ],
+  },
+  pt: {
+    title: 'Termos de Serviço',
+    updated: 'Última atualização: 21 de dezembro de 2026',
+    sections: [
+      {
+        h: '1. Aceitação dos termos',
+        p: [
+          'Bem-vindo ao Squishy (squishygame.org, o “Serviço”), operado por um desenvolvedor independente (“nós”). Ao criar uma conta, fazer uma compra ou usar o Serviço de qualquer forma, você concorda com estes Termos de Serviço (“Termos”) e com a nossa Política de Privacidade. Se não concordar, não utilize o Serviço.',
+          'Podemos atualizar estes Termos periodicamente. Continuar a usar o Serviço após uma atualização significa aceitar a versão revisada.',
+        ],
+      },
+      {
+        h: '2. Descrição do serviço',
+        p: [
+          'O Squishy é um site de entretenimento onde você pode, gratuitamente ou mediante pagamentos únicos:',
+        ],
+        li: [
+          'Brincar com brinquedos squishy 3D direto no navegador (física macia, efeitos sonoros, modo de aperto lento).',
+          'Sortear brinquedos raros na caixa-cega misteriosa. Podem haver sorteios grátis; sorteios extras são vendidos em pacotes com probabilidades publicadas.',
+          'Desbloquear todos os brinquedos premium com o Passe de Acesso Total, uma compra única.',
+          'Criar um calendário de advento personalizado, colocar presentes digitais atrás das portas e compartilhar com amigos. Os presentes são comprados um a um no checkout.',
+          'Usar o Squishy Studio: envie uma foto e a IA gera um squishy 3D. Cada compra inclui 3 gerações.',
+          'Explorar a loja, que aponta para vendedores terceiros. O pagamento, envio, devoluções e atendimento dos brinquedos físicos são de responsabilidade integral desses vendedores.',
+        ],
+      },
+      {
+        h: '3. Contas e elegibilidade',
+        p: [
+          'Você pode experimentar a maioria dos brinquedos sem conta. Uma conta (e-mail e senha, ou login com Google) é necessária para o registro dos sorteios, compras, calendários e o Studio.',
+          'Você deve fornecer informações verídicas, guardar suas credenciais e responder por toda atividade na sua conta. O Serviço não é direcionado a menores de 13 anos; se a idade mínima de consentimento digital do seu país for maior (até 16), você deve cumpri-la ou ter consentimento dos pais.',
+          'Uma conta por pessoa. Não compartilhe contas nem revenda acesso.',
+        ],
+      },
+      {
+        h: '4. Pagamentos, créditos e reembolsos',
+        p: [
+          'Os preços são exibidos no checkout e cobrados em USD pelo Stripe, nosso processador de pagamentos. Nunca recebemos nem armazenamos o número completo do seu cartão.',
+          'Créditos do Studio: cada compra inclui 3 gerações. Um crédito é consumido quando uma geração é concluída; se uma geração falhar por motivo técnico, o crédito é devolvido automaticamente. Créditos não usados não expiram enquanto a conta estiver ativa.',
+          'Pacotes de sorteios são consumidos conforme o uso. O Passe é um desbloqueio único válido enquanto operarmos o Serviço. Presentes de advento são compras únicas; após o pagamento o destinatário pode resgatá-los e não há reembolso após entrega ou abertura.',
+          'Por serem produtos digitais de entrega imediata, as compras em geral não são reembolsáveis, exceto: cobranças duplicadas ou errôneas (reembolso integral); créditos do Studio totalmente não usados em até 7 dias após a compra (reembolso integral); e direitos legais de arrependimento do seu país (p. ex., 14 dias na UE/Reino Unido), que não são afetados por estes Termos.',
+          'Para solicitar reembolso ou contestar uma cobrança, envie um e-mail primeiro (ver Contato) com o e-mail da conta e o ID da transação. Respondemos em 2 dias úteis e processamos reembolsos aprovados ao meio de pagamento original em 5–10 dias úteis. Fale conosco antes de abrir uma contestação bancária.',
+        ],
+      },
+      {
+        h: '5. Seu conteúdo e uso aceitável',
+        p: [
+          'As fotos que você envia e os brinquedos gerados a partir delas pertencem a você. Você nos concede uma licença limitada e não exclusiva para processá-los apenas para operar o Serviço (geração, armazenamento, exibição na sua estante e, se você optar por compartilhar, acesso público por meio do seu link ou código de compartilhamento). Obras compartilhadas podem ser vistas por qualquer pessoa com o link ou código.',
+          'Você concorda em NÃO enviar nem gerar: conteúdo ilegal; que viole direitos de terceiros; conteúdo sexual, violento ou de ódio; conteúdo sexualizado envolvendo menores; imagens de pessoas reais (incluindo celebridades) enganosas ou sem consentimento; malware ou ferramentas de raspagem; ou qualquer outro conteúdo que consideremos razoavelmente prejudicial.',
+          'Você também concorda em não contornar pagamentos, limites de uso ou medidas de segurança; não criar várias contas para abusar de sorteios ou créditos grátis; não revender ou explorar comercialmente o Serviço; nem interferir no seu funcionamento.',
+          'Podemos remover conteúdo que infrinja estas regras e limitar, suspender ou encerrar a conta responsável.',
+        ],
+      },
+      {
+        h: '6. Geração por IA',
+        p: [
+          'As gerações do Studio usam serviços de IA de terceiros (um modelo de imagem e um modelo de imagem para 3D). Sua foto é enviada a esses provedores apenas para gerar o seu brinquedo e não é usada para treinar modelos de IA.',
+          'Resultados de IA são probabilísticos. Não garantimos uma aparência específica, e imperfeições estéticas leves não constituem falha técnica. O crédito só é devolvido quando uma geração não produz resultado algum.',
+        ],
+      },
+      {
+        h: '7. Isenções e limite de responsabilidade',
+        p: [
+          'O Serviço é fornecido “no estado em que se encontra” e “conforme disponível”, sem garantias de qualquer tipo. Podemos alterar, pausar ou descontinuar recursos a qualquer momento.',
+          'Na máxima extensão permitida por lei, não respondemos por danos indiretos, incidentais ou consequenciais, e nossa responsabilidade total é limitada ao valor que você nos pagou nos 12 meses anteriores à reclamação. Nada nestes Termos limita responsabilidades que a lei não permita limitar.',
+        ],
+      },
+      {
+        h: '8. Violações, suspensão e encerramento',
+        p: [
+          'Se você violar estes Termos ou a lei, ou abusar do Serviço, podemos advertir, restringir recursos, suspender ou encerrar sua conta. Compras e créditos não usados de uma conta encerrada por violação não são reembolsados, salvo obrigação legal em contrário.',
+          'Você pode parar de usar o Serviço a qualquer momento e solicitar a exclusão da conta por e-mail (ver Contato). Se um dia descontinuarmos o Serviço, avisaremos com antecedência razoável e, quando viável, reembolsaremos proporcionalmente créditos pagos não usados.',
+        ],
+      },
+      {
+        h: '9. Alterações dos termos',
+        p: [
+          'Podemos atualizar estes Termos. Para mudanças substanciais, tentaremos avisar com pelo menos 14 dias de antecedência no site ou por e-mail. A data de “última atualização” indica sempre a versão vigente.',
+        ],
+      },
+      {
+        h: '10. Lei aplicável e disputas',
+        p: [
+          'Estes Termos são regidos pelas leis do principal local de negócio do operador, sem prejuízo das normas imperativas de proteção ao consumidor do seu país de residência. Em caso de disputa, envie um e-mail primeiro; buscaremos resolver de boa-fé.',
+        ],
+      },
+      {
+        h: '11. Contato',
+        p: [
+          'Dúvidas sobre estes Termos, cobranças ou reembolsos: support@squishygame.org ou 372509446@qq.com. Costumamos responder em um dia.',
+        ],
+      },
+    ],
+  },
+} satisfies Record<string, LegalDoc>;

@@ -16,6 +16,8 @@ export const Route = createFileRoute('/sitemap.xml')({
             '/create',
             '/shop',
             '/blog',
+            '/terms',
+            '/privacy',
             ...posts
               .filter((p) => p.locale === code)
               .map((p) => '/blog/' + encodeURIComponent(p.slug)),

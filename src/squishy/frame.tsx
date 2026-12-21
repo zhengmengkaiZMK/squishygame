@@ -231,6 +231,10 @@ export function SiteFooter() {
         <a href="mailto:372509446@qq.com">372509446@qq.com</a> ·{' '}
         <a href="mailto:support@squishygame.org">support@squishygame.org</a>
       </p>
+      <p className="site-legal-links">
+        <a href={pageUrl('/terms')}>{tr('Terms of Service')}</a> ·{' '}
+        <a href={pageUrl('/privacy')}>{tr('Privacy Policy')}</a>
+      </p>
       <div className="site-foot-badges">
         <a
           href="https://www.pavelaunch.com/p/3299e1d1-8e37-495c-9d6d-968c5ee0ee1c"

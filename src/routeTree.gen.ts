@@ -15,9 +15,11 @@ import { Route as CodeRouteImport } from './routes/code'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DumplingSquishyRouteImport } from './routes/dumpling-squishy'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminFeedbackRouteImport } from './routes/admin/feedback'
 import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
@@ -71,6 +73,11 @@ const DumplingSquishyRoute = DumplingSquishyRouteImport.update({
   path: '/dumpling-squishy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -84,6 +91,11 @@ const ShopRoute = ShopRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -204,9 +216,11 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -236,9 +250,11 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -270,9 +286,11 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -305,9 +323,11 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/privacy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
+    | '/terms'
     | '/admin/feedback'
     | '/admin/insights'
     | '/admin/posts'
@@ -337,9 +357,11 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/privacy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
+    | '/terms'
     | '/admin/feedback'
     | '/admin/insights'
     | '/admin/posts'
@@ -370,9 +392,11 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/privacy'
     | '/robots.txt'
     | '/shop'
     | '/sitemap.xml'
+    | '/terms'
     | '/admin/feedback'
     | '/admin/insights'
     | '/admin/posts'
@@ -404,9 +428,11 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
   DumplingSquishyRoute: typeof DumplingSquishyRoute
+  PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   ApiAdventRoute: typeof ApiAdventRoute
   ApiDrawRoute: typeof ApiDrawRoute
   ApiPassRoute: typeof ApiPassRoute
@@ -468,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DumplingSquishyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -487,6 +520,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -675,9 +715,11 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
   DumplingSquishyRoute: DumplingSquishyRoute,
+  PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   ApiAdventRoute: ApiAdventRoute,
   ApiDrawRoute: ApiDrawRoute,
   ApiPassRoute: ApiPassRoute,
