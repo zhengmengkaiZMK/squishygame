@@ -482,6 +482,35 @@ nav {
   margin: 10px auto 0;
   font-size: clamp(18px, 2vw, 24px);
 }
+.intro-facts {
+  list-style: none;
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.45;
+}
+.intro-facts li {
+  background: #ffffffab;
+  border-radius: 14px;
+  padding: 9px 16px;
+}
+.intro-facts b {
+  margin-right: 10px;
+}
+.about-note {
+  background: linear-gradient(#e3f6ff, #f3fbff);
+  text-align: center;
+  padding: 30px 20px 40px;
+}
+.about-note p {
+  max-width: 790px;
+  margin: 0 auto;
+  font-size: clamp(16px, 1.8vw, 20px);
+}
 #questions details a {
   margin-top: 0;
   text-decoration: underline;

@@ -121,16 +121,16 @@ function answers(special: boolean) {
 }
 export function info(special: boolean) {
   const path = special ? '/dumpling-squishy' : '/';
-  const keyword = special ? tr('Dumpling Squishy Game') : tr('Squishy Game');
+  const keyword = special ? tr('Dumpling Squishy') : tr('Squishy Game');
   const title = special
-    ? tr('Dumpling Squishy Game – Squeeze and Stretch a 3D Bao')
-    : tr('Squishy Game – Start Free with 3D Squishy Toys');
+    ? tr('Dumpling Squishy – Play with a Free 3D Dumpling Online')
+    : tr('Squishy Game – Squeeze 3D Squishies Online, Free to Play');
   const description = special
     ? tr(
-        'Press, stretch and pop a smiling dumpling squishy. Watch the pleats bounce back and hear soft crackles as you squeeze in your browser.'
+        'Play a free 3D dumpling squishy in your browser. Press, stretch and pop the smiling bao, watch the pleats bounce back and hear soft crackles.'
       )
     : tr(
-        'Start your squishy game with a free dumpling, strawberry or kitty. Squeeze 3D toys with sound and unlock the full regular collection with Squishy Pass.'
+        'Play a free squishy game in your browser: squeeze, stretch and pop 3D dumpling, strawberry and kitty squishies with sound. No download, works on phones.'
       );
   const url = base + pageUrl(path),
     faq = answers(special);

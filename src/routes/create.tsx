@@ -7,11 +7,13 @@ import css from '@/squishy/studio.css?url';
 export const Route = createFileRoute('/create')({
   head: () => {
     const meta = pageMeta(
-      tr('Make your own 3D squishy'),
+      tr('Squishy Maker – Make Your Own 3D Squishy Online'),
       '/create',
-      tr('Turn a photo into a 3D squishy to play with and share.'),
+      tr(
+        'Squishy maker online: turn a photo into a 3D squishy toy to squeeze and share. AI-powered, plays right in your browser.'
+      ),
       '/og/home.png',
-      tr('Custom squishy')
+      tr('squishy maker, custom squishy, 3D squishy maker')
     );
     return {
       ...meta,

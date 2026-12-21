@@ -10,7 +10,7 @@ export const Route = createFileRoute('/blog/')({
       tr('Squishy Blog'),
       '/blog',
       tr(
-        'Read play tips, Advent gift ideas and shopping guides for digital and physical squishies.'
+        'Play tips, Advent gift ideas and guides for playing with squishies and making your own online.'
       )
     ),
   validateSearch: (s: Record<string, unknown>) => ({

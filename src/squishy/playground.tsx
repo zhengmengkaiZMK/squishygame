@@ -211,7 +211,7 @@ export function Playground({ special }: { special: boolean }) {
       })
       .catch(() => {});
   }, [rememberDraw]);
-  const ToyName = special ? 'h1' : 'h2';
+  const ToyName = special ? 'h1' : 'div';
   useEffect(() => {
     const requested = new URLSearchParams(location.search).get('mode');
     const mode =
@@ -536,8 +536,40 @@ export function Playground({ special }: { special: boolean }) {
       {!special && (
         <section className="game-intro">
           <h1>{tr('Squishy Game')}</h1>
-          <p>{passSummary()}</p>
+          <p className="intro-answer">
+            {tr(
+              'Squishy Game is a free 3D squishy game you play in your browser. Press, stretch and pop dumpling, strawberry and kitty squishies with sound.'
+            )}
+          </p>
+          <ul className="intro-facts">
+            <li>
+              <b>{tr('Where to play')}</b>
+              {tr('Any phone or computer browser. No download needed.')}
+            </li>
+            <li>
+              <b>{tr('How much')}</b>
+              {tr(
+                'Three toys are free. A one-time {0} pass unlocks {1} more toys. No sign-up needed to start.',
+                usd(passCents),
+                passToys.length
+              )}
+            </li>
+            <li>
+              <b>{tr('Who it’s for')}</b>
+              {tr('Three ways to squeeze: Classic, Slow press and Two hands.')}
+            </li>
+          </ul>
           <PassPanel active={access} open={openPass} />
+        </section>
+      )}
+      {!special && (
+        <section className="about-note" id="about">
+          <h2>{tr('What SquishyGame is — and isn’t')}</h2>
+          <p>
+            {tr(
+              'SquishyGame is an online platform for playing with squishies and making your own squishies online. It is not a store for buying squishies: nothing here is physical, no orders are shipped, and every toy lives on your screen.'
+            )}
+          </p>
         </section>
       )}
       {!special && (
@@ -547,12 +579,12 @@ export function Playground({ special }: { special: boolean }) {
             <img loading="lazy" src="/toys/cat.webp" alt="" />
           </span>
           <div>
-            <h2>{tr('What if you were a squishy?')}</h2>
+            <h2>{tr('Try the squishy maker')}</h2>
             <p>
               {tr('Turn a photo into a 3D squishy to play with and share.')}
             </p>
           </div>
-          <strong>{tr('Squishy Studio')} →</strong>
+          <strong>{tr('Open the squishy maker')} →</strong>
         </a>
       )}
       {!special && (
@@ -566,7 +598,7 @@ export function Playground({ special }: { special: boolean }) {
           draw={openDraw}
         />
       )}
-      {!special && <PlayGuide advent={() => show('advent')} draw={openDraw} />}
+      {!special && <PlayGuide draw={openDraw} />}
       <section id="questions">
         <h2>{special ? tr('Dumpling Squishy') : tr('Playing with Squishy')}</h2>
         {info(special).faq.map(([q, a, guide, label]) => (

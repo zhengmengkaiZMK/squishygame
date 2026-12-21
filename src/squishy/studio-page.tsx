@@ -42,6 +42,12 @@ export const studioFaq = () => [
     ),
   ],
   [
+    tr('Is the squishy maker free?'),
+    tr(
+      'Playing is free. Creating costs $9.90 for 3 credits, and credits never expire. Failed jobs return your credit automatically.'
+    ),
+  ],
+  [
     tr('How long does it take?'),
     tr(
       'Queue times vary. You can close this page and check My creations later. Failed jobs automatically return your credit.'
@@ -461,7 +467,7 @@ export function Studio() {
           <IconSparkles />
           {tr('Squishy Studio')}
         </span>
-        <h1>{tr('Make your own 3D squishy')}</h1>
+        <h1>{tr('Squishy Maker – Turn a Photo into a 3D Squishy')}</h1>
         <p>{tr('Turn a photo into a 3D squishy to play with and share.')}</p>
       </div>
       {job ? (
@@ -666,6 +672,14 @@ export function Studio() {
         {data?.member && (
           <a href={pageUrl('/dashboard')}>{tr('My creations')} →</a>
         )}
+      </section>
+      <section className="studio-card studio-about">
+        <h2>{tr('An online squishy maker that runs in your browser')}</h2>
+        <p>
+          {tr(
+            'This squishy maker turns one photo into a soft 3D squishy toy. Upload a picture of a person, pet or object, pick a finish, and the AI squishy maker shapes a toy you can squeeze, replay and share with a link or code. It works on phones and computers, and the toys you make are virtual — nothing is shipped.'
+          )}
+        </p>
       </section>
       <section className="studio-card studio-faq">
         <h2>{tr('How it works')}</h2>

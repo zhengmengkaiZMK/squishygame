@@ -1,15 +1,11 @@
 import { tr, pageUrl } from '@/squishy/language';
 import {
   IconArrowRight,
-  IconGift,
-  IconHeartFilled,
-  IconLink,
   IconPointerFilled,
-  IconMessageCircleFilled,
   IconSparkles,
 } from '@tabler/icons-react';
-import { cents, doors, rareCents, usd } from './catalog';
 import { packs } from './draw';
+import { usd } from './catalog';
 
 function art(id: string) {
   return (
@@ -24,83 +20,7 @@ function art(id: string) {
   );
 }
 
-function Calendar() {
-  return (
-    <div className="mini-calendar">
-      {Array.from({ length: doors }, (_, n) => (
-        <i key={n}>{n === 2 || n === 9 ? <IconGift /> : n + 1}</i>
-      ))}
-    </div>
-  );
-}
-
 function guide() {
-  const adventures = [
-    {
-      title: tr('Make your calendar'),
-      body: tr(
-        'Open My Advent, enter a nickname and choose the first day. Select Create my calendar to get {0} numbered doors. Save your private owner link for other devices.',
-        doors
-      ),
-      picture: (
-        <>
-          <Calendar />
-          {art('berry-sm')}
-        </>
-      ),
-    },
-    {
-      title: tr('Invite your friends'),
-      body: (
-        <>
-          {tr(
-            'Send the guest link with Copy link, Messages, Share or your favorite social app. For Snapchat, TikTok or Instagram, post a Story pic and ask friends to enter the code at'
-          )}{' '}
-          <a href={pageUrl('/code')}>{tr('the code page')}</a>
-          {tr('. Keep your owner link private.')}
-        </>
-      ),
-      picture: (
-        <>
-          <div className="bubble-chat">
-            <IconLink />
-            {tr('Copy link')}
-          </div>
-          <IconMessageCircleFilled />
-          {art('bunny-sm')}
-        </>
-      ),
-    },
-    {
-      title: tr('A friend fills a door'),
-      body: tr(
-        'Your friend opens the invitation, picks an empty door and chooses a digital gift. They add their name and a note, then pay {0} for a classic squishy or {1} for a rare one.',
-        usd(cents),
-        usd(rareCents)
-      ),
-      picture: (
-        <>
-          {art('christmas')}
-          {art('nova-sm')}
-          <IconHeartFilled />
-        </>
-      ),
-    },
-    {
-      title: tr('Unwrap and play'),
-      body: tr(
-        'One door unlocks each day from your chosen start date. Return to My Advent, open a filled door on or after its day and read the note. Tap Squish my gift to start playing.'
-      ),
-      picture: (
-        <>
-          <div className="gift-note">
-            <IconHeartFilled /> {tr('For you!')}
-          </div>
-          {art('prism-sm')}
-        </>
-      ),
-    },
-  ];
   const draws = [
     {
       title: tr('Check the odds'),
@@ -193,16 +113,10 @@ function guide() {
       ),
     ],
   ];
-  return { adventures, draws, features };
+  return { draws, features };
 }
-export function PlayGuide({
-  advent,
-  draw,
-}: {
-  advent: () => void;
-  draw: () => void;
-}) {
-  const { adventures, draws, features } = guide();
+export function PlayGuide({ draw }: { draw: () => void }) {
+  const { draws, features } = guide();
   return (
     <section
       className="play-guide"
@@ -213,42 +127,40 @@ export function PlayGuide({
         <h2 id="guide-title">{tr('How to Play Squishy Game Online')}</h2>
         <p>
           {tr(
-            'Pick a toy and hold to squeeze it. Try Slow press to knead one spot at a time, or Two hands to squeeze from both sides. Share a {0}-day calendar to get gifts from friends, or open a blind box for a chance at a rare squishy.',
-            doors
+            'Pick a toy, then press and hold to squeeze. Classic pops the toy after about 1.6 seconds of holding. Slow press fills the pressure meter to 100% as you knead different spots. Two hands squeezes both sides at once. Use the speaker button to mute the sound.'
           )}
         </p>
-      </div>
-      {[adventures, draws].map((steps, i) => (
-        <section
-          key={steps[0].title}
-          className={i ? 'walkthrough luck' : 'walkthrough friends'}
+        <a
+          className="guide-advent-link"
+          href={pageUrl('/blog/share-your-advent-calendar')}
         >
-          <h3>
-            {i ? tr('Find a rare squishy') : tr('Share My Advent with friends')}
-          </h3>
-          <ol>
-            {steps.map(({ title, body, picture }, index) => (
-              <li key={title}>
-                <div
-                  aria-hidden="true"
-                  className={'guide-art picture-' + index}
-                >
-                  {picture}
-                </div>
-                <h4>
-                  <span>{index + 1}</span>
-                  {title}
-                </h4>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
-          <button type="button" className="primary" onClick={i ? draw : advent}>
-            {i ? tr('Open blind boxes') : tr('Open My Advent')}
-            <IconArrowRight />
-          </button>
-        </section>
-      ))}
+          {tr(
+            'Want to gift squishies to friends? Read the Advent calendar guide'
+          )}{' '}
+          →
+        </a>
+      </div>
+      <section className="walkthrough luck">
+        <h3>{tr('Find a rare squishy')}</h3>
+        <ol>
+          {draws.map(({ title, body, picture }, index) => (
+            <li key={title}>
+              <div aria-hidden="true" className={'guide-art picture-' + index}>
+                {picture}
+              </div>
+              <h4>
+                <span>{index + 1}</span>
+                {title}
+              </h4>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="primary" onClick={draw}>
+          {tr('Open blind boxes')}
+          <IconArrowRight />
+        </button>
+      </section>
       <section className="perks">
         <h3>{tr('Why play with an online squishy?')}</h3>
         <ul>
