@@ -645,5 +645,8 @@
   "· Hold briefly before dragging to stretch. Keep holding to pop, then release to reset.": "· 少し押してからドラッグすると伸びます。そのまま押すと弾け、離すと元に戻ります。",
   "· Hold to squeeze from both sides. Use 360° for rotation only, with dragging or arrow keys. Both controls need WebGL 2.": "· 長押しで両側から絞ります。360°ではドラッグか矢印キーで回転だけできます。どちらも WebGL 2 が必要です。",
   "Drag to rotate. In Classic, hold briefly then drag to stretch, or hold for about 1.6 seconds to pop. In Slow press, knead different spots until the meter reaches 100% or release to let the toy slowly recover.": "ドラッグで回転します。クラシックでは少し押してからドラッグで伸ばし、約1.6秒押すと弾けます。スローでは各所を揉んで100%にするか、離してゆっくり戻る様子を楽しめます。",
-  "Drag to rotate the dumpling. In Slow press, the default, knead different spots until the meter reaches 100%. In Classic, hold a pleat before dragging to stretch it or hold the center for about 1.6 seconds to pop.": "ドラッグで回転します。初期設定のスローでは各所を揉んで100%にします。クラシックではひだを押してから動かすと伸び、中心を約1.6秒押すと弾けます。"
+  "Drag to rotate the dumpling. In Slow press, the default, knead different spots until the meter reaches 100%. In Classic, hold a pleat before dragging to stretch it or hold the center for about 1.6 seconds to pop.": "ドラッグで回転します。初期設定のスローでは各所を揉んで100%にします。クラシックではひだを押してから動かすと伸び、中心を約1.6秒押すと弾けます。",
+  "Contact us": "お問い合わせ",
+  "How do I contact support?": "サポートへの連絡方法は？",
+  "Email us at 372509446@qq.com or support@squishygame.org. We usually reply within one day.": "372509446@qq.com または support@squishygame.org までメールでお問い合わせください。通常は 1 日以内に返信します。"
 }

@@ -80,6 +80,12 @@ function answers(special: boolean) {
       '/blog/a-calendar-full-of-notes',
       tr('Read the Advent gift guide'),
     ],
+    [
+      tr('How do I contact support?'),
+      tr(
+        'Email us at 372509446@qq.com or support@squishygame.org. We usually reply within one day.'
+      ),
+    ],
   ];
   const dumpling = [
     [

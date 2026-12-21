@@ -836,14 +836,33 @@
   border-radius: 20px;
 }
 
-/* Slim site footer with partner badges */
+/* Slim site footer with support contact and partner badges */
 .site-foot {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 26px 0 24px;
+}
+.site-contact {
+  margin: 0;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.85;
+}
+.site-contact a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.site-foot-badges {
+  display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 26px 0 24px;
+  justify-content: center;
 }
 .site-foot a {
   display: flex;

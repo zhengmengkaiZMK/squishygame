@@ -645,5 +645,8 @@
   "· Hold briefly before dragging to stretch. Keep holding to pop, then release to reset.": "· 先按住片刻再拖动拉伸，持续按住捏爆，松开复原。",
   "· Hold to squeeze from both sides. Use 360° for rotation only, with dragging or arrow keys. Both controls need WebGL 2.": "· 按住从两侧挤压。点 360° 可进入纯旋转模式，支持拖动和方向键。双手和旋转都需要 WebGL 2。",
   "Drag to rotate. In Classic, hold briefly then drag to stretch, or hold for about 1.6 seconds to pop. In Slow press, knead different spots until the meter reaches 100% or release to let the toy slowly recover.": "直接拖动旋转。经典模式下，先按住片刻再拖动拉伸，或长按约 1.6 秒捏爆。慢捏模式下，揉捏不同位置直到压力计达到 100% 捏爆，也可以松手看它慢慢恢复。",
-  "Drag to rotate the dumpling. In Slow press, the default, knead different spots until the meter reaches 100%. In Classic, hold a pleat before dragging to stretch it or hold the center for about 1.6 seconds to pop.": "直接拖动可旋转饺子。默认慢捏模式下，揉压不同位置直到压力计达到 100%。经典模式下，先按住褶皱再拖动拉伸，或长按中心约 1.6 秒捏爆。"
+  "Drag to rotate the dumpling. In Slow press, the default, knead different spots until the meter reaches 100%. In Classic, hold a pleat before dragging to stretch it or hold the center for about 1.6 seconds to pop.": "直接拖动可旋转饺子。默认慢捏模式下，揉压不同位置直到压力计达到 100%。经典模式下，先按住褶皱再拖动拉伸，或长按中心约 1.6 秒捏爆。",
+  "Contact us": "联系我们",
+  "How do I contact support?": "如何联系客服？",
+  "Email us at 372509446@qq.com or support@squishygame.org. We usually reply within one day.": "发送邮件至 372509446@qq.com 或 support@squishygame.org，我们通常会在一天内回复。"
 }

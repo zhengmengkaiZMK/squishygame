@@ -226,48 +226,55 @@ export function Header({
 export function SiteFooter() {
   return (
     <footer className="site-foot">
-      <a
-        href="https://www.pavelaunch.com/p/3299e1d1-8e37-495c-9d6d-968c5ee0ee1c"
-        target="_blank"
-        rel="noopener"
-        aria-label="Squishy on PaveLaunch"
-      >
-        <img
-          src="https://www.pavelaunch.com/api/embed?type=featured&theme=light"
-          alt="On PaveLaunch"
-          width="118"
-          height="32"
-          loading="lazy"
-        />
-      </a>
-      <a
-        href="https://theweekly.com/project/squishygame-VZmhfe88TLK0khyvJTU2Zw?utm_source=founder_badge&utm_medium=referral"
-        target="_blank"
-        rel="noopener"
-        aria-label="Squishy on THE WEEKLY"
-      >
-        <img
-          src="https://theweekly.com/badge.svg"
-          alt="Discover us on THE WEEKLY"
-          width="133"
-          height="30"
-          loading="lazy"
-        />
-      </a>
-      <a
-        href="https://saasearch.io/product/squishygame?utm_source=badge&utm_medium=referral&utm_campaign=verified_badge&ref=saasearch"
-        target="_blank"
-        rel="noopener"
-        aria-label="Squishy verified on SaaSearch"
-      >
-        <img
-          src="https://saasearch.io/api/badge/squishygame?theme=light&variant=verified"
-          alt="Verified on SaaSearch"
-          width="168"
-          height="30"
-          loading="lazy"
-        />
-      </a>
+      <p className="site-contact">
+        {tr('Contact us')} ·{' '}
+        <a href="mailto:372509446@qq.com">372509446@qq.com</a> ·{' '}
+        <a href="mailto:support@squishygame.org">support@squishygame.org</a>
+      </p>
+      <div className="site-foot-badges">
+        <a
+          href="https://www.pavelaunch.com/p/3299e1d1-8e37-495c-9d6d-968c5ee0ee1c"
+          target="_blank"
+          rel="noopener"
+          aria-label="Squishy on PaveLaunch"
+        >
+          <img
+            src="https://www.pavelaunch.com/api/embed?type=featured&theme=light"
+            alt="On PaveLaunch"
+            width="118"
+            height="32"
+            loading="lazy"
+          />
+        </a>
+        <a
+          href="https://theweekly.com/project/squishygame-VZmhfe88TLK0khyvJTU2Zw?utm_source=founder_badge&utm_medium=referral"
+          target="_blank"
+          rel="noopener"
+          aria-label="Squishy on THE WEEKLY"
+        >
+          <img
+            src="https://theweekly.com/badge.svg"
+            alt="Discover us on THE WEEKLY"
+            width="133"
+            height="30"
+            loading="lazy"
+          />
+        </a>
+        <a
+          href="https://saasearch.io/product/squishygame?utm_source=badge&utm_medium=referral&utm_campaign=verified_badge&ref=saasearch"
+          target="_blank"
+          rel="noopener"
+          aria-label="Squishy verified on SaaSearch"
+        >
+          <img
+            src="https://saasearch.io/api/badge/squishygame?theme=light&variant=verified"
+            alt="Verified on SaaSearch"
+            width="168"
+            height="30"
+            loading="lazy"
+          />
+        </a>
+      </div>
     </footer>
   );
 }
