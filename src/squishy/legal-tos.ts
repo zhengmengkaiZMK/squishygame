@@ -54,40 +54,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. AI generation',
+        h: '6. AI models and generation',
         p: [
-          'Studio generations use third-party AI services (an image model and an image-to-3D model). Your photo is sent to those providers solely to generate your toy and is not used to train AI models.',
+          'The Studio uses the following third-party AI models: Google Nano Banana (image generation and editing) and Trellis 2 (image-to-3D), both accessed through the fal.ai platform. Your photo is sent to these models solely to generate your toy and is not used to train AI models.',
           'AI results vary and are probabilistic. We do not guarantee that a generated toy will match a specific appearance, and minor cosmetic imperfections do not count as a technical failure. A credit is returned only when a generation fails to produce a result at all.',
         ],
       },
       {
-        h: '7. Disclaimers and limitation of liability',
+        h: '7. Reporting and content moderation',
+        p: [
+          'If you find generated content that violates section 5, report it by e-mail to 372509446@qq.com, our public reporting channel. To let us verify the report, please include: your name; your e-mail address; an image of the model in question; the approximate time it was generated; and clear evidence that the content was generated on this platform (for example a share link, share code or job identifier).',
+          'We moderate content through a combination of automated checks (safety filtering of uploads and generation requests, plus the safety filters built into the AI providers) and human review of each report. After receiving a report we verify the evidence, locate the work and assess it against the prohibited-content rules in section 5. Confirmed violations are removed and the responsible account is warned, restricted, suspended or terminated as appropriate.',
+          'For a report containing the required information, we aim to complete processing within 30 working days of receipt and will feed the outcome back to the reporter by e-mail. Reporter identities are treated confidentially; knowingly false or malicious reports may themselves be actioned.',
+        ],
+      },
+      {
+        h: '8. Disclaimers and limitation of liability',
         p: [
           'The Service is provided “as is” and “as available” without warranties of any kind. We may change, pause or discontinue features at any time.',
           'To the maximum extent permitted by law, we are not liable for indirect, incidental or consequential damages, and our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing in these Terms limits liability that cannot be limited by law.',
         ],
       },
       {
-        h: '8. Violations, suspension and termination',
+        h: '9. Violations, suspension and termination',
         p: [
           'If you break these Terms or the law, or abuse the Service, we may warn you, limit features, suspend or terminate your account. Purchases and unused credits on an account terminated for violations are not refunded, except where the law requires otherwise.',
           'You may stop using the Service at any time and request account deletion by email (see Contact). If we ever discontinue the Service, we will give reasonable notice and, where feasible, refund unused paid credits proportionally.',
         ],
       },
       {
-        h: '9. Changes to these terms',
+        h: '10. Changes to these terms',
         p: [
           'We may update these Terms. For material changes we will try to give at least 14 days’ notice on the site or by email before they take effect. The “last updated” date above always shows the current version.',
         ],
       },
       {
-        h: '10. Governing law and disputes',
+        h: '11. Governing law and disputes',
         p: [
           'These Terms are governed by the laws of the operator’s principal place of business, without prejudice to mandatory consumer-protection rules in your country of residence. If you have a dispute, please email us first and we will try to resolve it in good faith.',
         ],
       },
       {
-        h: '11. Contact us',
+        h: '12. Contact us',
         p: [
           'Questions about these Terms, billing or refunds: support@squishygame.org or 372509446@qq.com. We usually reply within one day.',
         ],
@@ -145,40 +153,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. AI 生成说明',
+        h: '6. AI 模型与生成',
         p: [
-          '工坊生成使用第三方 AI 服务（图像模型与图转 3D 模型）。你的照片仅用于生成你的玩具，不会被用于训练 AI 模型。',
+          '工坊使用以下第三方 AI 模型：Google Nano Banana（图像生成与编辑）与 Trellis 2（图生 3D 模型），均通过 fal.ai 平台调用。你的照片仅用于生成你的玩具，不会被用于训练 AI 模型。',
           'AI 生成结果具有随机性。我们不保证生成的玩具与特定外观一致，轻微的外观瑕疵不属于技术故障；仅当生成完全未能产出结果时才会退回次数。',
         ],
       },
       {
-        h: '7. 免责声明与责任上限',
+        h: '7. 举报渠道与内容审核',
+        p: [
+          '如发现违反第 5 节的生成内容，请通过公示举报邮箱 372509446@qq.com 举报。为便于核查，请提交：举报人名称；举报人邮箱；涉事模型图片；大致生成时间；以及能明确证明该内容在本平台生成的证据（如分享链接、分享码或任务标识）。',
+          '平台采用「自动检查 + 人工审核」相结合的审核机制：上传与生成请求经过安全过滤，AI 服务商内置的安全过滤同样生效；收到举报后由人工核查——核验证据、定位对应作品，并对照第 5 节的禁止内容规则进行评估。确认违规的内容将被删除，并视情节对相关账号作出警告、限制、暂停或封禁处理。',
+          '对包含上述完整信息的举报，我们将在收到后 30 个工作日内完成核查与处理，并通过电子邮件向举报人反馈处理结果。举报人身份严格保密；恶意捏造的虚假举报本身也可能被处理。',
+        ],
+      },
+      {
+        h: '8. 免责声明与责任上限',
         p: [
           '本服务按“现状”和“可用”状态提供，不作任何形式的保证。我们可能随时变更、暂停或终止部分功能。',
           '在法律允许的最大范围内，我们对间接、附带或后果性损失不承担责任；我们对你的累计赔偿责任以你在索赔发生前 12 个月内实际支付的金额为上限。本条款不排除法律不能排除的责任。',
         ],
       },
       {
-        h: '8. 违约处理与账号终止',
+        h: '9. 违约处理与账号终止',
         p: [
           '如你违反本条款或法律、或滥用本服务，我们可对你予以警告、限制功能、暂停或终止账号。因违规被终止的账号，其购买内容与未使用次数不予退还，法律另有要求的除外。',
           '你可以随时停止使用本服务，并通过电子邮件申请删除账号（见“联系我们”）。如我们未来终止运营本服务，将提前合理通知，并尽可能按比例退还未使用的付费次数。',
         ],
       },
       {
-        h: '9. 条款的变更',
+        h: '10. 条款的变更',
         p: [
           '我们可能更新本条款。对于重大变更，我们会尽量在生效前至少 14 天通过网站公告或邮件通知。页面顶部的“最后更新”日期始终显示当前版本。',
         ],
       },
       {
-        h: '10. 适用法律与争议解决',
+        h: '11. 适用法律与争议解决',
         p: [
           '本条款受运营者主要经营地法律管辖，且不影响你居住国强制性消费者保护规则的适用。如发生争议，请先通过电子邮件联系我们，我们将本着诚意协商解决。',
         ],
       },
       {
-        h: '11. 联系我们',
+        h: '12. 联系我们',
         p: [
           '有关本条款、账单或退款的问题，请联系：support@squishygame.org 或 372509446@qq.com。我们通常会在一天内回复。',
         ],
@@ -238,40 +254,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. AI 生成について',
+        h: '6. AI モデルと生成',
         p: [
-          'スタジオの生成には第三者 AI サービス（画像モデルと画像から 3D への変換モデル）を使用します。写真はトイの生成のためだけに提供先へ送られ、AI モデルの学習には使用されません。',
+          'スタジオでは次の第三者 AI モデルを使用します：Google Nano Banana（画像生成・編集）と Trellis 2（画像から 3D への変換）。いずれも fal.ai プラットフォーム経由で呼び出します。写真はトイの生成のためだけに送信され、AI モデルの学習には使用されません。',
           'AI の結果は確率的で変動します。特定の見た目を保証するものではなく、軽微な外観の不備は技術的故障に該当しません。回数が返還されるのは、生成がまったく結果を生み出せなかった場合のみです。',
         ],
       },
       {
-        h: '7. 免責事項および責任制限',
+        h: '7. 報告チャネルとコンテンツ審査',
+        p: [
+          '第 5 節に違反する生成コンテンツを見つけた場合は、公開報告窓口である 372509446@qq.com までメールでご報告ください。確認のため、以下をご提出ください：報告者の氏名；報告者のメールアドレス；該当モデルの画像；おおよその生成時刻；および当プラットフォームで生成されたことの明確な証拠（共有リンク、共有コード、ジョブ識別子など）。',
+          '当社は「自動チェック＋人工審査」を組み合わせた審査体制を運用しています：アップロードと生成リクエストには安全フィルタが適用され、AI 提供元の内蔵安全フィルタも機能します。報告受領後は担当者が証拠を確認し、該当作品を特定して、第 5 節の禁止事項と照らし合わせて評価します。違反が確認されたコンテンツは削除され、状況に応じて該当アカウントに警告・制限・停止・終了の処置を行います。',
+          '必要情報を含む報告については、受領後 30 営業日以内に確認と対応を完了し、結果をメールで報告者にフィードバックします。報告者の身元は厳守されます。悪意のある虚偽の報告は、それ自体が処理対象となる場合があります。',
+        ],
+      },
+      {
+        h: '8. 免責事項および責任制限',
         p: [
           '本サービスは「現状有姿」で提供され、いかなる保証も行いません。当社は機能をいつでも変更・停止・終了できます。',
           '法律で許容される最大限の範囲で、当社は間接損害・付随損害・結果的損害について責任を負わず、あなたに対する総責任は、請求前 12 か月間にあなたが当社に支払った金額を上限とします。法律により責任制限が認められない部分は制限されません。',
         ],
       },
       {
-        h: '8. 違反時の対応とアカウント終了',
+        h: '9. 違反時の対応とアカウント終了',
         p: [
           '本規約や法律に違反し、または本サービスを濫用した場合、当社は警告、機能制限、アカウントの停止・終了を行うことがあります。違反を理由に終了されたアカウントの購入内容や未使用回数は、法律で義務付けられている場合を除き返金されません。',
           'いつでも本サービスの利用を止め、メールでアカウント削除を申請できます（「お問い合わせ」参照）。当社が本サービスを終了する場合は、合理的な予告期間を設け、可能な範囲で未使用の有料回数を按分返金します。',
         ],
       },
       {
-        h: '9. 規約の変更',
+        h: '10. 規約の変更',
         p: [
           '当社は本規約を更新することがあります。重要な変更については、可能な限り効果前に 14 日以上サイト上またはメールで通知します。上部の「最終更新日」が常に最新のバージョンを示します。',
         ],
       },
       {
-        h: '10. 準拠法と紛争解決',
+        h: '11. 準拠法と紛争解決',
         p: [
           '本規約は、運営者の主たる事業地の法律に準拠します。お住まいの国の強制的な消費者保護規定は影響を受けません。紛争が生じた場合は、まずメールでご連絡いただき、誠意をもって協議します。',
         ],
       },
       {
-        h: '11. お問い合わせ',
+        h: '12. お問い合わせ',
         p: [
           '本規約、請求、返金に関するご質問：support@squishygame.org または 372509446@qq.com。通常 1 日以内に返信します。',
         ],
@@ -331,40 +355,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. Generación con IA',
+        h: '6. Modelos de IA y generación',
         p: [
-          'Las generaciones del Studio usan servicios de IA de terceros (un modelo de imagen y un modelo de imagen a 3D). Tu foto se envía a esos proveedores únicamente para generar tu juguete y no se usa para entrenar modelos de IA.',
+          'El Studio utiliza los siguientes modelos de IA de terceros: Google Nano Banana (generación y edición de imágenes) y Trellis 2 (imagen a 3D), ambos accesados a través de la plataforma fal.ai. Tu foto se envía a estos modelos únicamente para generar tu juguete y no se usa para entrenar modelos de IA.',
           'Los resultados de la IA son probabilísticos. No garantizamos una apariencia concreta, y las imperfecciones estéticas leves no constituyen un fallo técnico. El crédito solo se devuelve cuando una generación no produce ningún resultado.',
         ],
       },
       {
-        h: '7. Exclusión de garantías y límite de responsabilidad',
+        h: '7. Canales de denuncia y moderación de contenidos',
+        p: [
+          'Si encuentras contenido generado que infrinja la sección 5, denúncialo por correo a 372509446@qq.com, nuestro canal público de denuncias. Para que podamos verificarlo, incluye: tu nombre; tu correo electrónico; una imagen del modelo en cuestión; la hora aproximada de generación; y evidencia clara de que el contenido fue generado en esta plataforma (por ejemplo, un enlace de compartir, código de compartir o identificador de trabajo).',
+          'Aplicamos un mecanismo de moderación que combina revisiones automáticas (filtros de seguridad sobre las subidas y solicitudes de generación, además de los filtros integrados de los proveedores de IA) con revisión humana de cada denuncia. Tras recibirla, verificamos la evidencia, localizamos la obra y la evaluamos conforme a las normas de contenido prohibido de la sección 5. Las infracciones confirmadas se eliminan y la cuenta responsable recibe una advertencia, restricción, suspensión o cierre según corresponda.',
+          'Nos proponemos completar la tramitación en un plazo de 30 días laborables desde la recepción de una denuncia con la información requerida, y comunicaremos el resultado al denunciante por correo electrónico. La identidad del denunciante se trata de forma confidencial; las denuncias falsas o maliciosas también pueden ser sancionadas.',
+        ],
+      },
+      {
+        h: '8. Exclusión de garantías y límite de responsabilidad',
         p: [
           'El Servicio se ofrece “tal cual” y “según disponibilidad”, sin garantías de ningún tipo. Podemos cambiar, pausar o descontinuar funciones en cualquier momento.',
           'En la máxima medida permitida por la ley, no respondemos de daños indirectos, incidentales o consecutivos, y nuestra responsabilidad total se limita al importe que nos hayas pagado en los 12 meses previos a la reclamación. Nada en estos Términos limita la responsabilidad que la ley no permita limitar.',
         ],
       },
       {
-        h: '8. Incumplimientos, suspensión y terminación',
+        h: '9. Incumplimientos, suspensión y terminación',
         p: [
           'Si incumples estos Términos o la ley, o abusas del Servicio, podemos avisarte, limitar funciones, suspender o cancelar tu cuenta. Las compras y créditos no usados de una cuenta cancelada por incumplimiento no se reembolsan, salvo obligación legal en contrario.',
           'Puedes dejar de usar el Servicio en cualquier momento y solicitar la eliminación de tu cuenta por correo (ver Contacto). Si algún día descontinuamos el Servicio, avisaremos con antelación razonable y, cuando sea viable, reembolsaremos proporcionalmente los créditos pagados no usados.',
         ],
       },
       {
-        h: '9. Cambios en los términos',
+        h: '10. Cambios en los términos',
         p: [
           'Podemos actualizar estos Términos. En cambios sustanciales intentaremos avisar con al menos 14 días de antelación en el sitio o por correo. La fecha de “última actualización” indica siempre la versión vigente.',
         ],
       },
       {
-        h: '10. Ley aplicable y disputas',
+        h: '11. Ley aplicable y disputas',
         p: [
           'Estos Términos se rigen por las leyes del domicilio principal del operador, sin perjuicio de las normas imperativas de protección al consumidor de tu país de residencia. Si tienes una disputa, escríbenos primero e intentaremos resolverla de buena fe.',
         ],
       },
       {
-        h: '11. Contacto',
+        h: '12. Contacto',
         p: [
           'Preguntas sobre estos Términos, facturación o reembolsos: support@squishygame.org o 372509446@qq.com. Solemos responder en un día.',
         ],
@@ -424,40 +456,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. Génération par IA',
+        h: '6. Modèles d’IA et génération',
         p: [
-          'Les générations du Studio font appel à des services d’IA tiers (un modèle d’image et un modèle image-vers-3D). Votre photo n’est envoyée à ces fournisseurs que pour générer votre jouet et n’est pas utilisée pour entraîner des modèles d’IA.',
+          'Le Studio utilise les modèles d’IA tiers suivants : Google Nano Banana (génération et édition d’images) et Trellis 2 (image vers 3D), tous deux via la plateforme fal.ai. Votre photo n’est envoyée à ces modèles que pour générer votre jouet et n’est pas utilisée pour entraîner des modèles d’IA.',
           'Les résultats de l’IA sont probabilistes. Nous ne garantissons pas une apparence précise, et les imperfections esthétiques mineures ne constituent pas un dysfonctionnement technique. Un crédit n’est restitué que lorsqu’une génération ne produit aucun résultat.',
         ],
       },
       {
-        h: '7. Exclusion de garanties et limitation de responsabilité',
+        h: '7. Signalement et modération des contenus',
+        p: [
+          'Si vous découvrez un contenu généré qui enfreint la section 5, signalez-le par e-mail à 372509446@qq.com, notre canal public de signalement. Pour nous permettre de vérifier, veuillez fournir : votre nom ; votre adresse e-mail ; une image du modèle concerné ; l’heure approximative de génération ; et une preuve claire que le contenu a été généré sur cette plateforme (par exemple un lien de partage, un code de partage ou un identifiant de tâche).',
+          'Nous appliquons un mécanisme de modération combinant contrôles automatiques (filtrage de sécurité des envois et des demandes de génération, ainsi que les filtres intégrés des fournisseurs d’IA) et examen humain de chaque signalement. Après réception, nous vérifions les preuves, localisons l’œuvre et l’évaluons au regard des contenus interdits de la section 5. Les violations confirmées sont supprimées et le compte responsable fait l’objet d’un avertissement, d’une restriction, d’une suspension ou d’une clôture selon le cas.',
+          'Nous nous efforçons de traiter tout signalement complet dans un délai de 30 jours ouvrés après réception et de communiquer le résultat au signalant par e-mail. L’identité des signalants reste confidentielle ; les signalements faux ou malveillants peuvent eux-mêmes être sanctionnés.',
+        ],
+      },
+      {
+        h: '8. Exclusion de garanties et limitation de responsabilité',
         p: [
           'Le Service est fourni « en l’état » et « selon disponibilité », sans garantie d’aucune sorte. Nous pouvons modifier, suspendre ou arrêter des fonctionnalités à tout moment.',
           'Dans toute la mesure permise par la loi, nous ne répondons pas des dommages indirects, accessoires ou consécutifs, et notre responsabilité totale est limitée aux montants que vous nous avez versés au cours des 12 mois précédant la réclamation. Rien dans ces Conditions ne limite les responsabilités que la loi interdit de limiter.',
         ],
       },
       {
-        h: '8. Infractions, suspension et résiliation',
+        h: '9. Infractions, suspension et résiliation',
         p: [
           'En cas de violation des présentes Conditions ou de la loi, ou d’abus du Service, nous pouvons vous avertir, restreindre des fonctionnalités, suspendre ou résilier votre compte. Les achats et crédits non utilisés d’un compte résilié pour infraction ne sont pas remboursés, sauf obligation légale contraire.',
           'Vous pouvez cesser d’utiliser le Service à tout moment et demander la suppression de votre compte par e-mail (voir Contact). Si nous devions un jour arrêter le Service, nous vous en informerions dans un délai raisonnable et, dans la mesure du possible, rembourserions au prorata les crédits payés non utilisés.',
         ],
       },
       {
-        h: '9. Modification des conditions',
+        h: '10. Modification des conditions',
         p: [
           'Nous pouvons mettre à jour ces Conditions. Pour les changements substantiels, nous nous efforcerons de prévenir au moins 14 jours avant leur entrée en vigueur, sur le site ou par e-mail. La date de « dernière mise à jour » indique toujours la version en vigueur.',
         ],
       },
       {
-        h: '10. Droit applicable et litiges',
+        h: '11. Droit applicable et litiges',
         p: [
           'Les présentes Conditions sont régies par le droit du principal lieu d’activité de l’opérateur, sans préjudice des règles impératives de protection des consommateurs de votre pays de résidence. En cas de litige, écrivez-nous d’abord ; nous tenterons de le résoudre de bonne foi.',
         ],
       },
       {
-        h: '11. Nous contacter',
+        h: '12. Nous contacter',
         p: [
           'Questions sur ces Conditions, la facturation ou les remboursements : support@squishygame.org ou 372509446@qq.com. Nous répondons généralement sous un jour.',
         ],
@@ -517,40 +557,48 @@ export const tosDocs = {
         ],
       },
       {
-        h: '6. Geração por IA',
+        h: '6. Modelos de IA e geração',
         p: [
-          'As gerações do Studio usam serviços de IA de terceiros (um modelo de imagem e um modelo de imagem para 3D). Sua foto é enviada a esses provedores apenas para gerar o seu brinquedo e não é usada para treinar modelos de IA.',
+          'O Studio usa os seguintes modelos de IA de terceiros: Google Nano Banana (geração e edição de imagens) e Trellis 2 (imagem para 3D), ambos acessados pela plataforma fal.ai. Sua foto é enviada a esses modelos apenas para gerar o seu brinquedo e não é usada para treinar modelos de IA.',
           'Resultados de IA são probabilísticos. Não garantimos uma aparência específica, e imperfeições estéticas leves não constituem falha técnica. O crédito só é devolvido quando uma geração não produz resultado algum.',
         ],
       },
       {
-        h: '7. Isenções e limite de responsabilidade',
+        h: '7. Canais de denúncia e moderação de conteúdo',
+        p: [
+          'Se encontrar conteúdo gerado que viole a seção 5, denuncie por e-mail para 372509446@qq.com, nosso canal público de denúncias. Para que possamos verificar, inclua: seu nome; seu e-mail; uma imagem do modelo em questão; o horário aproximado da geração; e evidência clara de que o conteúdo foi gerado nesta plataforma (por exemplo, um link de compartilhamento, código de compartilhamento ou identificador de tarefa).',
+          'Aplicamos um mecanismo de moderação que combina verificações automáticas (filtragem de segurança dos envios e solicitações de geração, além dos filtros integrados dos provedores de IA) com revisão humana de cada denúncia. Após recebê-la, verificamos a evidência, localizamos a obra e a avaliamos conforme as regras de conteúdo proibido da seção 5. Violações confirmadas são removidas e a conta responsável recebe advertência, restrição, suspensão ou encerramento conforme o caso.',
+          'Buscamos concluir a tramitação em até 30 dias úteis após o recebimento de uma denúncia com as informações exigidas e informaremos o resultado ao denunciante por e-mail. A identidade do denunciante é tratada com confidencialidade; denúncias falsas ou maliciosas também poderão ser sancionadas.',
+        ],
+      },
+      {
+        h: '8. Isenções e limite de responsabilidade',
         p: [
           'O Serviço é fornecido “no estado em que se encontra” e “conforme disponível”, sem garantias de qualquer tipo. Podemos alterar, pausar ou descontinuar recursos a qualquer momento.',
           'Na máxima extensão permitida por lei, não respondemos por danos indiretos, incidentais ou consequenciais, e nossa responsabilidade total é limitada ao valor que você nos pagou nos 12 meses anteriores à reclamação. Nada nestes Termos limita responsabilidades que a lei não permita limitar.',
         ],
       },
       {
-        h: '8. Violações, suspensão e encerramento',
+        h: '9. Violações, suspensão e encerramento',
         p: [
           'Se você violar estes Termos ou a lei, ou abusar do Serviço, podemos advertir, restringir recursos, suspender ou encerrar sua conta. Compras e créditos não usados de uma conta encerrada por violação não são reembolsados, salvo obrigação legal em contrário.',
           'Você pode parar de usar o Serviço a qualquer momento e solicitar a exclusão da conta por e-mail (ver Contato). Se um dia descontinuarmos o Serviço, avisaremos com antecedência razoável e, quando viável, reembolsaremos proporcionalmente créditos pagos não usados.',
         ],
       },
       {
-        h: '9. Alterações dos termos',
+        h: '10. Alterações dos termos',
         p: [
           'Podemos atualizar estes Termos. Para mudanças substanciais, tentaremos avisar com pelo menos 14 dias de antecedência no site ou por e-mail. A data de “última atualização” indica sempre a versão vigente.',
         ],
       },
       {
-        h: '10. Lei aplicável e disputas',
+        h: '11. Lei aplicável e disputas',
         p: [
           'Estes Termos são regidos pelas leis do principal local de negócio do operador, sem prejuízo das normas imperativas de proteção ao consumidor do seu país de residência. Em caso de disputa, envie um e-mail primeiro; buscaremos resolver de boa-fé.',
         ],
       },
       {
-        h: '11. Contato',
+        h: '12. Contato',
         p: [
           'Dúvidas sobre estes Termos, cobranças ou reembolsos: support@squishygame.org ou 372509446@qq.com. Costumamos responder em um dia.',
         ],
