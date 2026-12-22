@@ -3,7 +3,7 @@ import type { LegalDoc } from './legal';
 export const tosDocs = {
   en: {
     title: 'Terms of Service',
-    updated: 'Last updated: December 21, 2026',
+    updated: 'Last updated: December 22, 2026',
     sections: [
       {
         h: '1. Acceptance of terms',
@@ -23,7 +23,6 @@ export const tosDocs = {
           'Unlock all premium toys with the All-Access Pass, a one-time purchase.',
           'Create a personalized advent calendar, place digital gifts behind its doors and share it with friends. Gifts are purchased one by one through checkout.',
           'Use Squishy Studio to turn a photo into a 3D squishy toy. Studio purchases grant 3 generations.',
-          'Browse the shop, which links to third-party sellers. Checkout, shipping, returns and customer service for physical toys are handled entirely by those sellers.',
         ],
       },
       {
@@ -48,9 +47,19 @@ export const tosDocs = {
         h: '5. Your content and acceptable use',
         p: [
           'You keep ownership of the photos you upload and of the toys generated from them. You grant us a limited, non-exclusive licence to process them solely to operate the Service (generation, storage, display in your shelf and, when you choose to share, public access through your share link or share code). Shared works can be viewed by anyone with the link or code.',
-          'You agree NOT to upload or generate: content that is illegal; content that infringes others’ rights; sexual, violent or hateful content; sexualized content involving minors; images of real people (including celebrities) used to mislead or without their consent; malware or scraping tools; or anything else we reasonably consider harmful.',
-          'You also agree not to: circumvent payments, usage limits or security measures; create multiple accounts to abuse free draws or credits; resell or commercially exploit the Service; or interfere with its operation.',
-          'We may remove content that breaks these rules and limit, suspend or close the responsible account.',
+          'You agree NOT to upload or generate content in any of the following categories:',
+        ],
+        li: [
+          'Sexual or pornographic content (NSFW), including any sexualized content involving minors.',
+          'Child sexual abuse material (CSAM) or any content that endangers children — zero tolerance.',
+          'Violence or gore, including content that glorifies, promotes or incites violence.',
+          'Hate speech or harassment targeting individuals or groups.',
+          'Deepfakes or impersonation of real people (including celebrities) used to mislead or created without their consent.',
+          'Non-consensual intimate imagery (NCII): nudity, sexual content or “undressing” edits of any real person without their explicit consent.',
+          'Content that infringes copyright, trademark or any other intellectual-property right, including recreations of protected characters or brands.',
+          'Content that is illegal, malicious (malware, scraping tools) or deceptive, or that we otherwise reasonably consider harmful.',
+          'You also agree not to circumvent payments, usage limits or security measures, create multiple accounts to abuse free draws or credits, resell or commercially exploit the Service, or interfere with its operation.',
+          'We enforce these rules through the moderation and reporting process described in section 7: confirmed violations are removed and the responsible account is warned, restricted, suspended or closed.',
         ],
       },
       {
@@ -104,7 +113,7 @@ export const tosDocs = {
   },
   zh: {
     title: '服务条款',
-    updated: '最后更新：2026 年 12 月 21 日',
+    updated: '最后更新：2026 年 12 月 22 日',
     sections: [
       {
         h: '1. 条款的接受',
@@ -122,7 +131,6 @@ export const tosDocs = {
           '通过“全站通行证”（一次性买断）解锁全部付费玩具。',
           '创建个性化的圣诞 advent 日历，把数字礼物放进日历格子并分享给朋友。礼物逐个通过结账购买。',
           '使用捏捏工坊（Squishy Studio）：上传一张照片，由 AI 生成专属 3D 捏捏乐。工坊按次收费，每次购买包含 3 次生成。',
-          '浏览商店：商店仅展示第三方卖家的商品链接。实物玩具的付款、发货、退换与售后均由对应卖家负责。',
         ],
       },
       {
@@ -147,9 +155,19 @@ export const tosDocs = {
         h: '5. 用户内容与行为规范',
         p: [
           '你上传的照片及由其生成的玩具归你所有。你授予我们一项有限的、非独占的许可，仅用于运营本服务（生成、存储、在你的作品架中展示，以及在你选择分享时通过分享链接或分享码提供公开访问）。被分享的作品可通过链接或分享码被任何人查看。',
-          '你同意不上传、不生成以下内容：违法内容；侵犯他人权利的内容；色情、暴力或仇恨内容；涉及未成年人的性化内容；用于误导或未经本人同意的真实人物（包括公众人物）图像；恶意软件或爬虫工具；以及其他我们合理认为有害的内容。',
+          '你同意不上传、不生成下列任何类别的违规内容：',
+        ],
+        li: [
+          '色情或其他性内容（NSFW），包括任何涉及未成年人的性化内容。',
+          '儿童性虐待材料（CSAM）或任何危害儿童的内容——零容忍。',
+          '暴力或血腥内容，包括美化、宣扬或煽动暴力的内容。',
+          '针对个人或群体的仇恨言论或骚扰内容。',
+          '用于误导或未经本人同意的深度伪造（Deepfake）或冒充真实人物（包括公众人物）的内容。',
+          '非自愿私密影像（NCII）：未经本人明确同意，生成任何真实人物的裸露、性内容或“一键脱衣”类修改图。',
+          '侵犯版权、商标或其他知识产权的内容，包括对受保护角色或品牌的再创作。',
+          '违法内容，以及恶意（恶意软件、爬虫工具）、欺骗性或我们合理认为有害的其他内容。',
           '你还同意：不规避支付、次数限制或安全措施；不注册多个账号滥用免费次数或赠送次数；不转售或将本服务用于商业牟利；不干扰本服务的正常运行。',
-          '对于违反上述规则的内容，我们可予以删除，并可对相关账号采取限制、暂停或封禁等措施。',
+          '我们通过第 7 节所述的审核与举报机制执行上述规则：确认违规的内容将被删除，相关账号将被警告、限制、暂停或封禁。',
         ],
       },
       {
@@ -203,7 +221,7 @@ export const tosDocs = {
   },
   ja: {
     title: '利用規約',
-    updated: '最終更新日：2026 年 12 月 21 日',
+    updated: '最終更新日：2026 年 12 月 22 日',
     sections: [
       {
         h: '1. 規約への同意',
@@ -223,7 +241,6 @@ export const tosDocs = {
           '買い切りのオールアクセスパスで、プレミアムトイをすべて解放。',
           'アドベントカレンダーの作成。デジタルギフトをカレンダーの扉に設定し、友人と共有できます。ギフトは決済ページから都度購入されます。',
           'スクイーズスタジオ：写真をアップロードすると AI が 3D スクイーズトイを生成。購入 1 回につき生成 3 回分。',
-          'ショップは第三者販売者へのリンク集です。実物玩具の決済・配送・返品・カスタマーサポートはすべて販売者が担当します。',
         ],
       },
       {
@@ -248,9 +265,19 @@ export const tosDocs = {
         h: '5. ユーザーコンテンツと禁止事項',
         p: [
           'アップロードした写真とそこから生成したトイの所有権はあなたにあります。当社は、本サービスの運営に必要な範囲（生成・保存・ギャラリー表示、および共有選択時の共有リンク・共有コード経由の公開アクセス）に限り、これらを処理する非独占的ライセンスを取得します。共有された作品は、リンクまたはコードを知る誰でも閲覧できます。',
-          '違法なコンテンツ、他人の権利を侵害するコンテンツ、性的・暴力的・差別的なコンテンツ、未成年者の性的描写、実在の人物（セレブリティを含む）の同意なき利用や誤導目的の画像、マルウェアやスクレイピングツールなど、有害と合理的に判断されるコンテンツのアップロード・生成を禁止します。',
+          '以下のいずれかのカテゴリーに該当するコンテンツのアップロード・生成を禁止します。',
+        ],
+        li: [
+          '性的・ポルノ的なコンテンツ（NSFW）。未成年者の性的描写を含む一切のコンテンツを含みます。',
+          '児童性的虐待素材（CSAM）や児童の安全を脅かすあらゆるコンテンツは一切禁止（ゼロ・トレランス）です。',
+          '暴力・グロテスクなコンテンツ。暴力を美化・助長・扇動するものを含みます。',
+          '個人または集団に対するヘイトスピーチやハラスメント。',
+          '実在の人物（セレブリティを含む）を誤導目的で、または同意なく合成するディープフェイクやなりすましコンテンツ。',
+          '本人の明示的な同意のない親密な画像（NCII）：実在の人物の裸・性的コンテンツの生成や「服を脱がせる」ような加工。',
+          '著作権・商標などの知的財産権を侵害するコンテンツ。保護されたキャラクターやブランドの再現を含みます。',
+          '違法なコンテンツ、悪意のあるコンテンツ（マルウェア、スクレイピングツール）、欺瞞的なコンテンツ、その他有害と合理的に判断されるコンテンツ。',
           'また、決済・利用制限・セキュリティの回避、無料回数や付与回数を狙った複数アカウントの作成、本サービスの転売・商用利用、運営への妨害も禁止します。',
-          '規約違反のコンテンツは削除し、該当アカウントに対して制限・停止・閉鎖の措置を取ることがあります。',
+          'これらのルールは第 7 条のモデレーション・通報プロセスにより執行されます。違反が確認されたコンテンツは削除され、該当アカウントは警告・制限・停止・閉鎖の対象となります。',
         ],
       },
       {
@@ -304,7 +331,7 @@ export const tosDocs = {
   },
   es: {
     title: 'Términos del Servicio',
-    updated: 'Última actualización: 21 de diciembre de 2026',
+    updated: 'Última actualización: 22 de diciembre de 2026',
     sections: [
       {
         h: '1. Aceptación de los términos',
@@ -324,7 +351,6 @@ export const tosDocs = {
           'Desbloquear todos los juguetes premium con el Pase de Acceso Total, una compra única.',
           'Crear un calendario de adviento personalizado, colocar regalos digitales tras sus puertas y compartirlo con amigos. Los regalos se compran uno a uno en el checkout.',
           'Usar el Squishy Studio: sube una foto y la IA genera un squishy 3D. Cada compra incluye 3 generaciones.',
-          'Explorar la tienda, que enlaza a vendedores externos. El pago, envío, devoluciones y atención al cliente de los juguetes físicos los gestiona íntegramente cada vendedor.',
         ],
       },
       {
@@ -349,9 +375,19 @@ export const tosDocs = {
         h: '5. Tu contenido y uso aceptable',
         p: [
           'Las fotos que subes y los juguetes generados a partir de ellas te pertenecen. Nos concedes una licencia limitada y no exclusiva para procesarlos únicamente para operar el Servicio (generación, almacenamiento, visualización en tu estantería y, si decides compartirlo, acceso público mediante tu enlace o código de compartir). Las obras compartidas pueden ser vistas por cualquiera con el enlace o código.',
-          'Aceptas NO subir ni generar: contenido ilegal; contenido que vulnere derechos ajenos; contenido sexual, violento o de odio; contenido sexualizado de menores; imágenes de personas reales (incluidas celebridades) engañosas o sin su consentimiento; malware ni herramientas de scraping; ni cualquier otro contenido que consideremos razonablemente dañino.',
-          'También aceptas no eludir pagos, límites de uso o medidas de seguridad; no crear varias cuentas para abusar de sorteos o créditos gratuitos; no revender ni explotar comercialmente el Servicio; ni interferir en su funcionamiento.',
-          'Podemos eliminar el contenido que incumpla estas normas y limitar, suspender o cerrar la cuenta responsable.',
+          'Aceptas NO subir ni generar contenido de ninguna de las siguientes categorías:',
+        ],
+        li: [
+          'Contenido sexual o pornográfico (NSFW), incluido cualquier contenido sexualizado de menores.',
+          'Material de abuso sexual infantil (CSAM) o cualquier contenido que ponga en peligro a menores: tolerancia cero.',
+          'Violencia o gore, incluido el contenido que glorifica, promueve o incita a la violencia.',
+          'Discursos de odio o acoso contra personas o grupos.',
+          'Deepfakes o suplantación de personas reales (incluidas celebridades) para engañar o sin su consentimiento.',
+          'Imágenes íntimas sin consentimiento (NCII): desnudos, contenido sexual o ediciones de “desvestir” de cualquier persona real sin su consentimiento explícito.',
+          'Contenido que infrinja derechos de autor, marcas registradas u otros derechos de propiedad intelectual, incluidas recreaciones de personajes o marcas protegidas.',
+          'Contenido ilegal, malintencionado (malware, herramientas de scraping) o engañoso, o cualquier otro contenido que consideremos razonablemente dañino.',
+          'También aceptas no eludir pagos, límites de uso o medidas de seguridad, no crear varias cuentas para abusar de sorteos o créditos gratuitos, no revender ni explotar comercialmente el Servicio, ni interferir en su funcionamiento.',
+          'Aplicamos estas normas mediante el proceso de moderación y denuncia descrito en la sección 7: los contenidos confirmados se eliminan y la cuenta responsable recibe una advertencia, una restricción, una suspensión o un cierre.',
         ],
       },
       {
@@ -405,7 +441,7 @@ export const tosDocs = {
   },
   fr: {
     title: 'Conditions d’Utilisation',
-    updated: 'Dernière mise à jour : 21 décembre 2026',
+    updated: 'Dernière mise à jour : 22 décembre 2026',
     sections: [
       {
         h: '1. Acceptation des conditions',
@@ -425,7 +461,6 @@ export const tosDocs = {
           'Débloquer tous les jouets premium avec le Pass Accès Total, un achat unique.',
           'Créer un calendrier de l’Avent personnalisé, placer des cadeaux numériques derrière ses portes et le partager avec vos amis. Les cadeaux s’achètent un par un au moment du paiement.',
           'Utiliser le Squishy Studio : envoyez une photo et l’IA génère un squishy 3D. Chaque achat comprend 3 générations.',
-          'Parcourir la boutique, qui renvoie vers des vendeurs tiers. Le paiement, l’expédition, les retours et le service client des jouets physiques sont entièrement gérés par ces vendeurs.',
         ],
       },
       {
@@ -450,9 +485,19 @@ export const tosDocs = {
         h: '5. Vos contenus et usage acceptable',
         p: [
           'Les photos que vous envoyez et les jouets générés à partir de celles-ci vous appartiennent. Vous nous accordez une licence limitée et non exclusive pour les traiter uniquement afin d’exploiter le Service (génération, stockage, affichage dans votre étagère et, si vous choisissez de partager, accès public via votre lien ou code de partage). Les œuvres partagées peuvent être consultées par toute personne disposant du lien ou du code.',
-          'Vous acceptez de NE PAS téléverser ni générer : des contenus illégaux ; portant atteinte aux droits d’autrui ; à caractère sexuel, violent ou haineux ; des contenus sexualisés impliquant des mineurs ; des images de personnes réelles (célébrités comprises) trompeuses ou sans consentement ; des logiciels malveillants ou outils d’extraction ; ou tout autre contenu raisonnablement jugé nuisible.',
-          'Vous acceptez également de ne pas contourner les paiements, limites d’usage ou mesures de sécurité ; de créer plusieurs comptes pour abuser des tirages ou crédits gratuits ; de revendre ou d’exploiter commercialement le Service ; ni d’en perturber le fonctionnement.',
-          'Nous pouvons supprimer les contenus qui enfreignent ces règles et limiter, suspendre ou fermer le compte concerné.',
+          'Vous acceptez de NE PAS téléverser ni générer de contenu relevant de l’une des catégories suivantes :',
+        ],
+        li: [
+          'Contenus sexuels ou pornographiques (NSFW), y compris tout contenu sexualisé impliquant des mineurs.',
+          'Matériel d’exploitation sexuelle infantile (CSAM) ou tout contenu mettant en danger des enfants — tolérance zéro.',
+          'Violence ou gore, y compris les contenus qui glorifient, promeuvent ou incitent à la violence.',
+          'Discours haineux ou harcèlement visant des personnes ou des groupes.',
+          'Deepfakes ou usurpation de l’identité de personnes réelles (célébrités comprises) à des fins trompeuses ou sans leur consentement.',
+          'Images intimes sans consentement (NCII) : nudités, contenus sexuels ou retouches de type « déshabillage » de toute personne réelle sans son consentement explicite.',
+          'Contenus portant atteinte au droit d’auteur, aux marques ou à tout autre droit de propriété intellectuelle, y compris les recréations de personnages ou de marques protégés.',
+          'Contenus illégaux, malveillants (logiciels malveillants, outils d’extraction) ou trompeurs, ou tout autre contenu raisonnablement jugé nuisible.',
+          'Vous acceptez également de ne pas contourner les paiements, limites d’usage ou mesures de sécurité, de créer plusieurs comptes pour abuser des tirages ou crédits gratuits, de revendre ou d’exploiter commercialement le Service, ni d’en perturber le fonctionnement.',
+          'Nous appliquons ces règles via le processus de modération et de signalement décrit à la section 7 : les violations confirmées sont supprimées et le compte concerné fait l’objet d’un avertissement, d’une restriction, d’une suspension ou d’une clôture.',
         ],
       },
       {
@@ -506,7 +551,7 @@ export const tosDocs = {
   },
   pt: {
     title: 'Termos de Serviço',
-    updated: 'Última atualização: 21 de dezembro de 2026',
+    updated: 'Última atualização: 22 de dezembro de 2026',
     sections: [
       {
         h: '1. Aceitação dos termos',
@@ -526,7 +571,6 @@ export const tosDocs = {
           'Desbloquear todos os brinquedos premium com o Passe de Acesso Total, uma compra única.',
           'Criar um calendário de advento personalizado, colocar presentes digitais atrás das portas e compartilhar com amigos. Os presentes são comprados um a um no checkout.',
           'Usar o Squishy Studio: envie uma foto e a IA gera um squishy 3D. Cada compra inclui 3 gerações.',
-          'Explorar a loja, que aponta para vendedores terceiros. O pagamento, envio, devoluções e atendimento dos brinquedos físicos são de responsabilidade integral desses vendedores.',
         ],
       },
       {
@@ -551,9 +595,19 @@ export const tosDocs = {
         h: '5. Seu conteúdo e uso aceitável',
         p: [
           'As fotos que você envia e os brinquedos gerados a partir delas pertencem a você. Você nos concede uma licença limitada e não exclusiva para processá-los apenas para operar o Serviço (geração, armazenamento, exibição na sua estante e, se você optar por compartilhar, acesso público por meio do seu link ou código de compartilhamento). Obras compartilhadas podem ser vistas por qualquer pessoa com o link ou código.',
-          'Você concorda em NÃO enviar nem gerar: conteúdo ilegal; que viole direitos de terceiros; conteúdo sexual, violento ou de ódio; conteúdo sexualizado envolvendo menores; imagens de pessoas reais (incluindo celebridades) enganosas ou sem consentimento; malware ou ferramentas de raspagem; ou qualquer outro conteúdo que consideremos razoavelmente prejudicial.',
-          'Você também concorda em não contornar pagamentos, limites de uso ou medidas de segurança; não criar várias contas para abusar de sorteios ou créditos grátis; não revender ou explorar comercialmente o Serviço; nem interferir no seu funcionamento.',
-          'Podemos remover conteúdo que infrinja estas regras e limitar, suspender ou encerrar a conta responsável.',
+          'Você concorda em NÃO enviar nem gerar conteúdo de nenhuma das seguintes categorias:',
+        ],
+        li: [
+          'Conteúdo sexual ou pornográfico (NSFW), incluindo qualquer conteúdo sexualizado envolvendo menores.',
+          'Material de abuso sexual infantil (CSAM) ou qualquer conteúdo que coloque crianças em risco — tolerância zero.',
+          'Violência ou gore, incluindo conteúdo que glorifica, promove ou incita à violência.',
+          'Discurso de ódio ou assédio contra pessoas ou grupos.',
+          'Deepfakes ou personificação de pessoas reais (incluindo celebridades) para enganar ou sem seu consentimento.',
+          'Imagens íntimas sem consentimento (NCII): nudez, conteúdo sexual ou edições de “despir” de qualquer pessoa real sem seu consentimento explícito.',
+          'Conteúdo que viole direitos autorais, marcas registradas ou outros direitos de propriedade intelectual, incluindo recriações de personagens ou marcas protegidas.',
+          'Conteúdo ilegal, malicioso (malware, ferramentas de raspagem) ou enganoso, ou qualquer outro conteúdo que consideremos razoavelmente prejudicial.',
+          'Você também concorda em não contornar pagamentos, limites de uso ou medidas de segurança, não criar várias contas para abusar de sorteios ou créditos grátis, não revender ou explorar comercialmente o Serviço, nem interferir no seu funcionamento.',
+          'Aplicamos estas regras por meio do processo de moderação e denúncia descrito na seção 7: violações confirmadas são removidas e a conta responsável recebe aviso, restrição, suspensão ou encerramento.',
         ],
       },
       {

@@ -15,6 +15,7 @@ import { Route as CodeRouteImport } from './routes/code'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DumplingSquishyRouteImport } from './routes/dumpling-squishy'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -71,6 +72,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DumplingSquishyRoute = DumplingSquishyRouteImport.update({
   id: '/dumpling-squishy',
   path: '/dumpling-squishy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -216,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
@@ -286,6 +294,7 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
   '/dumpling-squishy': typeof DumplingSquishyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/shop': typeof ShopRoute
@@ -323,6 +332,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/pricing'
     | '/privacy'
     | '/robots.txt'
     | '/shop'
@@ -357,6 +367,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/pricing'
     | '/privacy'
     | '/robots.txt'
     | '/shop'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/dashboard'
     | '/dumpling-squishy'
+    | '/pricing'
     | '/privacy'
     | '/robots.txt'
     | '/shop'
@@ -428,6 +440,7 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
   DumplingSquishyRoute: typeof DumplingSquishyRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShopRoute: typeof ShopRoute
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       path: '/dumpling-squishy'
       fullPath: '/dumpling-squishy'
       preLoaderRoute: typeof DumplingSquishyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -715,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
   DumplingSquishyRoute: DumplingSquishyRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShopRoute: ShopRoute,

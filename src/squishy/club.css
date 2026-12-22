@@ -886,20 +886,33 @@
 .legal-related {
   margin-top: 24px;
 }
-.site-foot-badges {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
+.pricing {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
 }
-.site-foot a {
-  display: flex;
-  align-items: center;
+.pricing .panel.info {
+  margin: 0;
 }
-.site-foot img {
-  display: block;
-  height: 30px;
-  width: auto;
-  border-radius: 6px;
+.pricing .panel.info ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  text-align: left;
+}
+.pricing li {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.pricing li b {
+  margin-right: 10px;
+}
+.pricing-note {
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+}
+.pricing a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

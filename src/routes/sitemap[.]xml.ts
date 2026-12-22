@@ -14,6 +14,7 @@ export const Route = createFileRoute('/sitemap.xml')({
             '/',
             '/dumpling-squishy',
             '/create',
+            '/pricing',
             '/shop',
             '/blog',
             '/terms',
