@@ -17,7 +17,7 @@ export const privacyDocs = {
         p: ['Data you provide when registering or purchasing:'],
         li: [
           'Account data: e-mail address, password (stored only as a salted hash). If you sign in with Google: your Google e-mail and basic profile name.',
-          'Order data: purchased item, amount, currency, payment status, date, and the Stripe session/customer identifiers. We never receive or store your full card number — card data is handled by Stripe (see section 4).',
+          'Order data: purchased item, amount, currency, payment status, date, and the payment processor order identifiers. We never receive or store your full card number — card data is handled by our payment processors (see section 4).',
           'Uploads and creations: the photo you upload to the Studio and the 3D toy generated from it, kept in your personal shelf.',
           'Advent content: the calendar titles, notes and gift messages you write, and the share links you create.',
           'Support communications: e-mails you send us.',
@@ -39,7 +39,7 @@ export const privacyDocs = {
           'We do not sell your personal data. We share data only with the following providers, each processing data on our behalf:',
         ],
         li: [
-          'Stripe — payment processing (card data is handled under PCI-DSS and never touches our servers).',
+          'Payment processors (Stripe, Waffo) — payment processing (card data is handled under PCI-DSS and never touches our servers).',
           'Google — sign-in with Google (OAuth profile).',
           'Cloudflare — website hosting, database (D1), file storage (R2) and e-mail delivery.',
           'fal.ai and Google — third-party AI services used to turn your photo into a 3D toy. Your photo is sent to them solely to perform the generation you requested and is not used to train AI models.',
@@ -103,7 +103,7 @@ export const privacyDocs = {
         p: ['你在注册或购买时主动提供的数据：'],
         li: [
           '账号信息：电子邮箱地址、密码（仅以加盐哈希形式存储）。如使用 Google 登录：你的 Google 邮箱与基本资料名称。',
-          '订单与支付信息：所购项目、金额、币种、支付状态、日期，以及 Stripe 会话/客户标识。我们不会收到或存储你的完整银行卡号——卡数据由 Stripe 处理（见第 4 节）。',
+          '订单与支付信息：所购项目、金额、币种、支付状态、日期，以及支付服务商的订单标识。我们不会收到或存储你的完整银行卡号——卡数据由支付服务商（Stripe、Waffo）处理（见第 4 节）。',
           '上传与生成内容：你上传到工坊的照片，以及由其生成的 3D 玩具，保存在你的个人作品架中。',
           '圣诞日历内容：你撰写的日历标题、留言与礼物祝福，以及你创建的分享链接。',
           '客服沟通记录：你发送给我们的电子邮件。',
@@ -125,7 +125,7 @@ export const privacyDocs = {
           '我们不出售你的个人数据。仅与下列代表我们处理数据的服务商共享：',
         ],
         li: [
-          'Stripe —— 支付处理（卡数据按 PCI-DSS 标准处理，不经过我们的服务器）。',
+          '支付服务商（Stripe、Waffo）—— 支付处理（卡数据按 PCI-DSS 标准处理，不经过我们的服务器）。',
           'Google —— Google 登录（OAuth 资料）。',
           'Cloudflare —— 网站托管、数据库（D1）、文件存储（R2）与邮件发送。',
           'fal.ai 与 Google —— 用于将照片转为 3D 玩具的第三方 AI 服务。你的照片仅用于完成你请求的生成任务，不会被用于训练 AI 模型。',
@@ -189,7 +189,7 @@ export const privacyDocs = {
         p: ['登録・購入時にご本人が提供するデータ：'],
         li: [
           'アカウント情報：メールアドレス、パスワード（ソルト付きハッシュのみ保存）。Google ログインの場合：Google のメールアドレスと基本プロフィール名。',
-          '注文・決済情報：購入項目、金額、通貨、支払い状態、日付、Stripe のセッション/顧客識別子。カード番号の全体を取得・保存することはありません（第 4 節参照）。',
+          '注文・決済情報：購入項目、金額、通貨、支払い状態、日付、決済代行業者の注文識別子。カード番号の全体を取得・保存することはありません（第 4 節参照）。',
           'アップロードと生成物：スタジオにアップロードした写真と、そこから生成した 3D トイ。個人のギャラリーに保存されます。',
           'アドベントカレンダーの内容：作成したカレンダーのタイトル、メモ、ギフトメッセージ、共有リンク。',
           'サポート対応記録：当社宛のメール。',
@@ -211,7 +211,7 @@ export const privacyDocs = {
           '当社は個人データを販売しません。データは以下の委託先とのみ共有されます：',
         ],
         li: [
-          'Stripe —— 決済処理（カードデータは PCI-DSS の下で処理され、当社サーバーを経由しません）。',
+          '決済代行業者（Stripe、Waffo）—— 決済処理（カードデータは PCI-DSS の下で処理され、当社サーバーを経由しません）。',
           'Google —— Google ログイン（OAuth プロフィール）。',
           'Cloudflare —— ホスティング、データベース（D1）、ファイルストレージ（R2）、メール送信。',
           'fal.ai および Google —— 写真を 3D トイに変換する第三者 AI サービス。写真はご依頼の生成のためだけに送信され、AI モデルの学習には使用されません。',
@@ -275,7 +275,7 @@ export const privacyDocs = {
         p: ['Datos que facilitas al registrarte o comprar:'],
         li: [
           'Datos de cuenta: correo electrónico y contraseña (guardada solo como hash con sal). Si inicias sesión con Google: tu correo de Google y tu nombre de perfil básico.',
-          'Datos de pedidos y pagos: artículo comprado, importe, moneda, estado del pago, fecha e identificadores de sesión/cliente de Stripe. Nunca recibimos ni almacenamos tu número completo de tarjeta — Stripe gestiona los datos de tarjeta (ver sección 4).',
+          'Datos de pedidos y pagos: artículo comprado, importe, moneda, estado del pago, fecha e identificadores de pedido del procesador de pagos. Nunca recibimos ni almacenamos tu número completo de tarjeta — los datos de tarjeta los gestionan nuestros procesadores de pagos (ver sección 4).',
           'Subidas y creaciones: la foto que subes al Studio y el juguete 3D generado a partir de ella, guardados en tu estantería personal.',
           'Contenido de adviento: los títulos, notas y mensajes de regalo que escribas, y los enlaces para compartir que crees.',
           'Comunicaciones de soporte: los correos que nos envías.',
@@ -297,7 +297,7 @@ export const privacyDocs = {
           'No vendemos tus datos personales. Solo los compartimos con los siguientes proveedores, que los tratan en nuestro nombre:',
         ],
         li: [
-          'Stripe — procesamiento de pagos (los datos de tarjeta se tratan bajo PCI-DSS y nunca pasan por nuestros servidores).',
+          'Procesadores de pagos (Stripe, Waffo) — procesamiento de pagos (los datos de tarjeta se tratan bajo PCI-DSS y nunca pasan por nuestros servidores).',
           'Google — inicio de sesión con Google (perfil OAuth).',
           'Cloudflare — alojamiento web, base de datos (D1), almacenamiento de archivos (R2) y envío de correo.',
           'fal.ai y Google — servicios de IA de terceros usados para convertir tu foto en un juguete 3D. Tu foto se les envía únicamente para realizar la generación solicitada y no se usa para entrenar modelos de IA.',
@@ -363,7 +363,7 @@ export const privacyDocs = {
         ],
         li: [
           'Données de compte : adresse e-mail et mot de passe (stocké uniquement sous forme de hachage salé). Connexion Google : votre e-mail Google et votre nom de profil de base.',
-          'Données de commande et de paiement : article acheté, montant, devise, statut du paiement, date et identifiants de session/client Stripe. Nous ne recevons ni ne stockons jamais votre numéro de carte complet — les données de carte sont traitées par Stripe (voir section 4).',
+          'Données de commande et de paiement : article acheté, montant, devise, statut du paiement, date et identifiants de commande des prestataires de paiement. Nous ne recevons ni ne stockons jamais votre numéro de carte complet — les données de carte sont traitées par nos prestataires de paiement (voir section 4).',
           'Envois et créations : la photo que vous téléversez dans le Studio et le jouet 3D généré à partir de celle-ci, conservés dans votre étagère personnelle.',
           'Contenu de l’Avent : les titres de calendrier, notes et messages de cadeau que vous rédigez, et les liens de partage que vous créez.',
           'Échanges avec le support : les e-mails que vous nous envoyez.',
@@ -385,7 +385,7 @@ export const privacyDocs = {
           'Nous ne vendons pas vos données personnelles. Nous ne les partageons qu’avec les prestataires suivants, qui les traitent pour notre compte :',
         ],
         li: [
-          'Stripe — traitement des paiements (les données de carte sont traitées selon PCI-DSS et ne transitent jamais par nos serveurs).',
+          'Prestataires de paiement (Stripe, Waffo) — traitement des paiements (les données de carte sont traitées selon PCI-DSS et ne transitent jamais par nos serveurs).',
           'Google — connexion avec Google (profil OAuth).',
           'Cloudflare — hébergement du site, base de données (D1), stockage de fichiers (R2) et envoi d’e-mails.',
           'fal.ai et Google — services d’IA tiers utilisés pour transformer votre photo en jouet 3D. Votre photo ne leur est envoyée que pour réaliser la génération demandée et n’est pas utilisée pour entraîner des modèles d’IA.',
@@ -449,7 +449,7 @@ export const privacyDocs = {
         p: ['Dados que você fornece ao se registrar ou comprar:'],
         li: [
           'Dados da conta: e-mail e senha (armazenada apenas como hash com sal). Login com Google: seu e-mail do Google e nome básico do perfil.',
-          'Dados de pedidos e pagamentos: item comprado, valor, moeda, status do pagamento, data e identificadores de sessão/cliente do Stripe. Nunca recebemos nem armazenamos o número completo do seu cartão — os dados do cartão são tratados pelo Stripe (ver seção 4).',
+          'Dados de pedidos e pagamentos: item comprado, valor, moeda, status do pagamento, data e identificadores de pedido dos processadores de pagamento. Nunca recebemos nem armazenamos o número completo do seu cartão — os dados do cartão são tratados pelos nossos processadores de pagamento (ver seção 4).',
           'Envios e criações: a foto que você envia ao Studio e o brinquedo 3D gerado a partir dela, guardados na sua estante pessoal.',
           'Conteúdo do advento: os títulos de calendário, notas e mensagens de presente que você escreve, e os links de compartilhamento que você cria.',
           'Comunicações de suporte: os e-mails que você nos envia.',
@@ -471,7 +471,7 @@ export const privacyDocs = {
           'Não vendemos seus dados pessoais. Compartilhamos apenas com os seguintes provedores, que os tratam em nosso nome:',
         ],
         li: [
-          'Stripe — processamento de pagamentos (dados de cartão são tratados sob PCI-DSS e nunca passam pelos nossos servidores).',
+          'Processadores de pagamento (Stripe, Waffo) — processamento de pagamentos (dados de cartão são tratados sob PCI-DSS e nunca passam pelos nossos servidores).',
           'Google — login com Google (perfil OAuth).',
           'Cloudflare — hospedagem do site, banco de dados (D1), armazenamento de arquivos (R2) e envio de e-mails.',
           'fal.ai e Google — serviços de IA de terceiros usados para transformar sua foto em um brinquedo 3D. Sua foto é enviada apenas para realizar a geração solicitada e não é usada para treinar modelos de IA.',

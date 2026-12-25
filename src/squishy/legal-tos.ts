@@ -36,7 +36,7 @@ export const tosDocs = {
       {
         h: '4. Payments, credits and refunds',
         p: [
-          'Prices are shown at checkout and charged in USD through Stripe, our payment processor. We never receive or store your full card number.',
+          'Prices are shown at checkout and charged in USD by our payment processors (Stripe or Waffo). We never receive or store your full card number.',
           'Studio credits: each purchase grants 3 generations. A credit is consumed when a generation completes; if a generation fails technically, the credit is automatically returned. Unused credits remain valid while your account is active.',
           'Draw packs are consumed as used. The Pass is a one-time unlock valid for as long as we operate the Service. Advent gifts are one-time purchases; a gift becomes claimable by the recipient after payment and cannot be refunded once delivered or opened.',
           'Because all products are digital and delivered immediately, purchases are generally non-refundable, except: duplicate or erroneous charges (full refund); Studio credits entirely unused within 7 days of purchase (full refund); and any statutory withdrawal rights that apply in your country (e.g. EU/UK 14-day right of withdrawal), which are unaffected by these Terms.',
@@ -144,7 +144,7 @@ export const tosDocs = {
       {
         h: '4. 收费、次数与退款规则',
         p: [
-          '价格以结账页展示为准，以美元计价，由我们的支付服务商 Stripe 处理扣款。我们不会收到或存储你的完整银行卡号。',
+          '价格以结账页展示为准，以美元计价，由我们的支付服务商（Stripe 或 Waffo）处理扣款。我们不会收到或存储你的完整银行卡号。',
           '工坊生成次数：每次购买包含 3 次生成。生成成功即消耗一次；如生成因技术原因失败，次数会自动退回。未使用的次数在账号存续期间一直有效。',
           '抽次包按使用消耗。通行证为一次性买断，在本服务运营期间持续有效。圣诞日历礼物为一次性购买；付款后礼物即可被收件人领取，一经送达或打开不支持退款。',
           '所有商品均为即时交付的数字内容，因此购买原则上不予退款，但以下情形除外：重复扣款或计费错误（全额退款）；工坊次数购买后 7 天内完全未使用（全额退款）；以及你所在国家法律赋予的法定撤销权（如欧盟/英国 14 天冷静期），该等权利不因本条款受影响。',
@@ -254,7 +254,7 @@ export const tosDocs = {
       {
         h: '4. 課金、回数および返金',
         p: [
-          '価格は決済画面に表示され、米ドルで決済されます。決済は Stripe が処理し、当社がカード番号の全体を取得・保存することはありません。',
+          '価格は決済画面に表示され、米ドルで決済されます。決済は当社の決済代行業者（Stripe または Waffo）が処理し、当社がカード番号の全体を取得・保存することはありません。',
           'スタジオ生成回数：購入 1 回につき 3 回。生成が完了すると 1 回消費されます。技術的な故障で生成が失敗した場合、回数は自動的に返還されます。未使用の回数はアカウントが有効な間、失効しません。',
           '抽選パックは使用分だけ消費されます。パスは当社が本サービスを運営する限り有効な買い切りです。アドベントギフトは都度購入であり、支払後に受取人が受け取れる状態になった時点で、配送または開封後の返金はできません。',
           'すべての商品は即時提供のデジタルコンテンツのため、原則として返金対象外です。ただし、重複請求・誤請求（全額返金）、スタジオ回数購入後 7 日以内の未使用（全額返金）、およびお住まいの国の法定解約権（例：EU/UK の 14 日間クーリングオフ）は、本規約によっても影響を受けません。',
@@ -364,7 +364,7 @@ export const tosDocs = {
       {
         h: '4. Pagos, créditos y reembolsos',
         p: [
-          'Los precios se muestran en el checkout y se cobran en USD a través de Stripe, nuestro procesador de pagos. Nunca recibimos ni almacenamos tu número completo de tarjeta.',
+          'Los precios se muestran en el checkout y se cobran en USD por nuestros procesadores de pagos (Stripe o Waffo). Nunca recibimos ni almacenamos tu número completo de tarjeta.',
           'Créditos del Studio: cada compra incluye 3 generaciones. Se consume un crédito al completarse una generación; si una generación falla por motivos técnicos, el crédito se devuelve automáticamente. Los créditos no usados no caducan mientras la cuenta esté activa.',
           'Los paquetes de sorteos se consumen al usarse. El Pase es un desbloqueo único válido mientras operemos el Servicio. Los regalos de adviento son compras únicas; tras el pago el destinatario puede reclamarlos y no admiten reembolso una vez entregados o abiertos.',
           'Al tratarse de productos digitales de entrega inmediata, las compras en general no son reembolsables, salvo: cargos duplicados o erróneos (reembolso total); créditos del Studio sin usar dentro de los 7 días tras la compra (reembolso total); y los derechos de desistimiento legales de tu país (p. ej., 14 días en la UE/Reino Unido), que no quedan afectados por estos Términos.',
@@ -474,7 +474,7 @@ export const tosDocs = {
       {
         h: '4. Paiements, crédits et remboursements',
         p: [
-          'Les prix sont indiqués au moment du paiement et facturés en USD via Stripe, notre prestataire de paiement. Nous ne recevons ni ne stockons jamais votre numéro de carte complet.',
+          'Les prix sont indiqués au moment du paiement et facturés en USD par nos prestataires de paiement (Stripe ou Waffo). Nous ne recevons ni ne stockons jamais votre numéro de carte complet.',
           'Crédits du Studio : chaque achat comprend 3 générations. Un crédit est consommé lorsqu’une génération aboutit ; en cas d’échec technique, le crédit est automatiquement restitué. Les crédits non utilisés restent valables tant que votre compte est actif.',
           'Les packs de tirages sont consommés à l’usage. Le Pass est un déblocage unique valable tant que nous exploitons le Service. Les cadeaux de l’Avent sont des achats uniques ; après paiement, le destinataire peut les réclamer et ils ne sont pas remboursables une fois livrés ou ouverts.',
           'S’agissant de produits numériques à livraison immédiate, les achats ne sont en principe pas remboursables, sauf : double facturation ou erreur (remboursement intégral) ; crédits du Studio totalement inutilisés dans les 7 jours suivant l’achat (remboursement intégral) ; et tout droit de rétractation statutaire applicable dans votre pays (p. ex. 14 jours UE/Royaume-Uni), que ces Conditions ne sauraient affecter.',
@@ -584,7 +584,7 @@ export const tosDocs = {
       {
         h: '4. Pagamentos, créditos e reembolsos',
         p: [
-          'Os preços são exibidos no checkout e cobrados em USD pelo Stripe, nosso processador de pagamentos. Nunca recebemos nem armazenamos o número completo do seu cartão.',
+          'Os preços são exibidos no checkout e cobrados em USD pelos nossos processadores de pagamentos (Stripe ou Waffo). Nunca recebemos nem armazenamos o número completo do seu cartão.',
           'Créditos do Studio: cada compra inclui 3 gerações. Um crédito é consumido quando uma geração é concluída; se uma geração falhar por motivo técnico, o crédito é devolvido automaticamente. Créditos não usados não expiram enquanto a conta estiver ativa.',
           'Pacotes de sorteios são consumidos conforme o uso. O Passe é um desbloqueio único válido enquanto operarmos o Serviço. Presentes de advento são compras únicas; após o pagamento o destinatário pode resgatá-los e não há reembolso após entrega ou abertura.',
           'Por serem produtos digitais de entrega imediata, as compras em geral não são reembolsáveis, exceto: cobranças duplicadas ou errôneas (reembolso integral); créditos do Studio totalmente não usados em até 7 dias após a compra (reembolso integral); e direitos legais de arrependimento do seu país (p. ex., 14 dias na UE/Reino Unido), que não são afetados por estes Termos.',

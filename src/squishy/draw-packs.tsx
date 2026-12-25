@@ -137,7 +137,7 @@ export function Packs({
           >
             <IconLock />
             {busy
-              ? tr('Opening Stripe…')
+              ? tr('Opening checkout…')
               : tr('Buy') +
                 ' ' +
                 packs[active].count +
@@ -147,7 +147,7 @@ export function Packs({
                 usd(packs[active].cents)}
           </button>
           {!wallet.checkout && (
-            <p>{tr('Stripe checkout is currently unavailable.')}</p>
+            <p>{tr('Checkout is currently unavailable.')}</p>
           )}
           {error && <p role="alert">{error}</p>}
         </>

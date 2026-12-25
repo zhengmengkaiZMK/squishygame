@@ -54,9 +54,7 @@
   "One-time payment in USD · No subscription": "Pago único en USD, sin suscripción",
   "Each draw has a 1 in 3 chance. Boxes can be empty and toys can repeat. Virtual toys have no cash or transfer value.": "Probabilidad de 1 entre 3. Puede tocarte una caja vacía o un modelo repetido. Los juguetes virtuales no se transfieren ni se canjean por dinero.",
   "See all draw odds": "Ver probabilidades",
-  "Opening Stripe…": "Abriendo Stripe…",
   "draws ·": "intentos ·",
-  "Stripe checkout is currently unavailable.": "Stripe no está disponible ahora.",
   "Sign up or log in to buy draws for your account.": "Regístrate o entra para comprar intentos.",
   "Play": "Jugar",
   "Rarity guide": "Rarezas",
@@ -508,7 +506,6 @@
   "Rare toys, draw packs and gifts are separate.": "Los modelos raros, sorteos y regalos van aparte.",
   "Save your pass on your dashboard to play on other devices.": "Guarda el pase en tu perfil para jugar en otros dispositivos.",
   "Checkout canceled.": "Pago cancelado.",
-  "One payment in USD via Stripe. No account required.": "Pago único en USD con Stripe. Sin registro.",
   "Checking access…": "Comprobando acceso…",
   "Save pass to my account": "Guardar pase en mi cuenta",
   "Restored on this browser": "Restaurado en este navegador",
@@ -704,7 +701,6 @@
   "Rare digital gift": "Regalo digital raro",
   "Both are digital: the toy plays in the browser and nothing is shipped.": "Ambos son digitales: el juguete se juega en el navegador y no se envía nada.",
   "Refunds and charges": "Reembolsos y cargos",
-  "All prices are in USD and charged through Stripe at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.": "Todos los precios están en USD y se cobran con Stripe al pagar. Los cargos duplicados y los créditos del Studio sin usar dentro de 7 días se reembolsan íntegramente; las demás compras digitales no suelen reembolsarse por entregarse al instante.",
   "Full payment and refund details are in the Terms of Service.": "Los detalles completos de pagos y reembolsos están en los Términos del Servicio.",
   "The Squishy shop is empty right now — nothing is on sale. Play free 3D squishy games in your browser instead.": "La tienda Squishy está vacía por ahora — no hay nada a la venta. Mientras tanto, juega gratis a juegos de squishies 3D en tu navegador.",
   "Nothing here yet": "Aún no hay nada aquí",
@@ -721,5 +717,9 @@
   "Waffo product ID": "ID de producto de Waffo",
   "Waffo debug mode": "Modo de depuración de Waffo",
   "Off": "Apagado",
-  "On (accept sandbox callbacks)": "Encendido (acepta devoluciones de llamada de sandbox)"
+  "On (accept sandbox callbacks)": "Encendido (acepta devoluciones de llamada de sandbox)",
+  "All prices are in USD and charged at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.": "Todos los precios están en USD y se cobran al pagar. Los cargos duplicados y los créditos del Studio sin usar dentro de 7 días se reembolsan íntegramente; las demás compras digitales no suelen reembolsarse por entregarse al instante.",
+  "Opening checkout…": "Abriendo el pago…",
+  "Checkout is currently unavailable.": "El pago no está disponible actualmente.",
+  "One payment in USD. No account required.": "Un pago en USD. No se requiere cuenta."
 }

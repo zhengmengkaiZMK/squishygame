@@ -54,9 +54,7 @@
   "One-time payment in USD · No subscription": "美元一次性付款，无订阅",
   "Each draw has a 1 in 3 chance. Boxes can be empty and toys can repeat. Virtual toys have no cash or transfer value.": "每次有 1/3 的机会中奖，可能抽空或抽到重复款。虚拟玩具不能兑现或转赠。",
   "See all draw odds": "查看全部概率",
-  "Opening Stripe…": "正在打开 Stripe…",
   "draws ·": "次 ·",
-  "Stripe checkout is currently unavailable.": "Stripe 暂时无法结账。",
   "Sign up or log in to buy draws for your account.": "注册或登录后即可购买次数包。",
   "Play": "玩一玩",
   "Rarity guide": "稀有图鉴",
@@ -517,7 +515,6 @@
   "Rare toys, draw packs and gifts are separate.": "稀有款、盲盒次数包和送礼另计。",
   "Save your pass on your dashboard to play on other devices.": "在个人中心保存畅玩卡，换设备也能玩。",
   "Checkout canceled.": "已取消支付。",
-  "One payment in USD via Stripe. No account required.": "Stripe 美元一次性付款，无需注册。",
   "Checking access…": "正在检查解锁状态…",
   "Save pass to my account": "保存畅玩卡到我的账户",
   "Restored on this browser": "已在此浏览器恢复",
@@ -713,7 +710,6 @@
   "Rare digital gift": "稀有数字礼物",
   "Both are digital: the toy plays in the browser and nothing is shipped.": "均为数字礼物：玩具在浏览器里玩，不发货。",
   "Refunds and charges": "退款与扣费",
-  "All prices are in USD and charged through Stripe at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.": "所有价格均以美元计价，结账时通过 Stripe 扣款。重复扣费和 7 天内完全未使用的工坊额度全额退款；其他数字商品因即时交付，一般不予退款。",
   "Full payment and refund details are in the Terms of Service.": "完整的付款与退款条款见服务条款。",
   "The Squishy shop is empty right now — nothing is on sale. Play free 3D squishy games in your browser instead.": "Squishy 商店暂时空置——当前没有在售商品。欢迎先在浏览器里免费玩 3D 捏捏乐游戏。",
   "Nothing here yet": "这里还什么都没有",
@@ -721,5 +717,9 @@
   "Play free squishy games": "免费玩捏捏乐游戏",
   "Waffo debug mode": "Waffo 调试模式",
   "Off": "关闭",
-  "On (accept sandbox callbacks)": "开启（接受沙箱回调）"
+  "On (accept sandbox callbacks)": "开启（接受沙箱回调）",
+  "All prices are in USD and charged at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.": "所有价格均以美元计价，结账时扣款。重复扣费和 7 天内完全未使用的工坊额度全额退款；其他数字商品因即时交付，一般不予退款。",
+  "Opening checkout…": "正在打开结账页面…",
+  "Checkout is currently unavailable.": "结账功能暂时不可用。",
+  "One payment in USD. No account required.": "一次性美元付款，无需注册。"
 }

@@ -316,7 +316,7 @@ export function PassDialog({
                     {tr('Unlock all · {0}', usd(passCents))}
                   </button>
                   <small>
-                    {tr('One payment in USD via Stripe. No account required.')}
+                    {tr('One payment in USD. No account required.')}
                   </small>
                 </>
               ) : !error ? (

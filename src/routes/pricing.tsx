@@ -166,7 +166,7 @@ function Pricing() {
         <h2>{tr('Refunds and charges')}</h2>
         <p>
           {tr(
-            'All prices are in USD and charged through Stripe at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.'
+            'All prices are in USD and charged at checkout. Duplicate charges and entirely unused Studio credits within 7 days are fully refunded; other digital purchases are generally non-refundable because they are delivered immediately.'
           )}
         </p>
         <p>
