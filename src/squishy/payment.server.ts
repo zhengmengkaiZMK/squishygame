@@ -42,10 +42,21 @@ export async function waffoClient(): Promise<WaffoPancake | null> {
   if (!merchantId || !privateKey) return null;
   const signature = merchantId + '|' + privateKey;
   if (!waffoCache || waffoCache.signature !== signature) {
-    waffoCache = {
-      signature,
-      client: new WaffoPancake({ merchantId, privateKey }),
-    };
+    try {
+      waffoCache = {
+        signature,
+        client: new WaffoPancake({ merchantId, privateKey }),
+      };
+    } catch (error) {
+      // The SDK validates ID formats at construction (e.g. MER_/PROD_
+      // prefixes); a malformed setting must degrade to "channel not ready"
+      // instead of crashing every checkout and webhook request.
+      logOperationalEvent.error(
+        'Waffo client rejected its configuration:',
+        error
+      );
+      return null;
+    }
   }
   return waffoCache.client;
 }
