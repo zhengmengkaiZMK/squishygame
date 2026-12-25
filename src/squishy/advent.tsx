@@ -29,7 +29,7 @@ type Board = {
   doors: number;
   today: number;
   gifts: { door: number; paid: number; opened: number }[];
-  mode: 'demo' | 'stripe' | 'off';
+  mode: 'demo' | 'stripe' | 'waffo' | 'off';
 };
 type Gift = { sender: string; note: string; toy: string };
 async function api<T>(data: object): Promise<T> {

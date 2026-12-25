@@ -709,5 +709,14 @@
   "The Squishy shop is empty right now — nothing is on sale. Play free 3D squishy games in your browser instead.": "La boutique Squishy est vide pour le moment — rien n'est en vente. Jouez gratuitement aux jeux de squishies 3D dans votre navigateur en attendant.",
   "Nothing here yet": "Rien pour l'instant",
   "We are restocking the shop. Check back soon, or squeeze a free toy right now.": "La boutique est en cours de réapprovisionnement. Revenez bientôt, ou serrez un jouet gratuit tout de suite.",
-  "Play free squishy games": "Jouer aux jeux de squishies gratuits"
+  "Play free squishy games": "Jouer aux jeux de squishies gratuits",
+  "Payment channels": "Canaux de paiement",
+  "Checkout runs on the default channel below (Waffo first). Waffo product IDs come from the Waffo Pancake dashboard; prices must match exactly.": "Le paiement passe par le canal par défaut ci-dessous (Waffo en premier). Les ID de produit Waffo viennent du tableau de bord Waffo Pancake ; les prix doivent correspondre exactement.",
+  "Default payment channel": "Canal de paiement par défaut",
+  "Default (Waffo first)": "Par défaut (Waffo d'abord)",
+  "Waffo merchant ID": "ID marchand Waffo",
+  "Waffo RSA private key": "Clé privée RSA Waffo",
+  "Saved — leave blank to keep it": "Enregistrée — laissez vide pour la conserver",
+  "Not set": "Non défini",
+  "Waffo product ID": "ID de produit Waffo"
 }

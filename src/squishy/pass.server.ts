@@ -5,6 +5,11 @@ import { auth } from '@/auth/auth';
 import { serverEnv } from '@/env/server';
 import { base, passCents, passToys } from './catalog';
 import { stripeClient } from './draw-payment.server';
+import {
+  pickPaymentChannel,
+  startWaffoCheckout,
+  type WaffoOrderData,
+} from './payment.server';
 import { codes, pageUrl } from './language';
 
 const product = 'squishy-regular-pass';
@@ -83,6 +88,30 @@ export async function settlePass(s: Stripe.Checkout.Session) {
         intent,
         s.id,
         s.client_reference_id,
+        passCents
+      )
+      .first();
+  return !!row;
+}
+
+/**
+ * Settle a Waffo pass order from a verified OrderCompleted webhook.
+ * Waffo has no server-to-server session lookup, so the buyer's email from
+ * the event stands in for the Stripe customer_details email.
+ */
+export async function settlePassWaffo(order: WaffoOrderData) {
+  if (!order.purchase) return false;
+  if (order.priceCents !== passCents || order.currency !== 'USD') return false;
+  const reference = order.metadata.reference;
+  if (!reference) return false;
+  const row =
+    await env.DB.prepare(`UPDATE pass_order SET state=CASE WHEN state='refunded' THEN state ELSE 'paid' END,email_hash=?,payment_intent=?
+ WHERE purchase=? AND reference=? AND price_cents=? AND state IN ('pending','paid','refunded') RETURNING purchase`)
+      .bind(
+        await emailHash(order.buyerEmail),
+        order.paymentId,
+        order.purchase,
+        reference,
         passCents
       )
       .first();
@@ -182,7 +211,12 @@ export async function handlePass(request: Request) {
         .bind(data.order, user, device)
         .first<{ purchase: string; state: string }>();
       if (!order) return reply({}, 404);
-      const stripe = order.state === 'pending' && stripeClient();
+      // Only Stripe purchases carry a cs_… session id to poll; Waffo orders
+      // settle through the /api/webhooks/waffo route instead.
+      const stripe =
+        order.state === 'pending' &&
+        /^cs_/.test(order.purchase) &&
+        stripeClient();
       if (stripe) {
         const payment = await stripe.checkout.sessions
           .retrieve(order.purchase)
@@ -222,45 +256,70 @@ export async function handlePass(request: Request) {
       .run();
     return status();
   }
-  const stripe = stripeClient();
-  if (!stripe) return reply({}, 503);
+  const channel = await pickPaymentChannel('WAFFO_PRODUCT_PASS');
+  if (!channel) return reply({}, 503);
   if (!device) device = await issue();
   const destination =
     base + pageUrl('/', data.locale) + '#pass?toy=' + data.toy;
+  const stripe = channel === 'stripe' ? stripeClient() : null;
+  if (channel === 'stripe' && !stripe) return reply({}, 503);
   try {
-    const checkout = await stripe.checkout.sessions.create(
-      {
-        mode: 'payment',
+    let purchase = '';
+    let url: string | null = null;
+    if (channel === 'waffo') {
+      purchase = crypto.randomUUID();
+      url = await startWaffoCheckout({
+        productSettingKey: 'WAFFO_PRODUCT_PASS',
+        purchase,
+        amountCents: passCents,
+        currency: 'USD',
+        metadata: {
+          product,
+          reference: data.id,
+          ...(user ? { userId: user } : {}),
+        },
+        successUrl: destination + '&order=' + data.id,
+        buyerEmail: session?.user.email ?? undefined,
+        buyerIdentity: user ?? device,
         locale: data.locale,
-        payment_method_types: ['card'],
-        client_reference_id: data.id,
-        metadata: { product },
-        customer_email: session?.user.email,
-        line_items: [
-          {
-            quantity: 1,
-            price_data: {
-              currency: 'usd',
-              unit_amount: passCents,
-              product_data: {
-                name: 'Squishy Pass',
-                description: description[data.locale],
+      });
+    } else if (stripe) {
+      const checkout = await stripe.checkout.sessions.create(
+        {
+          mode: 'payment',
+          locale: data.locale,
+          payment_method_types: ['card'],
+          client_reference_id: data.id,
+          metadata: { product },
+          customer_email: session?.user.email,
+          line_items: [
+            {
+              quantity: 1,
+              price_data: {
+                currency: 'usd',
+                unit_amount: passCents,
+                product_data: {
+                  name: 'Squishy Pass',
+                  description: description[data.locale],
+                },
               },
             },
-          },
-        ],
-        success_url: destination + '&order=' + data.id,
-        cancel_url: destination + '&cancel=1',
-      },
-      { idempotencyKey: 'pass-' + (user ?? device) + '-' + data.id }
-    );
-    if (!checkout.url) return reply({}, 503);
+          ],
+          success_url: destination + '&order=' + data.id,
+          cancel_url: destination + '&cancel=1',
+        },
+        { idempotencyKey: 'pass-' + (user ?? device) + '-' + data.id }
+      );
+      purchase = checkout.id;
+      url = checkout.url;
+    }
+    if (!url) return reply({}, 503);
     const row = await db
       .prepare(`INSERT INTO pass_order(purchase,reference,device,user_id,price_cents) VALUES (?,?,?,?,?)
   ON CONFLICT(purchase) DO UPDATE SET purchase=excluded.purchase WHERE pass_order.device=excluded.device AND pass_order.state='pending' RETURNING purchase`)
-      .bind(checkout.id, data.id, device, user, passCents)
+      .bind(purchase, data.id, device, user, passCents)
       .first();
-    if (row) return reply({ url: checkout.url });
+    if (row) return reply({ url });
   } catch {
     /* Do not expose provider errors. */
   }

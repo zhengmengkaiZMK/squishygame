@@ -11,14 +11,18 @@ import {
 } from './studio-queue.server';
 import { stripeClient } from './draw-payment.server';
 import { buyStudio, settleStudio } from './studio-payment.server';
+import { paymentsAvailable, pickPaymentChannel } from './payment.server';
 
 const job = z.object({ id: z.uuid() });
 const input = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('status'),
+    // Stripe session ids (cs_…) or Waffo purchase UUIDs from the #order hash.
     order: z
       .string()
-      .regex(/^cs_[\w]{5,220}$/)
+      .regex(
+        /^(cs_[\w]{5,220}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/
+      )
       .optional(),
   }),
   z.object({ action: z.literal('samples') }),
@@ -128,7 +132,7 @@ export async function handleStudio(request: Request) {
         admin: !!admin,
         examples,
         active: configured(),
-        checkout: enabled && !!stripeClient(),
+        checkout: enabled && (await paymentsAvailable()),
       };
       if (!user) return reply({ ...info, credits: 0, jobs: [] });
       let paid = false;
@@ -140,10 +144,14 @@ export async function handleStudio(request: Request) {
           .bind(user.id, data.order)
           .first<{ state: string }>();
         paid = order?.state === 'paid';
+        // Only Stripe purchases carry a cs_… session id to poll; Waffo
+        // orders settle through the /api/webhooks/waffo route instead.
         const stripe = stripeClient();
-        if (stripe && order?.state === 'pending') {
-          const session = await stripe.checkout.sessions.retrieve(data.order);
-          if (session.payment_status === 'paid')
+        if (stripe && order?.state === 'pending' && /^cs_/.test(data.order)) {
+          const session = await stripe.checkout.sessions
+            .retrieve(data.order)
+            .catch(() => null);
+          if (session && session.payment_status === 'paid')
             paid = await settleStudio(session);
         }
       }
@@ -169,12 +177,10 @@ export async function handleStudio(request: Request) {
     if (!user) return bad(401);
     if (data.action === 'checkout') {
       if (!enabled || (await studioKeyStatus()) !== 'ok') return bad(503);
-      const href = await buyStudio(
-        user.id,
-        data.id,
-        data.locale,
-        data.referral
-      );
+      const channel = await pickPaymentChannel('WAFFO_PRODUCT_STUDIO');
+      const href = channel
+        ? await buyStudio(user.id, data.id, data.locale, data.referral, channel)
+        : null;
       return href ? reply({ url: href }) : bad(503);
     }
     if (!configured()) return bad(503);

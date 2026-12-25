@@ -709,5 +709,14 @@
   "The Squishy shop is empty right now — nothing is on sale. Play free 3D squishy games in your browser instead.": "Squishy ショップは現在準備中です。販売中の商品はありません。まずはブラウザーで 3D スクイッシーゲームを無料でどうぞ。",
   "Nothing here yet": "まだ何もありません",
   "We are restocking the shop. Check back soon, or squeeze a free toy right now.": "ショップは入荷準備中です。また後で遊びに来てください。まずは無料のトイをぎゅっと潰してみて。",
-  "Play free squishy games": "無料でスクイッシーゲームを遊ぶ"
+  "Play free squishy games": "無料でスクイッシーゲームを遊ぶ",
+  "Payment channels": "決済チャネル",
+  "Checkout runs on the default channel below (Waffo first). Waffo product IDs come from the Waffo Pancake dashboard; prices must match exactly.": "Checkout runs on the default channel below (Waffo first). Waffo product IDs come from the Waffo Pancake dashboard; prices must match exactly.",
+  "Default payment channel": "既定の決済チャネル",
+  "Default (Waffo first)": "デフォルト（Waffo優先）",
+  "Waffo merchant ID": "Waffo マーチャント ID",
+  "Waffo RSA private key": "Waffo RSA 秘密鍵",
+  "Saved — leave blank to keep it": "保存済み — 空欄のままで変更なし",
+  "Not set": "未設定",
+  "Waffo product ID": "Waffo 商品 ID"
 }

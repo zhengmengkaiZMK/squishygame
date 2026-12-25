@@ -5,6 +5,7 @@ import { serverEnv } from '@/env/server';
 import { themes, prizeAt, ticketCount } from './rarity';
 import type { Wallet, Outcome } from './draw';
 import { startPack } from './draw-payment.server';
+import { paymentsAvailable, pickPaymentChannel } from './payment.server';
 
 const input = z.discriminatedUnion('action', [
   z.object({
@@ -70,9 +71,7 @@ async function wallet(
     collection: [],
     credits: 0,
     unclaimed: !user && !trial?.user_id ? (trial?.prize ?? null) : null,
-    checkout: !!(
-      serverEnv.STRIPE_SECRET_KEY && serverEnv.STRIPE_WEBHOOK_SECRET
-    ),
+    checkout: await paymentsAvailable(),
   };
   if (user) {
     const [balance, owned] = await db.batch<Record<string, unknown>>([
@@ -154,7 +153,12 @@ export async function handleDraw(request: Request) {
   if (data.action === 'checkout') {
     if (!user) return reply({ error: 'Log in to buy a pack.' }, 401);
     try {
-      const link = await startPack(user, data.count, data.id);
+      const channel = await pickPaymentChannel(
+        'WAFFO_PRODUCT_PACK_' + data.count
+      );
+      const link = channel
+        ? await startPack(user, data.count, data.id, channel)
+        : null;
       if (link) return reply({ url: link });
     } catch {
       /* No credit is issued without the signed checkout event. */

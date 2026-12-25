@@ -322,8 +322,14 @@ export function Studio() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
   const [mode, key] = hash.split('=');
+  // Stripe session ids (cs_…) or Waffo purchase UUIDs from the #order hash.
   const order =
-    mode === 'order' && /^cs_\w{5,220}$/.test(key) ? key : undefined;
+    mode === 'order' &&
+    /^(cs_\w{5,220}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(
+      key
+    )
+      ? key
+      : undefined;
   const { data, refetch, isError } = useStudio(order);
   const [image, photo] = useState('');
   // Keep the resized draft in this tab only during sign-in or checkout.

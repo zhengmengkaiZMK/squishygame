@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import Stripe from 'stripe';
 import { serverEnv } from '@/env/server';
+import { startWaffoCheckout } from './payment.server';
 import { base } from './catalog';
 import { packs } from './draw';
 
@@ -14,11 +15,39 @@ export function stripeClient() {
 export async function startPack(
   user: string,
   count: number,
-  requestId: string
+  requestId: string,
+  channel: 'stripe' | 'waffo'
 ) {
-  const stripe = stripeClient();
   const pack = packs.find((p) => p.count === count);
-  if (!pack || !stripe) return null;
+  if (!pack) return null;
+  if (channel === 'waffo') {
+    // Waffo orders are settled by the /api/webhooks/waffo route; the purchase
+    // id is our own reference (orderMerchantExternalId), so the browser can
+    // poll draw status the same way it does for Stripe sessions.
+    const purchase = crypto.randomUUID();
+    const url = await startWaffoCheckout({
+      productSettingKey: 'WAFFO_PRODUCT_PACK_' + count,
+      purchase,
+      amountCents: pack.cents,
+      currency: 'USD',
+      metadata: {
+        product: 'squishy-draw-pack',
+        quantity: String(count),
+        userId: user,
+      },
+      successUrl: base + '/#draw?order=' + purchase,
+      buyerIdentity: user,
+    });
+    if (!url) return null;
+    await env.DB.prepare(
+      'INSERT INTO draw_order(purchase,user_id,quantity,price_cents) VALUES(?,?,?,?) ON CONFLICT(purchase) DO NOTHING'
+    )
+      .bind(purchase, user, count, pack.cents)
+      .run();
+    return url;
+  }
+  const stripe = stripeClient();
+  if (!stripe) return null;
   const session = await stripe.checkout.sessions.create(
     {
       mode: 'payment',
@@ -83,6 +112,32 @@ export async function settlePack(
     "UPDATE draw_order SET state='paid' WHERE purchase=? AND user_id=? AND quantity=? AND price_cents=? AND state IN ('pending','paid') RETURNING purchase"
   )
     .bind(session.id, session.client_reference_id, pack.count, pack.cents)
+    .first();
+  return !!row;
+}
+
+/**
+ * Settle a Waffo draw-pack order from a verified OrderCompleted webhook.
+ * Idempotent: the conditional UPDATE only flips a pending order once.
+ */
+export async function settlePackWaffo(order: {
+  purchase: string | null;
+  priceCents: number | null;
+  currency: string;
+  metadata: Record<string, string>;
+  userId: string | null;
+}) {
+  if (!order.purchase) return false;
+  const count = Number(order.metadata.quantity);
+  const pack = packs.find((p) => p.count === count);
+  const user = order.userId;
+  if (!pack || !user || !order.priceCents || order.currency !== 'USD')
+    return false;
+  if (order.priceCents !== pack.cents) return false;
+  const row = await env.DB.prepare(
+    "UPDATE draw_order SET state='paid' WHERE purchase=? AND user_id=? AND quantity=? AND price_cents=? AND state IN ('pending','paid') RETURNING purchase"
+  )
+    .bind(order.purchase, user, pack.count, pack.cents)
     .first();
   return !!row;
 }

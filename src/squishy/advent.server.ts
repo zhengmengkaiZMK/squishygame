@@ -7,7 +7,20 @@ import { studioProduct, settleStudio } from './studio-payment.server';
 import { settlePack, stripeClient } from './draw-payment.server';
 import { normalizeCode } from './calendar-code';
 import { serverEnv } from '@/env/server';
-import { base, cents, rareCents, doors, gifts, priceOf } from './catalog';
+import {
+  pickPaymentChannel,
+  startWaffoCheckout,
+  type WaffoOrderData,
+} from './payment.server';
+import {
+  base,
+  cents,
+  isRare,
+  rareCents,
+  doors,
+  gifts,
+  priceOf,
+} from './catalog';
 
 const name = z.string().trim().min(1).max(32);
 // The calendar's stored length determines which of these slots are available.
@@ -251,7 +264,7 @@ export async function handleAdvent(request: Request) {
       doors: calendar.door_count,
       owner,
       gifts: gifts.results,
-      mode: demo ? 'demo' : stripe ? 'stripe' : 'off',
+      mode: demo ? 'demo' : ((await pickPaymentChannel()) ?? 'off'),
       today: Math.floor((Date.now() - calendar.starts) / day) + 1,
     });
   }
@@ -269,31 +282,73 @@ export async function handleAdvent(request: Request) {
       .first();
     return gift ? reply(gift) : fail('This gift is not ready yet.', 409);
   }
-  if (!demo && !stripe) return fail('Checkout is unavailable.', 503);
+  const product = gifts.find((t) => t.id === p.toy);
+  if (!product) return fail('Unknown toy.');
+  const channel = demo
+    ? null
+    : await pickPaymentChannel(
+        isRare(product)
+          ? 'WAFFO_PRODUCT_GIFT_RARE'
+          : 'WAFFO_PRODUCT_GIFT_CLASSIC'
+      );
+  if (!demo && !channel) return fail('Checkout is unavailable.', 503);
   const taken = await db
     .prepare('SELECT purchase,paid FROM gift WHERE calendar=? AND door=?')
     .bind(p.id, p.door)
     .first<{ purchase: string; paid: number }>();
   if (taken) {
     // Unpaid reservations (abandoned checkouts) must not block the door.
-    if (
-      stripe &&
-      !taken.paid &&
-      (await releaseAbandonedCheckout(stripe, db, p.id, p.door, taken.purchase))
-    ) {
-      // Released; fall through to the new checkout below.
-    } else {
-      return fail('That door was taken. Pick another one.', 409);
+    let released = false;
+    if (!taken.paid) {
+      if (channel === 'stripe' && stripe) {
+        released = await releaseAbandonedCheckout(
+          stripe,
+          db,
+          p.id,
+          p.door,
+          taken.purchase
+        );
+      } else if (channel !== 'stripe') {
+        // Waffo orders have no server-to-server lookup, so a reservation is
+        // only released once its checkout session (31 minutes) can no longer
+        // be paid by anyone.
+        const result = await db
+          .prepare(
+            'DELETE FROM gift WHERE calendar=? AND door=? AND purchase=? AND paid=0 AND created_at>0 AND created_at<unixepoch()-3600'
+          )
+          .bind(p.id, p.door, taken.purchase)
+          .run();
+        released = !!result.meta.changes;
+      }
     }
+    if (!released) return fail('That door was taken. Pick another one.', 409);
   }
-  const product = gifts.find((t) => t.id === p.toy);
-  if (!product) return fail('Unknown toy.');
   const amount = priceOf(product);
-  let checkout: Stripe.Checkout.Session | undefined;
-  if (stripe) {
+  const back = base + '/#advent=' + p.id;
+  let purchase: string;
+  let checkoutUrl: string | null = null;
+  if (channel === 'waffo') {
+    purchase = crypto.randomUUID();
+    checkoutUrl = await startWaffoCheckout({
+      productSettingKey: isRare(product)
+        ? 'WAFFO_PRODUCT_GIFT_RARE'
+        : 'WAFFO_PRODUCT_GIFT_CLASSIC',
+      purchase,
+      amountCents: amount,
+      currency: 'USD',
+      metadata: {
+        product: 'squishy-gift',
+        toy: p.toy,
+        calendar: p.id,
+        door: String(p.door),
+      },
+      successUrl: back + '&sent=' + p.door,
+      expiresInSeconds: 1860,
+    });
+    if (!url) return fail('Could not start checkout. Try again later.', 503);
+  } else if (stripe) {
     try {
-      const back = base + '/#advent=' + p.id;
-      checkout = await stripe.checkout.sessions.create({
+      const checkout = await stripe.checkout.sessions.create({
         mode: 'payment',
         payment_method_types: ['card'],
         metadata: { product: 'squishy-gift', toy: p.toy },
@@ -314,30 +369,50 @@ export async function handleAdvent(request: Request) {
         expires_at: Math.floor(Date.now() / 1000) + 1860,
       });
       if (!checkout.url) return fail('Checkout is unavailable.', 503);
+      purchase = checkout.id;
+      checkoutUrl = checkout.url;
     } catch {
       return fail('Could not start checkout. Try again later.', 503);
     }
+  } else {
+    // Demo mode: the gift is granted without a checkout.
+    purchase = crypto.randomUUID();
   }
   // Release a Stripe reservation only on a signed expiry event. The browser
   // redirect alone never delivers a gift. Concurrent checkouts have one winner.
   const result = await db
     .prepare(
-      'INSERT INTO gift (calendar,door,toy,sender,note,purchase,paid,price_cents) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(calendar,door) DO NOTHING'
+      'INSERT INTO gift (calendar,door,toy,sender,note,purchase,paid,price_cents,created_at) VALUES (?,?,?,?,?,?,?,?,unixepoch()) ON CONFLICT(calendar,door) DO NOTHING'
     )
-    .bind(
-      p.id,
-      p.door,
-      p.toy,
-      p.name,
-      p.note,
-      checkout?.id ?? crypto.randomUUID(),
-      demo ? 1 : 0,
-      amount
-    )
+    .bind(p.id, p.door, p.toy, p.name, p.note, purchase, demo ? 1 : 0, amount)
     .run();
   if (!result.meta.changes) {
-    if (checkout && stripe) await stripe.checkout.sessions.expire(checkout.id);
+    if (channel === 'stripe' && stripe)
+      await stripe.checkout.sessions.expire(purchase).catch(() => {});
     return fail('That door was taken. Pick another one.', 409);
   }
-  return reply({ url: checkout?.url ?? null });
+  return reply({ url: checkoutUrl });
+}
+
+/**
+ * Settle a Waffo advent gift from a verified OrderCompleted webhook.
+ */
+export async function settleGiftWaffo(order: WaffoOrderData) {
+  if (!order.purchase || order.currency !== 'USD') return false;
+  const toy = gifts.find((t) => t.id === order.metadata.toy);
+  if (!toy || !order.priceCents || order.priceCents !== priceOf(toy))
+    return false;
+  const existing = await env.DB.prepare(
+    'SELECT paid FROM gift WHERE purchase=?'
+  )
+    .bind(order.purchase)
+    .first<{ paid: number }>();
+  if (!existing) return false;
+  if (existing.paid) return true; // already settled
+  const result = await env.DB.prepare(
+    'UPDATE gift SET paid=1 WHERE purchase=? AND price_cents=? AND paid=0'
+  )
+    .bind(order.purchase, order.priceCents)
+    .run();
+  return !!result.meta.changes;
 }

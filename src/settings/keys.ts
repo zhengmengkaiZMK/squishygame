@@ -33,6 +33,7 @@ export const SETTING_CATEGORIES = [
   { id: 'legal', label: '法律页面' },
   { id: 'analytics', label: '统计分析' },
   { id: 'chat', label: '在线客服' },
+  { id: 'payment', label: '支付渠道' },
   { id: 'mail', label: '邮件发送' },
   { id: 'oauth', label: '第三方登录' },
   { id: 'payment-stripe', label: '支付 · Stripe' },
@@ -348,6 +349,21 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
     public: true,
   },
 
+  // ── 支付渠道 ────────────────────────────────────────────────
+  {
+    key: 'PAYMENT_PROVIDER',
+    category: 'payment',
+    label: '默认支付渠道',
+    description:
+      '控制全站购买流程（Pass、盲盒、礼物、Studio）的结账通道，保存后即时生效。所选渠道未配置凭据或商品 ID 时自动回落到另一渠道',
+    type: 'select',
+    options: [
+      { value: '', label: '默认（Waffo 优先）' },
+      { value: 'waffo', label: 'Waffo' },
+      { value: 'stripe', label: 'Stripe' },
+    ],
+  },
+
   // ── 邮件发送 ────────────────────────────────────────────────
   {
     key: 'MAIL_PROVIDER',
@@ -463,6 +479,58 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
       { value: '', label: '关闭' },
       { value: 'true', label: '开启' },
     ],
+  },
+  // Waffo 商品 ID：先在 Waffo Pancake 后台为每个购买项建档（价格必须与
+  // 描述一致，币种 USD），再把商品 ID 填到这里。缺一项即该购买项无法
+  // 走 Waffo 结账（自动回落 Stripe）。
+  {
+    key: 'WAFFO_PRODUCT_PASS',
+    category: 'payment-waffo',
+    label: '商品 · Squishy Pass',
+    description: '售价 $4.99。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_PACK_5',
+    category: 'payment-waffo',
+    label: '商品 · 5 次盲盒包',
+    description: '售价 $9.90。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_PACK_12',
+    category: 'payment-waffo',
+    label: '商品 · 12 次盲盒包',
+    description: '售价 $19.90。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_PACK_30',
+    category: 'payment-waffo',
+    label: '商品 · 30 次盲盒包',
+    description: '售价 $39.90。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_GIFT_CLASSIC',
+    category: 'payment-waffo',
+    label: '商品 · 经典 Advent 礼物',
+    description: '售价 $1.99。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_GIFT_RARE',
+    category: 'payment-waffo',
+    label: '商品 · 稀有 Advent 礼物',
+    description: '售价 $9.90。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
+  },
+  {
+    key: 'WAFFO_PRODUCT_STUDIO',
+    category: 'payment-waffo',
+    label: '商品 · Studio 3 次生成',
+    description: '售价 $9.90。Waffo 后台商品 ID（PROD_...）',
+    type: 'text',
   },
 
   // ── AI 模型 ────────────────────────────────────────────────
