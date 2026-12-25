@@ -718,5 +718,8 @@
   "Waffo RSA private key": "Waffo RSA 秘密鍵",
   "Saved — leave blank to keep it": "保存済み — 空欄のままで変更なし",
   "Not set": "未設定",
-  "Waffo product ID": "Waffo 商品 ID"
+  "Waffo product ID": "Waffo 商品 ID",
+  "Waffo debug mode": "Waffo デバッグモード",
+  "Off": "オフ",
+  "On (accept sandbox callbacks)": "オン（サンドボックスのコールバックを許可）"
 }

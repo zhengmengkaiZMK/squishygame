@@ -104,6 +104,9 @@ function PaymentSettings() {
                 | 'stripe',
               waffoMerchantId: String(form.get('waffoMerchantId')),
               waffoPrivateKey: String(form.get('waffoPrivateKey')),
+              waffoDebug: String(form.get('waffoDebug') || '') as
+                | ''
+                | 'true',
               products: Object.fromEntries(
                 PRODUCTS.map((p) => [
                   p.key,
@@ -158,6 +161,13 @@ function PaymentSettings() {
               : tr('Not set')
           }
         />
+      </label>
+      <label>
+        {tr('Waffo debug mode')}
+        <select name="waffoDebug" defaultValue={initial.waffoDebug ? 'true' : ''}>
+          <option value="">{tr('Off')}</option>
+          <option value="true">{tr('On (accept sandbox callbacks)')}</option>
+        </select>
       </label>
       {PRODUCTS.map((p) => (
         <label key={p.key}>

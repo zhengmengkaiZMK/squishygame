@@ -718,5 +718,8 @@
   "Waffo RSA private key": "Clé privée RSA Waffo",
   "Saved — leave blank to keep it": "Enregistrée — laissez vide pour la conserver",
   "Not set": "Non défini",
-  "Waffo product ID": "ID de produit Waffo"
+  "Waffo product ID": "ID de produit Waffo",
+  "Waffo debug mode": "Mode débogage Waffo",
+  "Off": "Désactivé",
+  "On (accept sandbox callbacks)": "Activé (accepte les retours de sandbox)"
 }

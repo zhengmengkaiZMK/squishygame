@@ -718,5 +718,8 @@
   "The Squishy shop is empty right now — nothing is on sale. Play free 3D squishy games in your browser instead.": "Squishy 商店暂时空置——当前没有在售商品。欢迎先在浏览器里免费玩 3D 捏捏乐游戏。",
   "Nothing here yet": "这里还什么都没有",
   "We are restocking the shop. Check back soon, or squeeze a free toy right now.": "商店正在补货中。稍后再来看看，或先去捏一个免费玩具。",
-  "Play free squishy games": "免费玩捏捏乐游戏"
+  "Play free squishy games": "免费玩捏捏乐游戏",
+  "Waffo debug mode": "Waffo 调试模式",
+  "Off": "关闭",
+  "On (accept sandbox callbacks)": "开启（接受沙箱回调）"
 }

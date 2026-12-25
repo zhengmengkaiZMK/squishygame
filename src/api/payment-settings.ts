@@ -24,6 +24,8 @@ const inputSchema = z.object({
     .regex(/^[\w.-]*$/),
   // Empty string means "keep the stored key" — saveSettings would delete it.
   waffoPrivateKey: z.string().trim().max(8000),
+  // Accept sandbox webhook events while testing with test credentials.
+  waffoDebug: z.enum(['', 'true']),
   products: z.object({
     pass: productId,
     pack5: productId,
@@ -41,6 +43,7 @@ export const getPaymentSettings = createServerFn({ method: 'GET' })
     provider: await resolveSetting('PAYMENT_PROVIDER'),
     waffoMerchantId: await resolveSetting('WAFFO_MERCHANT_ID'),
     hasWaffoPrivateKey: !!(await resolveSetting('WAFFO_PRIVATE_KEY')),
+    waffoDebug: (await resolveSetting('WAFFO_DEBUG')) === 'true',
     products: {
       pass: await resolveSetting('WAFFO_PRODUCT_PASS'),
       pack5: await resolveSetting('WAFFO_PRODUCT_PACK_5'),
@@ -59,6 +62,7 @@ export const updatePaymentSettings = createServerFn({ method: 'POST' })
     const values: Record<string, string> = {
       PAYMENT_PROVIDER: data.provider,
       WAFFO_MERCHANT_ID: data.waffoMerchantId,
+      WAFFO_DEBUG: data.waffoDebug,
       WAFFO_PRODUCT_PASS: data.products.pass,
       WAFFO_PRODUCT_PACK_5: data.products.pack5,
       WAFFO_PRODUCT_PACK_12: data.products.pack12,
