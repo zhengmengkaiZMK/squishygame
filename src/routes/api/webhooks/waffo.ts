@@ -21,7 +21,7 @@ import { settleStudioWaffo } from '@/squishy/studio-payment.server';
 async function handleWaffoWebhook(request: Request): Promise<Response> {
   if (!(await waffoClient()))
     return Response.json({ error: 'Payments disabled' }, { status: 503 });
-  const mode = expectedWaffoMode();
+  const mode = await expectedWaffoMode();
   let event: WaffoEvent;
   try {
     event = verifyWebhook(

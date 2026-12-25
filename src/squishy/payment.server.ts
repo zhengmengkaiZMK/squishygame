@@ -189,12 +189,13 @@ export type WaffoMode = 'test' | 'prod';
 /**
  * Waffo delivers test and prod events to the same endpoint, so a production
  * Worker must reject sandbox events or test purchases would grant access.
- * Set WAFFO_DEBUG=true to accept test events in production.
+ * Set WAFFO_DEBUG=true (admin setting or env) to accept test events in
+ * production while testing with sandbox credentials.
  */
-export function expectedWaffoMode(): WaffoMode {
-  const useTestMode =
-    !import.meta.env.PROD || process.env.WAFFO_DEBUG === 'true';
-  return useTestMode ? 'test' : 'prod';
+export async function expectedWaffoMode(): Promise<WaffoMode> {
+  if (!import.meta.env.PROD) return 'test';
+  const debug = (await resolveSetting('WAFFO_DEBUG')).trim().toLowerCase();
+  return debug === 'true' ? 'test' : 'prod';
 }
 
 /** Normalized fields the Waffo webhook handlers need from an event. */
